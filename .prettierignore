@@ -1,0 +1,7 @@
+package-lock.json
+dist/
+.smoke-dist/
+playwright-report/
+coverage/
+test-results/
+public/third-party-licenses.txt

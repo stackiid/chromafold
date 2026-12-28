@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="#19191b">
+  <defs>
+    <path id="blade" d="M24 20C13.5 17 14.5 3 28.5 1C24 6 26 13 29.5 15Z"/>
+  </defs>
+  <use href="#blade"/>
+  <use href="#blade" transform="rotate(45 24 24)"/>
+  <use href="#blade" transform="rotate(90 24 24)"/>
+  <use href="#blade" transform="rotate(135 24 24)"/>
+  <use href="#blade" transform="rotate(180 24 24)"/>
+  <use href="#blade" transform="rotate(225 24 24)"/>
+  <use href="#blade" transform="rotate(270 24 24)"/>
+  <use href="#blade" transform="rotate(315 24 24)"/>
+</svg>

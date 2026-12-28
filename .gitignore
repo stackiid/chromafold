@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.smoke-dist/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.local
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

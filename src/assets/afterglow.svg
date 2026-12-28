@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <title>Afterglow</title>
+  <desc>A ridge of apricot light curls between deep indigo folds against a rose sky.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="1" y1=".25" y2=".48">
+      <stop stop-color="#afa1ff"/>
+      <stop offset=".24" stop-color="#ffc0cd"/>
+      <stop offset=".51" stop-color="#ffdeac"/>
+      <stop offset=".74" stop-color="#ff8678"/>
+      <stop offset="1" stop-color="#fc5382"/>
+    </linearGradient>
+    <radialGradient id="dawn">
+      <stop stop-color="#fff9e2"/>
+      <stop offset=".48" stop-color="#ffe4c5" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ffb4aa" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ground" gradientUnits="userSpaceOnUse" x1="550" y1="1010" x2="1480" y2="10">
+      <stop stop-color="#21115e"/>
+      <stop offset=".28" stop-color="#5539dd"/>
+      <stop offset=".56" stop-color="#bd6bdd"/>
+      <stop offset=".75" stop-color="#ff687e"/>
+      <stop offset="1" stop-color="#ffac73"/>
+    </linearGradient>
+    <linearGradient id="flare" gradientUnits="userSpaceOnUse" x1="460" y1="1050" x2="1810" y2="0">
+      <stop stop-color="#6861ff"/>
+      <stop offset=".29" stop-color="#df91ff"/>
+      <stop offset=".55" stop-color="#fff1dc"/>
+      <stop offset=".8" stop-color="#ffb779"/>
+      <stop offset="1" stop-color="#fe745e"/>
+    </linearGradient>
+    <linearGradient id="ribbon" gradientUnits="userSpaceOnUse" x1="940" y1="400" x2="1380" y2="910">
+      <stop stop-color="#f7adff"/>
+      <stop offset=".23" stop-color="#8367f8"/>
+      <stop offset=".42" stop-color="#4f36e6"/>
+      <stop offset=".7" stop-color="#241e9d"/>
+      <stop offset="1" stop-color="#331387"/>
+    </linearGradient>
+    <linearGradient id="light" gradientUnits="userSpaceOnUse" x1="720" y1="940" x2="1660" y2="230">
+      <stop stop-color="#4c35d4"/>
+      <stop offset=".35" stop-color="#8063ff"/>
+      <stop offset=".64" stop-color="#ffe6df"/>
+      <stop offset=".86" stop-color="#ffad8e"/>
+      <stop offset="1" stop-color="#fd366e"/>
+    </linearGradient>
+    <linearGradient id="front" gradientUnits="userSpaceOnUse" x1="1100" y1="1230" x2="1920" y2="650">
+      <stop stop-color="#1e1153"/>
+      <stop offset=".36" stop-color="#5220b6"/>
+      <stop offset=".73" stop-color="#cc479a"/>
+      <stop offset="1" stop-color="#ff765e"/>
+    </linearGradient>
+    <radialGradient id="blue">
+      <stop stop-color="#4935fa"/>
+      <stop offset=".64" stop-color="#5c3de5" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#6445ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#110731"/>
+      <stop offset=".67" stop-color="#231052" stop-opacity=".79"/>
+      <stop offset="1" stop-color="#26217c" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="haze" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="86"/></filter>
+    <filter id="fog" x="-50%" y="-90%" width="200%" height="280%"><feGaussianBlur stdDeviation="38"/></filter>
+    <filter id="glow" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".71" numOctaves="3" stitchTiles="stitch" seed="31"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <pattern id="grain" width="240" height="240" patternUnits="userSpaceOnUse">
+      <rect width="240" height="240" filter="url(#noise)"/>
+    </pattern>
+    <path id="horizon" d="M-250 60 C260 740 795 865 1170 358 S1750 -90 2160 210"/>
+    <path id="crest" d="M-160 1080 C420 530 580 1010 1135 532 C1495 222 1640 151 2200 305"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1920V1080H0Z"/>
+  <ellipse cx="692" cy="305" rx="718" ry="474" fill="url(#dawn)"/>
+  <path d="M-250 60 C260 740 795 865 1170 358 S1750 -90 2160 210 V1400H-250Z" fill="url(#ground)" filter="url(#haze)"/>
+  <use href="#horizon" fill="none" stroke="#ff587f" stroke-width="176" filter="url(#haze)" opacity=".9"/>
+  <ellipse cx="90" cy="746" rx="838" ry="640" fill="url(#blue)"/>
+  <use href="#crest" fill="none" stroke="url(#flare)" stroke-width="225" filter="url(#haze)"/>
+  <use href="#crest" fill="none" stroke="url(#flare)" stroke-width="105" filter="url(#fog)"/>
+  <path d="M-160 1080 C420 530 580 1010 1135 532 C1495 222 1640 151 2200 305 V1250H-160Z" fill="url(#ribbon)" filter="url(#glow)"/>
+  <use href="#crest" fill="none" stroke="url(#light)" stroke-width="26" filter="url(#glow)"/>
+  <path d="M600 1140 C1190 690 1615 570 2030 -10" stroke="url(#flare)" stroke-width="260" filter="url(#haze)" fill="none"/>
+  <path d="M850 1170 C1530 665 1650 220 2150 210 L2150 1200Z" fill="url(#front)" filter="url(#fog)"/>
+  <path d="M950 1230 C1750 754 1510 417 2230 130" stroke="url(#flare)" stroke-width="120" filter="url(#fog)" fill="none"/>
+  <path d="M850 1330 C1570 750 1830 1040 2120 295 L2170 1300Z" fill="url(#front)" filter="url(#glow)"/>
+  <ellipse cx="465" cy="1120" rx="1120" ry="498" transform="rotate(-11 465 1120)" fill="url(#shadow)"/>
+  <path fill="url(#grain)" opacity=".25" d="M0 0H1920V1080H0Z" style="mix-blend-mode:overlay"/>
+</svg>
