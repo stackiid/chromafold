@@ -1,8 +1,8 @@
 {
   "name": "chromafold",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "A free, browser-based gradient editor for developers. Phase 1 project foundation.",
+  "description": "Chromafold, an open-source gradient editor for developers. Responsive Studio preview.",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -25,6 +25,8 @@
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.2.0",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "lucide-react": "^1.91.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

@@ -20,8 +20,10 @@ test('loads all production assets under the configured path and survives refresh
     if (stage === 'refresh') await page.reload()
 
     await expect(page).toHaveTitle(/Chromafold/)
-    await expect(page.getByRole('heading', { name: 'Afterglow' })).toBeVisible()
-    await expect(page.getByRole('listitem')).toHaveCount(6)
+    await expect(page.getByRole('heading', { name: /Afterglow/ })).toBeVisible()
+    await expect(
+      page.getByRole('group', { name: 'Sample styles' }).getByRole('button'),
+    ).toHaveCount(6)
     await expect(page).toHaveURL(baseURL)
     const state = await page.evaluate(async () => {
       await document.fonts.ready
@@ -34,7 +36,7 @@ test('loads all production assets under the configured path and survives refresh
       }
     })
     expect(state.font).toBe(true)
-    expect(state.images).toHaveLength(2)
+    expect(state.images).toHaveLength(3)
     expect(state.images.every((width) => width > 0)).toBe(true)
     expect(state.overflow).toBe(false)
   }
@@ -52,8 +54,13 @@ test('project notes display the base path and restore focus on dismissal', async
 }) => {
   await page.goto('./')
   const trigger = page.getByRole('button', { name: 'Project notes' })
-  const dialog = page.getByRole('dialog', { name: 'Project foundation' })
-  await page.keyboard.press('Tab')
+  const dialog = page.getByRole('dialog', { name: 'Project notes' })
+  for (
+    let step = 0;
+    step < 10 && !(await trigger.evaluate((el) => el === document.activeElement));
+    step++
+  )
+    await page.keyboard.press('Tab')
   await expect(trigger).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(dialog).toBeVisible()
@@ -62,7 +69,7 @@ test('project notes display the base path and restore focus on dismissal', async
   await expect(dialog).not.toBeVisible()
   await expect(trigger).toBeFocused()
   await trigger.click()
-  await dialog.getByRole('button', { name: 'Close notes' }).click()
+  await dialog.getByRole('button', { name: 'Close project notes' }).click()
   await expect(dialog).not.toBeVisible()
 })
 
@@ -71,6 +78,7 @@ test('the original study and third-party notices are available as local files', 
   request,
 }) => {
   await page.goto('./')
+  await page.getByRole('button', { name: 'Project notes' }).click()
   const artwork = await page.getByRole('link', { name: /original artwork/ }).getAttribute('href')
   if (!artwork) throw new Error('Missing artwork URL')
   const original = await request.get(artwork)

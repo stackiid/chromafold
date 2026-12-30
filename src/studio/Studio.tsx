@@ -1,0 +1,238 @@
+import { useRef, type RefObject } from 'react'
+import {
+  Eye,
+  EyeOff,
+  Maximize2,
+  PanelLeftOpen,
+  PanelLeftClose,
+  RotateCcw,
+  Shuffle,
+  SlidersHorizontal,
+  Type,
+} from 'lucide-react'
+import { Artwork } from './Artwork'
+import { Inspector, type Tab } from './Inspector'
+import { initial, nextStudy, type Appearance, type Swatch } from './samples'
+import { Dialog } from '../ui/Dialog'
+
+type Props = {
+  value: Appearance
+  update: (patch: Partial<Appearance>) => void
+  inspect: (swatch: Swatch) => void
+  notes: () => void
+  tab: Tab
+  selectTab: (tab: Tab) => void
+  expanded: boolean
+  togglePanel: () => void
+  fullscreen: () => void
+}
+
+function Title({ value }: { value: Appearance }) {
+  return value.title ? (
+    <span className={'art-title font-' + value.type + ' ink-' + value.style.ink} aria-hidden="true">
+      {value.study.name}
+    </span>
+  ) : null
+}
+
+export function Studio({
+  value,
+  update,
+  inspect,
+  notes,
+  tab,
+  selectTab,
+  expanded,
+  togglePanel,
+  fullscreen,
+}: Props) {
+  const { style, study, tags } = value
+  const toggler = useRef<HTMLButtonElement>(null)
+  const restore = useRef<HTMLButtonElement>(null)
+  function focusToggle(ref: RefObject<HTMLButtonElement | null>) {
+    requestAnimationFrame(() => {
+      const button = ref.current?.getClientRects().length ? ref.current : toggler.current
+      button?.focus()
+    })
+  }
+  function collapse() {
+    togglePanel()
+    focusToggle(restore)
+  }
+  function changePanel() {
+    togglePanel()
+    if (!expanded)
+      requestAnimationFrame(() =>
+        document.querySelector<HTMLElement>('#inspector [aria-selected=true]')?.focus(),
+      )
+  }
+  return (
+    <main
+      id="main"
+      aria-label="Studio"
+      tabIndex={-1}
+      className={'studio' + (expanded ? '' : ' closed')}
+    >
+      <Inspector {...{ value, update, inspect, notes, tab, selectTab, collapse }} open={expanded} />
+      <div className="workspace">
+        <div
+          className="canvas"
+          role="region"
+          aria-label={study.name + ' ' + style.name + ' sample'}
+        >
+          <Artwork style={style} study={study} />
+          <Title value={value} />
+          <div className="canvas-tools">
+            <button
+              className="glass-btn pane-toggle"
+              ref={toggler}
+              type="button"
+              aria-controls="inspector"
+              aria-expanded={expanded}
+              aria-label={expanded ? 'Hide controls' : 'Show controls'}
+              title={expanded ? 'Hide controls' : 'Show controls'}
+              onClick={changePanel}
+            >
+              {expanded ? (
+                <PanelLeftClose aria-hidden="true" size={17} />
+              ) : (
+                <PanelLeftOpen aria-hidden="true" size={17} />
+              )}
+            </button>
+            <button
+              type="button"
+              className="glass-btn tag-toggle"
+              onClick={() => update({ tags: !tags })}
+            >
+              {tags ? (
+                <EyeOff size={16} aria-hidden="true" />
+              ) : (
+                <Eye size={16} aria-hidden="true" />
+              )}
+              {tags ? 'Hide tags' : 'Show tags'}
+            </button>
+          </div>
+          {tags && (
+            <div className="colour-tags" role="group" aria-label="Colour tags">
+              {study.swatches.map(([colour, hex], i) => (
+                <button
+                  key={i}
+                  type="button"
+                  className="colour-tag"
+                  aria-label={'Inspect ' + colour + ' ' + hex}
+                  aria-haspopup="dialog"
+                  onClick={() => inspect([colour, hex])}
+                >
+                  <span className="glass-btn">
+                    <span className="colour-dot" style={{ backgroundColor: hex }} />
+                    <span className="tag-name">{colour}</span>
+                    <span className="hex">{hex}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <div
+          className="balance"
+          role="group"
+          aria-label="Colour balance preview"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right,' + study.swatches.map((c) => c[1]).join(',') + ')',
+          }}
+        >
+          {study.swatches.map(([name, hex], index) => (
+            <button
+              key={index}
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => inspect([name, hex])}
+              aria-label={name + ' · 25%'}
+              title={name + ' · 25%'}
+            />
+          ))}
+        </div>
+        <div className="actions">
+          <h1 aria-live="polite" aria-atomic="true">
+            {study.name} <span>· &nbsp;{style.name}</span>
+          </h1>
+          <div className="action-group">
+            <button
+              type="button"
+              className="btn btn-round"
+              title="Reset view"
+              aria-label="Reset view"
+              disabled={Object.entries(initial).every(
+                ([key, v]) => value[key as keyof Appearance] === v,
+              )}
+              onClick={() => update(initial)}
+            >
+              <RotateCcw size={17} aria-hidden="true" />
+            </button>
+            <button
+              className="btn shuffle"
+              type="button"
+              aria-label="Shuffle preset"
+              title="Shuffle preset"
+              onClick={() => update({ study: nextStudy(study, Math.random()) })}
+            >
+              <Shuffle aria-hidden="true" size={16} />
+              <span>Shuffle</span>
+            </button>
+            <button
+              type="button"
+              className="btn btn-dark expand"
+              aria-label="Fullscreen"
+              aria-haspopup="dialog"
+              title="Fullscreen"
+              onClick={fullscreen}
+            >
+              <Maximize2 size={16} aria-hidden="true" />
+              <span>Fullscreen</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      {!expanded && (
+        <button
+          ref={restore}
+          type="button"
+          aria-controls="inspector"
+          aria-expanded="false"
+          className="btn mobile-restore"
+          onClick={changePanel}
+        >
+          <SlidersHorizontal size={16} aria-hidden="true" />
+          Show controls
+        </button>
+      )}
+    </main>
+  )
+}
+
+export function Viewer({
+  value,
+  update,
+  close,
+}: Pick<Props, 'value' | 'update'> & { close: () => void }) {
+  return (
+    <Dialog variant="viewer" title="Fullscreen preview" close={close}>
+      <div className="full-art">
+        <Artwork style={value.style} study={value.study} />
+        <Title value={value} />
+        <span className="sr-only">
+          {value.study.name} · {value.style.name}
+        </span>
+      </div>
+      <button
+        type="button"
+        className="glass-btn title-toggle"
+        onClick={() => update({ title: !value.title })}
+      >
+        <Type aria-hidden="true" size={17} />
+        {value.title ? 'Hide title' : 'Show title'}
+      </button>
+    </Dialog>
+  )
+}

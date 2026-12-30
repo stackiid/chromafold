@@ -2,11 +2,13 @@
 
 A free, open-source gradient editor for developers, built for static hosting.
 
-**Phase 1 of 15 · Foundation ready for review.** The app displays Afterglow, an original static colour study. You can open the original SVG and inspect the project notes. Editing starts in later phases. Chromafold is a working name.
+**Phase 2 of 15 · Responsive Studio ready for review.** Phase 1 is approved. Try six sample styles with eight colour presets, inspect a colour and preview a title. Open Gallery or Palette to switch studies. Use the question mark for Project notes and the original Afterglow SVG.
 
-![Desktop preview of the Afterglow study](docs/review/desktop.png)
+This build uses fixed artwork. Only the theme persists when you reload. Editable gradients, history and the first exports are planned for Phase 3. Chromafold is a working name.
 
-[Phone preview](docs/review/phone.png) · [Review checklist](docs/PHASE-01.md) · [Feature comparison](docs/FEATURES.md) · [Implementation roadmap](docs/ROADMAP.md)
+![Desktop preview of the Afterglow study](docs/review/phase-02/desktop-light.png)
+
+[Phone preview](docs/review/phase-02/phone-light.png) · [Review checklist and all six screenshots](docs/PHASE-02.md) · [Feature comparison](docs/FEATURES.md) · [Implementation roadmap](docs/ROADMAP.md)
 
 ## Start locally
 
@@ -26,7 +28,7 @@ npm run build
 npm run preview
 ```
 
-Open the URL printed by the preview server. Use HTTP to serve the compiled files because the browser loads JavaScript modules. The Phase 1 ZIP includes a ready-built `dist/` for the root path. Running the build regenerates it.
+Open the URL printed by the preview server. Use HTTP to serve the compiled files because the browser loads JavaScript modules. The Phase 2 ZIP includes a ready-built `dist/` for the root path. Running the build regenerates it.
 
 ### Check a GitHub Pages project path
 
@@ -66,16 +68,18 @@ The smoke tests use `/chromafold/` by default. Set `SMOKE_BASE_PATH` to test a d
 
 ## Source layout
 
-| Location       | Purpose                                               |
-| -------------- | ----------------------------------------------------- |
-| `src/main.tsx` | React entry point                                     |
-| `src/preview/` | Temporary Phase 1 showcase and native dialog          |
-| `src/styles/`  | Tailwind entry, font and preview styles               |
-| `src/assets/`  | Artwork imported and fingerprinted by Vite            |
-| `public/`      | Unhashed project mark and third-party licence notices |
-| `config/`      | Base-path handling and unit tests                     |
-| `tests/e2e/`   | Production browser tests                              |
-| `docs/`        | Review evidence, roadmap and feature matrix           |
+| Location                          | Purpose                                                    |
+| --------------------------------- | ---------------------------------------------------------- |
+| `src/main.tsx`                    | React entry point                                          |
+| `src/App.tsx`, `src/Sections.tsx` | Navigation, section views and project information          |
+| `src/studio/`                     | Canvas, inspector, sample artwork, fixed presets and tests |
+| `src/ui/`                         | Header, accessible dialog and theme preference             |
+| `src/styles/`                     | Tailwind entry, typography, themes, artwork and layout     |
+| `src/assets/`                     | Artwork imported and fingerprinted by Vite                 |
+| `public/`                         | Unhashed project mark and third-party licence notices      |
+| `config/`                         | Base-path handling and unit tests                          |
+| `tests/e2e/`                      | Production browser tests                                   |
+| `docs/`                           | Review evidence, roadmap and feature matrix                |
 
 ## Contributing and licensing
 

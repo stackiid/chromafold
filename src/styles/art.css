@@ -1,0 +1,141 @@
+/* Fixed artwork for layout review. These styles do not define editor parameters. */
+.art {
+  position: absolute;
+  display: block;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--d);
+  pointer-events: none;
+}
+.art--flow img {
+  object-fit: cover;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.art--mesh {
+  background:
+    radial-gradient(ellipse 65% 65% at 22% 12%, var(--b) 0%, transparent 90%),
+    radial-gradient(ellipse 65% 56% at 96% 58%, var(--a) 1%, transparent 97%),
+    radial-gradient(ellipse 85% 72% at 22% 110%, var(--d) 9%, transparent 88%),
+    radial-gradient(ellipse 63% 50% at 80% 5%, var(--c) 2%, transparent 96%), var(--b);
+}
+.art--silk {
+  background: linear-gradient(
+    139deg,
+    var(--a),
+    var(--b) 12%,
+    var(--c) 29%,
+    var(--d) 57%,
+    var(--b) 86%,
+    var(--c)
+  );
+}
+.art--silk:before,
+.art--silk:after,
+.art--aurora:before,
+.art--aurora:after,
+.art--waves:before,
+.art--waves:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.art--silk:before {
+  inset: -70% -35% -60% 7%;
+  transform: rotate(-35deg);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse closest-side at 50% 50%,
+    transparent 44%,
+    var(--c) 65%,
+    var(--b) 86%,
+    var(--a) 96%,
+    var(--c) 100%
+  );
+}
+.art--silk:after {
+  inset: 27% -25% -95% -45%;
+  border-radius: 50%;
+  transform: rotate(-43deg);
+  background: radial-gradient(
+    ellipse closest-side at 50% 50%,
+    var(--b) 0%,
+    var(--d) 39%,
+    var(--c) 86%,
+    var(--b) 99%
+  );
+}
+.art--aurora {
+  background:
+    radial-gradient(ellipse at 5% 25%, var(--c), transparent 56%),
+    linear-gradient(170deg, var(--d), var(--c));
+}
+.art--aurora:before {
+  inset: -60% -30% -30% -30%;
+  transform: rotate(19deg);
+  background: radial-gradient(
+    ellipse 67% 47% at 40% 18%,
+    transparent 42%,
+    var(--b) 71%,
+    var(--a) 73%,
+    var(--b) 76%,
+    var(--c) 84%,
+    transparent 96%
+  );
+}
+.art--aurora:after {
+  inset: 2% -70% -55% -60%;
+  transform: rotate(-22deg);
+  background: radial-gradient(ellipse 45% 42% at 50% 90%, var(--a), var(--b) 67%, transparent 99%);
+}
+.art--prism {
+  background:
+    repeating-linear-gradient(
+      108deg,
+      transparent 0 5%,
+      #fff3 10%,
+      #fff5 10.3%,
+      #1b042229 10.5%,
+      transparent 16%
+    ),
+    linear-gradient(
+      38deg,
+      var(--d) 5%,
+      var(--c) 21%,
+      var(--b) 39%,
+      var(--a) 59%,
+      var(--b) 75%,
+      var(--c) 98%
+    );
+}
+.art--waves {
+  background: linear-gradient(135deg, var(--a), var(--b) 37%, var(--c) 67%, var(--d));
+}
+.art--waves:before {
+  inset: -105% -5% 28% -42%;
+  border-radius: 50%;
+  transform: rotate(-19deg);
+  background: radial-gradient(
+    ellipse closest-side at center,
+    var(--c),
+    var(--a) 65%,
+    var(--b) 81%,
+    var(--c) 94%,
+    var(--d)
+  );
+}
+.art--waves:after {
+  inset: 51% -22% -102% -45%;
+  transform: rotate(-25deg);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse closest-side at center,
+    var(--d),
+    var(--c) 58%,
+    var(--b) 79%,
+    var(--a) 94%,
+    var(--b)
+  );
+}

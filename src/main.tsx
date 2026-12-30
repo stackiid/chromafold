@@ -1,13 +1,14 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { FoundationPreview } from './preview/FoundationPreview'
+import { App } from './App'
 import './styles/base.css'
+import './styles/responsive.css'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Missing application root')
 
 createRoot(root).render(
   <StrictMode>
-    <FoundationPreview />
+    <App />
   </StrictMode>,
 )

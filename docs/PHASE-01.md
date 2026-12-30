@@ -1,6 +1,6 @@
 # Phase 1 review · Project foundation
 
-**Status** — Implemented and awaiting approval. Phase 2 has not started. No public repository, domain, site or deployment was created.
+**Status** — Approved. This file records the original Phase 1 build. See [Phase 2](PHASE-02.md) for the current interface.
 
 ## What to review
 
@@ -47,5 +47,5 @@ The standard Playwright browser download was unavailable in the build environmen
 
 - [x] Install from the lockfile, lint, type-check, test and build from a fresh checkout.
 - [x] Confirm that the production preview survives refresh under a repository path with correctly loaded assets.
-- [ ] Maintainer accepts or revises the proposed identity, licence and scope.
-- [ ] Maintainer authorizes starting Phase 2.
+- [x] Maintainer approved the foundation for continued development. Confirm the public identity and licence before release.
+- [x] Maintainer authorized starting Phase 2.

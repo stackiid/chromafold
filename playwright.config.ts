@@ -13,11 +13,17 @@ export default defineConfig({
   use: {
     baseURL: url,
     browserName: 'chromium',
+    reducedMotion: 'reduce',
+    colorScheme: 'light',
     launchOptions: binary ? { executablePath: binary } : {},
     trace: 'retain-on-failure',
   },
   projects: [
     { name: 'desktop', use: { viewport: { width: 1440, height: 900 } } },
+    {
+      name: 'tablet',
+      use: { viewport: { width: 768, height: 1024 }, isMobile: true, hasTouch: true },
+    },
     {
       name: 'phone',
       use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
