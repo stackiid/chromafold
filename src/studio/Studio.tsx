@@ -1,3 +1,7 @@
+import { Actions, type Transfer } from '../editor/Actions'
+import { Origin, Rail, StopTags } from '../editor/Guides'
+import { GradientCanvas } from '../editor/GradientCanvas'
+import type { Editor } from '../editor/useEditor'
 import { useRef, type RefObject } from 'react'
 import {
   Eye,
@@ -16,6 +20,9 @@ import { initial, nextStudy, type Appearance, type Swatch } from './samples'
 import { Dialog } from '../ui/Dialog'
 
 type Props = {
+  editor: Editor | null
+  toggleSamples: () => void
+  transfer: (mode: Transfer) => void
   value: Appearance
   update: (patch: Partial<Appearance>) => void
   inspect: (swatch: Swatch) => void
@@ -27,15 +34,18 @@ type Props = {
   fullscreen: () => void
 }
 
-function Title({ value }: { value: Appearance }) {
+function Title({ value, editor }: Pick<Props, 'value' | 'editor'>) {
   return value.title ? (
     <span className={'art-title font-' + value.type + ' ink-' + value.style.ink} aria-hidden="true">
-      {value.study.name}
+      {editor?.doc.name ?? value.study.name}
     </span>
   ) : null
 }
 
 export function Studio({
+  editor,
+  toggleSamples,
+  transfer,
   value,
   update,
   inspect,
@@ -47,6 +57,15 @@ export function Studio({
   fullscreen,
 }: Props) {
   const { style, study, tags } = value
+  function choose(i: number) {
+    selectTab('Design')
+    if (!expanded) togglePanel()
+    requestAnimationFrame(() => {
+      const target = document.querySelectorAll<HTMLInputElement>('.hex-edit input')[i]
+      target?.focus()
+      target?.select()
+    })
+  }
   const toggler = useRef<HTMLButtonElement>(null)
   const restore = useRef<HTMLButtonElement>(null)
   function focusToggle(ref: RefObject<HTMLButtonElement | null>) {
@@ -73,15 +92,18 @@ export function Studio({
       tabIndex={-1}
       className={'studio' + (expanded ? '' : ' closed')}
     >
-      <Inspector {...{ value, update, inspect, notes, tab, selectTab, collapse }} open={expanded} />
-      <div className="workspace">
+      <Inspector
+        {...{ editor, toggleSamples, value, update, inspect, notes, tab, selectTab, collapse }}
+        open={expanded}
+      />
+      <div className={'workspace' + (editor ? ' editable' : '')}>
         <div
           className="canvas"
           role="region"
-          aria-label={study.name + ' ' + style.name + ' sample'}
+          aria-label={editor ? 'Gradient preview' : study.name + ' ' + style.name + ' sample'}
         >
-          <Artwork style={style} study={study} />
-          <Title value={value} />
+          {editor ? <GradientCanvas doc={editor.doc} /> : <Artwork style={style} study={study} />}
+          <Title value={value} editor={editor} />
           <div className="canvas-tools">
             <button
               className="glass-btn pane-toggle"
@@ -112,7 +134,21 @@ export function Studio({
               {tags ? 'Hide tags' : 'Show tags'}
             </button>
           </div>
-          {tags && (
+          {editor && (
+            <button
+              type="button"
+              className="glass-btn preview-expand"
+              title="Fullscreen"
+              aria-label="Fullscreen"
+              aria-haspopup="dialog"
+              onClick={fullscreen}
+            >
+              <Maximize2 size={17} />
+            </button>
+          )}
+          {editor && tags && <StopTags editor={editor} choose={choose} />}
+          {editor && tags && editor.doc.gradient.kind !== 'Linear' && <Origin editor={editor} />}
+          {tags && !editor && (
             <div className="colour-tags" role="group" aria-label="Colour tags">
               {study.swatches.map(([colour, hex], i) => (
                 <button
@@ -133,66 +169,75 @@ export function Studio({
             </div>
           )}
         </div>
-        <div
-          className="balance"
-          role="group"
-          aria-label="Colour balance preview"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right,' + study.swatches.map((c) => c[1]).join(',') + ')',
-          }}
-        >
-          {study.swatches.map(([name, hex], index) => (
-            <button
-              key={index}
-              type="button"
-              aria-haspopup="dialog"
-              onClick={() => inspect([name, hex])}
-              aria-label={name + ' · 25%'}
-              title={name + ' · 25%'}
-            />
-          ))}
-        </div>
-        <div className="actions">
-          <h1 aria-live="polite" aria-atomic="true">
-            {study.name} <span>· &nbsp;{style.name}</span>
-          </h1>
-          <div className="action-group">
-            <button
-              type="button"
-              className="btn btn-round"
-              title="Reset view"
-              aria-label="Reset view"
-              disabled={Object.entries(initial).every(
-                ([key, v]) => value[key as keyof Appearance] === v,
-              )}
-              onClick={() => update(initial)}
+        {editor ? (
+          <>
+            <Rail editor={editor} />
+            <Actions {...{ editor, transfer }} />
+          </>
+        ) : (
+          <>
+            <div
+              className="balance"
+              role="group"
+              aria-label="Colour balance preview"
+              style={{
+                backgroundImage:
+                  'linear-gradient(to right,' + study.swatches.map((c) => c[1]).join(',') + ')',
+              }}
             >
-              <RotateCcw size={17} aria-hidden="true" />
-            </button>
-            <button
-              className="btn shuffle"
-              type="button"
-              aria-label="Shuffle preset"
-              title="Shuffle preset"
-              onClick={() => update({ study: nextStudy(study, Math.random()) })}
-            >
-              <Shuffle aria-hidden="true" size={16} />
-              <span>Shuffle</span>
-            </button>
-            <button
-              type="button"
-              className="btn btn-dark expand"
-              aria-label="Fullscreen"
-              aria-haspopup="dialog"
-              title="Fullscreen"
-              onClick={fullscreen}
-            >
-              <Maximize2 size={16} aria-hidden="true" />
-              <span>Fullscreen</span>
-            </button>
-          </div>
-        </div>
+              {study.swatches.map(([name, hex], index) => (
+                <button
+                  key={index}
+                  type="button"
+                  aria-haspopup="dialog"
+                  onClick={() => inspect([name, hex])}
+                  aria-label={name + ' · 25%'}
+                  title={name + ' · 25%'}
+                />
+              ))}
+            </div>
+            <div className="actions">
+              <h1 aria-live="polite" aria-atomic="true">
+                {study.name} <span>· &nbsp;{style.name}</span>
+              </h1>
+              <div className="action-group">
+                <button
+                  type="button"
+                  className="btn btn-round"
+                  title="Reset view"
+                  aria-label="Reset view"
+                  disabled={Object.entries(initial).every(
+                    ([key, v]) => value[key as keyof Appearance] === v,
+                  )}
+                  onClick={() => update(initial)}
+                >
+                  <RotateCcw size={17} aria-hidden="true" />
+                </button>
+                <button
+                  className="btn shuffle"
+                  type="button"
+                  aria-label="Shuffle preset"
+                  title="Shuffle preset"
+                  onClick={() => update({ study: nextStudy(study, Math.random()) })}
+                >
+                  <Shuffle aria-hidden="true" size={16} />
+                  <span>Shuffle</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-dark expand"
+                  aria-label="Fullscreen"
+                  aria-haspopup="dialog"
+                  title="Fullscreen"
+                  onClick={fullscreen}
+                >
+                  <Maximize2 size={16} aria-hidden="true" />
+                  <span>Fullscreen</span>
+                </button>
+              </div>
+            </div>
+          </>
+        )}
       </div>
       {!expanded && (
         <button
@@ -212,17 +257,22 @@ export function Studio({
 }
 
 export function Viewer({
+  editor,
   value,
   update,
   close,
-}: Pick<Props, 'value' | 'update'> & { close: () => void }) {
+}: Pick<Props, 'value' | 'update' | 'editor'> & { close: () => void }) {
   return (
     <Dialog variant="viewer" title="Fullscreen preview" close={close}>
       <div className="full-art">
-        <Artwork style={value.style} study={value.study} />
-        <Title value={value} />
+        {editor ? (
+          <GradientCanvas doc={editor.doc} />
+        ) : (
+          <Artwork style={value.style} study={value.study} />
+        )}
+        <Title value={value} editor={editor} />
         <span className="sr-only">
-          {value.study.name} · {value.style.name}
+          {editor?.doc.name ?? value.study.name} · {value.style.name}
         </span>
       </div>
       <button

@@ -35,6 +35,7 @@ async function verifyLayout(page: Page) {
 
 test.beforeEach(async ({ page }) => {
   await page.goto('./')
+  await button(page, 'Samples').click()
   await expect(page.getByRole('heading', { name: /Afterglow/ })).toBeVisible()
   await page.evaluate(async () => {
     await document.fonts.ready
@@ -155,7 +156,7 @@ test('all five sections work with desktop or compact navigation', async ({ page 
   await button(page, 'Return to Studio').click()
   await go(page, 'What’s new')
   await verifyLayout(page)
-  await expect(page.getByRole('article')).toHaveCount(2)
+  await expect(page.getByRole('article')).toHaveCount(3)
   await go(page, 'Studio')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Matcha')
   await expect(button(page, 'Silk')).toHaveAttribute('aria-pressed', 'true')
@@ -166,6 +167,7 @@ test('both themes survive reload and respect reduced motion', async ({ page }, i
   for (const theme of ['light', 'dark']) {
     if (theme === 'dark') await toggle.click()
     await page.reload()
+    await button(page, 'Samples').click()
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
     await expect(toggle).toHaveAttribute('aria-checked', String(theme === 'dark'))
     await page.evaluate(async () => {
@@ -196,7 +198,7 @@ test('storage restrictions keep theme controls usable', async ({ page }) => {
   await expect(toggle).toHaveAttribute('aria-checked', 'true')
   await toggle.click()
   await expect(toggle).toHaveAttribute('aria-checked', 'false')
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page.getByRole('img', { name: /Afterglow Linear/ })).toBeVisible()
 })
 
 test('scrolling the inspector leaves the canvas fixed', async ({ page }) => {
@@ -238,11 +240,15 @@ test('viewport changes keep the shell within the page', async ({ page }, info) =
       [1920, 1080],
     ],
   } as const
+  await button(page, 'Back to editor').click()
   const profile = info.project.name as keyof typeof sizes
   for (const [width, height] of sizes[profile]) {
     await test.step(width + ' × ' + height, async () => {
       await page.setViewportSize({ width, height })
       await verifyLayout(page)
+      await button(page, 'Samples').click()
+      await verifyLayout(page)
+      await button(page, 'Back to editor').click()
     })
   }
 })

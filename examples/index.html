@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solstice · Chromafold export examples</title>
+    <link rel="stylesheet" href="linear.css" />
+    <link rel="stylesheet" href="radial.css" />
+    <link rel="stylesheet" href="conic.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #f8f6f5;
+        color: #211c2b;
+        font:
+          15px/1.55 system-ui,
+          sans-serif;
+        margin: 0;
+      }
+      main {
+        max-width: 1450px;
+        margin: auto;
+        padding: clamp(20px, 4vw, 64px);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 650;
+        font-size: 20px;
+        letter-spacing: -0.04em;
+      }
+      h1 {
+        font:
+          normal clamp(54px, 7vw, 94px)/1 Georgia,
+          serif;
+        letter-spacing: -0.065em;
+        margin: 48px 0 12px;
+      }
+      p {
+        max-width: 700px;
+        color: #625868;
+        margin: 0 0 28px;
+      }
+      section {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      article {
+        background: white;
+        border-radius: 22px;
+        padding: 18px;
+        border: 1px solid #ebe4eb;
+      }
+      h2 {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        font-size: 19px;
+        font-weight: 600;
+        margin: 0 0 14px;
+        letter-spacing: -0.03em;
+      }
+      span {
+        font-size: 12px;
+        color: #655a6d;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      figure {
+        margin: 0;
+      }
+      figure img,
+      .gradient {
+        width: 100%;
+        height: auto;
+        display: block;
+        aspect-ratio: 1;
+        border-radius: 12px;
+      }
+      figcaption {
+        text-align: center;
+        font-size: 11px;
+        letter-spacing: 0.07em;
+        font-weight: 600;
+        color: #675f71;
+        padding: 6px;
+      }
+      nav {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        margin-top: 14px;
+        border-top: 1px solid #eee7ea;
+        padding: 14px 0 0;
+      }
+      a {
+        color: #3b248d;
+        text-underline-offset: 4px;
+      }
+      @media (max-width: 1060px) {
+        section {
+          grid-template-columns: 1fr;
+        }
+        main {
+          max-width: 690px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand">
+        <img src="../public/mark.svg" width="28" height="28" alt="" />Chromafold
+      </div>
+      <h1>Solstice</h1>
+      <p>
+        Three gradients share the same colour stops. Each pair shows the exported CSS on the left
+        and the 1080 × 1080 PNG on the right. To edit a design, save its JSON and choose
+        <strong>Import JSON</strong> in Studio.
+      </p>
+      <section aria-label="Export comparisons">
+        <article>
+          <h2>Linear<span>127°</span></h2>
+          <div class="pair">
+            <figure>
+              <div
+                class="solstice-linear gradient"
+                role="img"
+                aria-label="Linear CSS gradient"
+              ></div>
+              <figcaption>CSS</figcaption>
+            </figure>
+            <figure>
+              <img src="linear.png" width="1080" height="1080" alt="Linear PNG gradient" />
+              <figcaption>PNG</figcaption>
+            </figure>
+          </div>
+          <nav aria-label="Linear files">
+            <a href="linear.css">View CSS</a>
+            <a href="linear.png" download>Save PNG</a>
+            <a href="linear.json" download>Save JSON</a>
+          </nav>
+        </article>
+
+        <article>
+          <h2>Radial<span>30% × 40%</span></h2>
+          <div class="pair">
+            <figure>
+              <div
+                class="solstice-radial gradient"
+                role="img"
+                aria-label="Radial CSS gradient"
+              ></div>
+              <figcaption>CSS</figcaption>
+            </figure>
+            <figure>
+              <img src="radial.png" width="1080" height="1080" alt="Radial PNG gradient" />
+              <figcaption>PNG</figcaption>
+            </figure>
+          </div>
+          <nav aria-label="Radial files">
+            <a href="radial.css">View CSS</a>
+            <a href="radial.png" download>Save PNG</a>
+            <a href="radial.json" download>Save JSON</a>
+          </nav>
+        </article>
+
+        <article>
+          <h2>Conic<span>90° · 30% × 40%</span></h2>
+          <div class="pair">
+            <figure>
+              <div class="solstice-conic gradient" role="img" aria-label="Conic CSS gradient"></div>
+              <figcaption>CSS</figcaption>
+            </figure>
+            <figure>
+              <img src="conic.png" width="1080" height="1080" alt="Conic PNG gradient" />
+              <figcaption>PNG</figcaption>
+            </figure>
+          </div>
+          <nav aria-label="Conic files">
+            <a href="conic.css">View CSS</a>
+            <a href="conic.png" download>Save PNG</a>
+            <a href="conic.json" download>Save JSON</a>
+          </nav>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

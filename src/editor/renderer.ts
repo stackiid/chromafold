@@ -1,0 +1,99 @@
+import { percent, type Design } from './design'
+
+type Scene = { design: Design; width: number; height: number; time: number }
+type Paint = { css: string; fill: (ctx: CanvasRenderingContext2D) => CanvasGradient }
+type Renderer = (scene: Scene) => Paint
+
+// CSS measures clockwise from 12 o'clock. Canvas measures from 3 o'clock.
+function radians(angle: number) {
+  return ((angle - 90) * Math.PI) / 180
+}
+function centre({
+  design: {
+    gradient: { origin },
+  },
+  width,
+  height,
+}: Scene) {
+  return {
+    x: origin.x * width,
+    y: origin.y * height,
+    css: percent(origin.x) + '% ' + percent(origin.y) + '%',
+  }
+}
+
+const linear: Renderer = ({ design, width, height }) => {
+  const { angle } = design.gradient
+  const dx = Math.cos(radians(angle)),
+    dy = Math.sin(radians(angle))
+  const span = (Math.abs(width * dx) + Math.abs(height * dy)) / 2
+  return {
+    css: angle + 'deg',
+    fill: (ctx) =>
+      ctx.createLinearGradient(
+        width / 2 - span * dx,
+        height / 2 - span * dy,
+        width / 2 + span * dx,
+        height / 2 + span * dy,
+      ),
+  }
+}
+const radial: Renderer = (scene) => {
+  const { x, y, css } = centre(scene)
+  const radius = Math.hypot(Math.max(x, scene.width - x), Math.max(y, scene.height - y))
+  return {
+    css: 'circle farthest-corner at ' + css,
+    fill: (ctx) => ctx.createRadialGradient(x, y, 0, x, y, radius),
+  }
+}
+const conic: Renderer = (scene) => {
+  const { x, y, css } = centre(scene)
+  const { angle } = scene.design.gradient
+  return {
+    css: 'from ' + angle + 'deg at ' + css,
+    fill: (ctx) => ctx.createConicGradient(radians(angle), x, y),
+  }
+}
+const renderers = { Linear: linear, Radial: radial, Conic: conic }
+
+export function renderScene(scene: Scene) {
+  const {
+    design: {
+      gradient: { kind, stops },
+    },
+    width,
+    height,
+  } = scene
+  const paint = renderers[kind](scene)
+  const list = stops.map((s) => s.colour + ' ' + percent(s.position) + '%')
+  const image = kind.toLowerCase() + '-gradient(' + [paint.css, ...list].join(', ') + ')'
+  return {
+    image,
+    css: 'background-image: ' + image + ';',
+    draw(canvas: HTMLCanvasElement) {
+      if (canvas.width !== width) canvas.width = width
+      if (canvas.height !== height) canvas.height = height
+      const ctx = canvas.getContext('2d')
+      if (!ctx) throw new Error('Canvas 2D is unavailable in this browser.')
+      const brush = paint.fill(ctx)
+      for (const stop of stops) brush.addColorStop(stop.position, stop.colour)
+      ctx.fillStyle = brush
+      ctx.fillRect(0, 0, width, height)
+    },
+  }
+}
+
+export function outputScene(design: Design) {
+  return renderScene({ design, ...design.frame, time: 0 })
+}
+
+export async function pngBlob(design: Design) {
+  const canvas = document.createElement('canvas')
+  outputScene(design).draw(canvas)
+  return new Promise<Blob>((resolve, reject) => {
+    canvas.toBlob(
+      (blob) => (blob ? resolve(blob) : reject(new Error('PNG encoding failed.'))),
+      'image/png',
+    )
+  })
+}

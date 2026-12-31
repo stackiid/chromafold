@@ -5,3 +5,6 @@ playwright-report/
 coverage/
 test-results/
 public/third-party-licenses.txt
+# Keep the actual editor downloads and pasted CSS samples intact.
+examples/*.json
+examples/*.css

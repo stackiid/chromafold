@@ -1,26 +1,24 @@
 import { ArrowRight, ArrowUpRight, Bookmark, Check } from 'lucide-react'
 import { Artwork } from './studio/Artwork'
-import { colourways, samples, type Appearance, type Swatch } from './studio/samples'
+import { colourways, samples, type Appearance, type Study, type Swatch } from './studio/samples'
 import type { Section } from './ui/Header'
 import { Dialog } from './ui/Dialog'
 import original from './assets/afterglow.svg'
 
 const summaries = {
-  Gallery:
-    'Try one of six sample compositions in Studio. Editable templates are planned for Phase 11.',
-  Palette:
-    'Choose a colour preset to preview in Studio. The full colour library is planned for Phase 4.',
+  Gallery: 'Explore six fixed studies. Choose Back to editor to return to your gradient.',
+  Palette: 'Apply a four-colour preset to your current gradient or sample study.',
   Saved: 'Your collection',
   'What’s new': 'The latest changes to Chromafold.',
 }
 type Props = {
   section: Exclude<Section, 'Studio'>
-  value: Appearance
+  choice: Study | undefined
   open: (patch: Partial<Appearance>) => void
   notes: () => void
 }
 
-export function Sections({ section, value, open, notes }: Props) {
+export function Sections({ section, choice, open, notes }: Props) {
   return (
     <main tabIndex={-1} id="main" className="sections-page">
       <div className="section-wrap">
@@ -54,7 +52,7 @@ export function Sections({ section, value, open, notes }: Props) {
                 type="button"
                 key={study.name}
                 aria-label={study.name}
-                aria-current={study === value.study ? 'true' : undefined}
+                aria-current={study === choice ? 'true' : undefined}
                 aria-description={study.swatches.map(([name, hex]) => name + ' ' + hex).join(', ')}
                 className="gallery-item glass"
                 onClick={() => open({ study })}
@@ -66,7 +64,7 @@ export function Sections({ section, value, open, notes }: Props) {
                 </span>
                 <span className="gallery-name">
                   {study.name}
-                  {study === value.study ? (
+                  {study === choice ? (
                     <Check size={18} aria-hidden="true" />
                   ) : (
                     <ArrowUpRight size={18} aria-hidden="true" />
@@ -88,6 +86,17 @@ export function Sections({ section, value, open, notes }: Props) {
         )}
         {section === 'What’s new' && (
           <div className="news">
+            <article className="glass">
+              <span className="eyebrow">Phase 03 · Gradient editor</span>
+              <h2>Create a gradient</h2>
+              <p>
+                Move colour stops, adjust the angle or origin and undo changes. Copy CSS, download a
+                square PNG or export JSON to reopen your work.
+              </p>
+              <button type="button" className="btn" onClick={() => open({})}>
+                Open Studio <ArrowRight size={16} aria-hidden="true" />
+              </button>
+            </article>
             <article className="glass">
               <span className="eyebrow">Phase 02 · Studio preview</span>
               <h2>Explore the workspace</h2>
@@ -120,15 +129,19 @@ export function ProjectNotes({ close }: { close: () => void }) {
   return (
     <Dialog title="Project notes" close={close}>
       <div className="dialog-copy">
-        <span className="eyebrow">Phase 02 of 15</span>
-        <h3>Studio preview</h3>
+        <span className="eyebrow">Phase 03 of 15</span>
+        <h3>Gradient editor</h3>
         <p>
-          Choose a style and a colour preset, then try a title treatment in Text. Select a colour
-          tag to see its value. Use Escape to dismiss a dialog or collapse the controls.
+          Choose Linear, Radial or Conic. Drag a colour stop below the canvas or focus it and use
+          arrow keys. Hold Shift for 10% steps. Press Enter to apply a typed value.
         </p>
         <p>
-          These are fixed sample studies. Editable gradients, undo and the first exports are planned
-          for Phase 3. Only the theme is remembered after a refresh.
+          Use Ctrl or ⌘ with Z to undo and Shift+Z to redo. The preview fills its container. Export
+          shows the exact square PNG. Guides and sample text stay out of the file.
+        </p>
+        <p>
+          Download JSON before refreshing. Only your theme is remembered. Samples opens the original
+          studies without changing your gradient.
         </p>
         <dl>
           <div>

@@ -20,10 +20,10 @@ test('loads all production assets under the configured path and survives refresh
     if (stage === 'refresh') await page.reload()
 
     await expect(page).toHaveTitle(/Chromafold/)
-    await expect(page.getByRole('heading', { name: /Afterglow/ })).toBeVisible()
+    await expect(page.getByRole('img', { name: /Afterglow Linear/ })).toBeVisible()
     await expect(
-      page.getByRole('group', { name: 'Sample styles' }).getByRole('button'),
-    ).toHaveCount(6)
+      page.getByRole('group', { name: 'Gradient types' }).getByRole('button'),
+    ).toHaveCount(3)
     await expect(page).toHaveURL(baseURL)
     const state = await page.evaluate(async () => {
       await document.fonts.ready
@@ -36,7 +36,7 @@ test('loads all production assets under the configured path and survives refresh
       }
     })
     expect(state.font).toBe(true)
-    expect(state.images).toHaveLength(3)
+    expect(state.images).toHaveLength(1)
     expect(state.images.every((width) => width > 0)).toBe(true)
     expect(state.overflow).toBe(false)
   }

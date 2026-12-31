@@ -2,7 +2,7 @@
 
 The target is a free, browser-only tool for developers. A visitor should eventually be able to start with a preset, edit it locally and use the result in a project without signing in. The reference observations below come from the 13 December 2026 desktop review of [FeralUI Gradient Builder](https://feralui.dev/gradients). The implementation uses original assets and algorithms.
 
-**Current state** — The [Phase 2 Studio](PHASE-02.md) has working navigation, responsive controls, themes, in-tab fullscreen and previews of six styles and eight palettes. These fixed samples are for visual review. The 33 editable styles, full colour library, saving and exports remain on the roadmap.
+**Current state** — The [Phase 3 editor](PHASE-03.md) supports linear, radial and conic gradients with editable colour stops, local history, responsive CSS, 1080 × 1080 PNG and version 1 JSON. The six artwork samples remain separate. The tables below describe the longer-term goals. See the [matrix](style-matrix.csv) for current renderer status.
 
 ## Five sections
 

@@ -1,0 +1,191 @@
+import { useEffect, useRef, useState } from 'react'
+import { Check, Copy, Download, FileJson, FileUp } from 'lucide-react'
+import { Dialog } from '../ui/Dialog'
+import { designJSON, maxBytes, parseDesign, type Design } from './design'
+import { GradientCanvas } from './GradientCanvas'
+import { outputScene, pngBlob } from './renderer'
+
+function save(blob: Blob, file: string) {
+  const url = URL.createObjectURL(blob)
+  const anchor = document.createElement('a')
+  anchor.href = url
+  anchor.download = file
+  document.body.append(anchor)
+  anchor.click()
+  anchor.remove()
+  window.setTimeout(() => URL.revokeObjectURL(url), 30000)
+}
+
+type Common = { close: () => void }
+export function ExportDialog({
+  doc,
+  close,
+  manual = false,
+}: { doc: Design; manual?: boolean } & Common) {
+  const field = useRef<HTMLTextAreaElement>(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [copyState, setCopyState] = useState<'ready' | 'manual' | 'copied'>(
+    manual ? 'manual' : 'ready',
+  )
+  useEffect(() => {
+    if (manual) {
+      field.current?.focus()
+      field.current?.select()
+    }
+  }, [manual])
+  const css = outputScene(doc).css
+  const name = 'chromafold-' + doc.gradient.kind.toLowerCase()
+  async function png() {
+    setError('')
+    setBusy(true)
+    try {
+      save(await pngBlob(doc), name + '.png')
+    } catch {
+      setError('Could not create a PNG. Check Canvas 2D support or use the CSS below.')
+    } finally {
+      setBusy(false)
+    }
+  }
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(css)
+      setCopyState('copied')
+    } catch {
+      setCopyState('manual')
+      field.current?.focus()
+      field.current?.select()
+    }
+  }
+  return (
+    <Dialog title="Export gradient" close={close}>
+      <div className="transfer">
+        <div className="export-frame">
+          <div className="square-preview">
+            <GradientCanvas doc={doc} exact />
+          </div>
+          <div>
+            <h3>{doc.gradient.kind} gradient</h3>
+            <p>1080 × 1080 px · PNG</p>
+            <p>Square preview. Excludes guides and sample text.</p>
+          </div>
+        </div>
+        <button className="btn btn-dark" type="button" onClick={() => void png()} disabled={busy}>
+          <Download size={17} />
+          {busy ? 'Preparing PNG…' : 'Download PNG'}
+        </button>
+        <div className="code-heading">
+          <label htmlFor="css-output">CSS</label>
+          <button className="btn" type="button" onClick={() => void copy()}>
+            {copyState === 'copied' ? <Check size={15} /> : <Copy size={15} />}
+            {copyState === 'copied' ? 'Copied' : 'Copy CSS'}
+          </button>
+        </div>
+        <textarea
+          ref={field}
+          readOnly
+          rows={4}
+          id="css-output"
+          value={css}
+          onFocus={(e) => e.currentTarget.select()}
+          onClick={(e) => e.currentTarget.select()}
+        />
+        {copyState === 'manual' && (
+          <p role="status">
+            Select the CSS and press Ctrl+C or ⌘C. On mobile, press and hold to copy.
+          </p>
+        )}
+        <button
+          type="button"
+          className="btn"
+          onClick={() => {
+            try {
+              save(new Blob([designJSON(doc)], { type: 'application/json' }), name + '.json')
+            } catch {
+              setError('Could not download JSON. Check your browser’s download settings.')
+            }
+          }}
+        >
+          <FileJson size={17} />
+          Download JSON
+        </button>
+        <p>Import the JSON to edit this gradient again.</p>
+        {error && <p role="alert">{error}</p>}
+      </div>
+    </Dialog>
+  )
+}
+
+export function ImportDialog({ load, close }: Common & { load: (doc: Design) => void }) {
+  const [text, setText] = useState('')
+  const [error, setError] = useState('')
+  const [reading, setReading] = useState(false)
+  async function read(file: File) {
+    setReading(true)
+    setError('')
+    setText('')
+    try {
+      if (file.size > maxBytes) {
+        setError('Choose a JSON file of 32 KB or less.')
+        return
+      }
+      setText(await file.text())
+    } catch {
+      setError('Could not read the file. Paste its JSON below.')
+    } finally {
+      setReading(false)
+    }
+  }
+  return (
+    <Dialog title="Import JSON" close={close}>
+      <div className="transfer">
+        <p>
+          Choose a Chromafold design or paste its JSON. Importing replaces the current gradient. You
+          can undo it.
+        </p>
+        <input
+          className="file-field"
+          aria-label="Choose JSON file"
+          type="file"
+          accept="application/json,.json"
+          disabled={reading}
+          onChange={(e) => {
+            const file = e.currentTarget.files?.[0]
+            if (file) void read(file)
+            e.currentTarget.value = ''
+          }}
+        />
+        <label htmlFor="json-text">Design JSON</label>
+        <textarea
+          id="json-text"
+          spellCheck={false}
+          placeholder="Paste JSON here"
+          value={text}
+          disabled={reading}
+          rows={7}
+          onChange={(e) => {
+            setText(e.currentTarget.value)
+            setError('')
+          }}
+        />
+        {error && <p role="alert">{error}</p>}
+        <button
+          className="btn btn-dark"
+          type="button"
+          disabled={reading || !text.trim()}
+          onClick={() => {
+            try {
+              load(parseDesign(text))
+              close()
+            } catch (e) {
+              setError(e instanceof Error ? e.message : 'Could not import design.')
+            }
+          }}
+        >
+          <FileUp size={17} />
+          {reading ? 'Reading…' : 'Import design'}
+        </button>
+      </div>
+    </Dialog>
+  )
+}

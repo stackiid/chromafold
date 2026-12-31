@@ -1,10 +1,10 @@
 # Phase 2 review · Responsive Studio
 
-**Ready for visual approval.** [Phase 1](PHASE-01.md) is approved. The current build is 0.2.0. Phase 3 has not started. Nothing has been published.
+**Approved.** The six Phase 2 captures below are the visual baseline for later changes. See [Phase 3](PHASE-03.md) for the current build.
 
 ## Compare the layouts
 
-The [previous desktop](review/desktop.png), [previous phone](review/phone.png) and [original notes](review/notes.png) show the Phase 1 preview. The six new captures below are proposed baselines. All use the same original Afterglow artwork so the spacing, type and controls can be compared directly.
+The [previous desktop](review/desktop.png), [previous phone](review/phone.png) and [original notes](review/notes.png) show the Phase 1 preview. The six new captures below are the approved baselines. All use the same original Afterglow artwork so the spacing, type and controls can be compared directly.
 
 | Layout               | Light                                      | Dark                                     | What to look for                                                        |
 | -------------------- | ------------------------------------------ | ---------------------------------------- | ----------------------------------------------------------------------- |
@@ -62,5 +62,5 @@ The test environment used Linux, Node.js 24, npm 11 and headless Chromium 158 vi
 
 - [x] Compare three layouts in two themes and check for clipping, blocked targets and unexpected document scrolling.
 - [x] Verify tab and dialog navigation, Escape, focus return and theme changes after refresh.
-- [ ] Maintainer approves the six captures as the baseline for future visual comparisons.
-- [ ] Maintainer authorizes Phase 3.
+- [x] Maintainer approves the six captures as the baseline for future visual comparisons.
+- [x] Maintainer authorizes Phase 3.

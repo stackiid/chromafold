@@ -1,3 +1,5 @@
+import { Controls } from '../editor/Controls'
+import type { Editor } from '../editor/useEditor'
 import { useRef, type KeyboardEvent } from 'react'
 import {
   ChevronRight,
@@ -18,6 +20,8 @@ const tabs = [
 ] as const
 export type Tab = (typeof tabs)[number]['name']
 type Props = {
+  editor: Editor | null
+  toggleSamples: () => void
   value: Appearance
   update: (patch: Partial<Appearance>) => void
   tab: Tab
@@ -29,6 +33,8 @@ type Props = {
 }
 
 export function Inspector({
+  editor,
+  toggleSamples,
   value,
   update,
   tab,
@@ -63,6 +69,11 @@ export function Inspector({
       hidden={!open}
       onKeyDown={(e) => {
         if (e.key === 'Escape') {
+          if (editor?.pending) {
+            e.preventDefault()
+            editor.cancel()
+            return
+          }
           e.preventDefault()
           collapse()
         }
@@ -105,11 +116,15 @@ export function Inspector({
           aria-labelledby={'tab-' + name}
           className="inspector-scroll"
         >
-          {name === 'Design' && (
+          {name === 'Design' && editor && <Controls editor={editor} samples={toggleSamples} />}
+          {name === 'Design' && !editor && (
             <>
               <section>
                 <div className="group-heading">
-                  <h2>Gradient style</h2>
+                  <h2>Sample styles</h2>
+                  <button type="button" className="inline-tool" onClick={toggleSamples}>
+                    Back to editor
+                  </button>
                   <button
                     type="button"
                     aria-label="About sample styles"
@@ -183,7 +198,9 @@ export function Inspector({
                   ))}
                 </div>
               </section>
-              <p className="muted-caption">Static studies · Editing in development</p>
+              <p className="muted-caption">
+                Fixed studies · Return to the editor to create a gradient
+              </p>
             </>
           )}
           {name === 'Text' && (
@@ -221,8 +238,8 @@ export function Inspector({
                   ))}
                 </div>
                 <p className="aside-copy">
-                  The sample title follows your colour preset. Custom text layers are planned for
-                  Phase 10.
+                  The title is a preview only and is excluded from exports. Custom text layers are
+                  planned for Phase 10.
                 </p>
               </section>
             </>

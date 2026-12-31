@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "chromafold-fixture-radial",
+  "name": "Solstice",
+  "seed": 25,
+  "frame": {
+    "width": 1080,
+    "height": 1080
+  },
+  "layers": [
+    {
+      "type": "gradient",
+      "ref": "paint"
+    }
+  ],
+  "gradient": {
+    "id": "paint",
+    "kind": "Radial",
+    "angle": 90,
+    "origin": {
+      "x": 0.3,
+      "y": 0.4
+    },
+    "stops": [
+      {
+        "id": "start",
+        "colour": "#FFDB89",
+        "position": 0
+      },
+      {
+        "id": "middle",
+        "colour": "#FB5278",
+        "position": 0.5
+      },
+      {
+        "id": "end",
+        "colour": "#4533CA",
+        "position": 1
+      }
+    ]
+  }
+}

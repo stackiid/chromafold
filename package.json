@@ -1,8 +1,8 @@
 {
   "name": "chromafold",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "Chromafold, an open-source gradient editor for developers. Responsive Studio preview.",
+  "description": "Chromafold, a browser-based gradient editor with PNG, CSS and JSON output.",
   "license": "MIT",
   "type": "module",
   "engines": {
