@@ -5,12 +5,19 @@ import './styles/base.css'
 import './styles/responsive.css'
 import './styles/editor.css'
 import './styles/mesh.css'
+import './styles/projects.css'
+import { Workspace } from './projects/workspace'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Missing application root')
 
-createRoot(root).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const book = new Workspace()
+const ui = createRoot(root)
+root.textContent = 'Opening Chromafold…'
+void book.start().then(() => {
+  ui.render(
+    <StrictMode>
+      <App book={book} />
+    </StrictMode>,
+  )
+})

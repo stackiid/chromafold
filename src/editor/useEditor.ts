@@ -1,9 +1,9 @@
 import { useEffect, useReducer, useState } from 'react'
 import { historyOf, reduceHistory } from './history'
-import { newDesign, type Design } from './design'
+import type { Design } from './design'
 
-export function useEditor(active: boolean) {
-  const [history, dispatch] = useReducer(reduceHistory, undefined, () => historyOf(newDesign()))
+export function useEditor(active: boolean, initial: Design, draftStatus: string) {
+  const [history, dispatch] = useReducer(reduceHistory, initial, historyOf)
   const [selection, select] = useState('')
   const doc = history.present
   const selected =
@@ -28,6 +28,7 @@ export function useEditor(active: boolean) {
   }, [active])
   return {
     doc,
+    draftStatus,
     selected,
     select,
     edit: (next: Design) => dispatch({ type: 'edit', next }),

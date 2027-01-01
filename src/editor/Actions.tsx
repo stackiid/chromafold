@@ -1,9 +1,10 @@
-import { Check, Code2, Download, FileUp, Redo2, Undo2 } from 'lucide-react'
+import type { ProjectAction } from '../projects/Dialogs'
+import { Bookmark, Share2, Check, Code2, Download, FileUp, Redo2, Undo2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { Editor } from './useEditor'
 import { exportCSS } from './renderer'
 
-export type Transfer = 'export' | 'manual' | 'import'
+export type Transfer = ProjectAction | 'export' | 'manual' | 'import'
 export function Actions({
   editor,
   transfer,
@@ -50,10 +51,13 @@ export function Actions({
         >
           <Redo2 size={17} />
         </button>
-        <h1 title={doc.name + ' · ' + doc.gradient.kind}>
-          {doc.name}
-          <span> · {doc.gradient.kind}</span>
-        </h1>
+        <div className="draft-title">
+          <h1 title={doc.name + ' · ' + doc.gradient.kind}>
+            {doc.name}
+            <span> · {doc.gradient.kind}</span>
+          </h1>
+          <small role="status">{editor.draftStatus}</small>
+        </div>
       </div>
       <div className="action-group">
         <button
@@ -65,6 +69,27 @@ export function Actions({
           onClick={() => transfer('import')}
         >
           <FileUp size={17} />
+        </button>
+        <button
+          type="button"
+          className="btn quick-save"
+          aria-haspopup="dialog"
+          aria-label="Save project"
+          title={'Save project · ' + editor.draftStatus}
+          onClick={() => transfer('save')}
+        >
+          <Bookmark size={17} />
+          <span>Save</span>
+        </button>
+        <button
+          type="button"
+          className="btn btn-round"
+          aria-haspopup="dialog"
+          aria-label="Share design"
+          title="Share design"
+          onClick={() => transfer('share')}
+        >
+          <Share2 size={17} />
         </button>
         <button
           className="btn quick-css"

@@ -5,7 +5,7 @@ Fields,Sunrise,"Paint blending, angle, curvature, brush texture and grain","Bend
 Fields,Aurora,"Light scale, folds, drift, speed and direction",Blend luminous ribbons in a fragment shader. Check for clipping in highlights.,6,Planned
 Fields,Silk,"Static or moving folds, depth, gathering, lighting and weave",Generate a height field and use its normals for lighting. Test the still frame against paused motion.,8,Planned
 Fields,Watercolors,"Wetness, pigments, dry edges, paper texture, layers and seed",Combine noise masks and edge darkening. Reopening a saved seed should reproduce the wash.,8,Planned
-Fields,Mesh,"Editable anchors, colour balance, shuffle and reset",Start with smooth weighted interpolation. Test that dragging an anchor moves its colour at all frame sizes.,4,Implemented - review pending
+Fields,Mesh,"Editable anchors, colour balance, shuffle and reset",Start with smooth weighted interpolation. Test that dragging an anchor moves its colour at all frame sizes.,4,Implemented - approved
 Fields,Still,"Composition, mixing, rotation, grain and wave displacement",Use a deterministic coordinate transform. A saved still must remain stable after reload.,6,Planned
 Fields,Retro,Preset colours and motion speed,Animate soft colour masks with a fixed grain texture. Check the pause state.,6,Planned
 Fields,iOS,Preset-based soft blends with editable colours,Build original layered contours and soft highlights. Check smooth transitions at high resolution.,6,Planned

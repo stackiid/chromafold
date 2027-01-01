@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react'
+import { useLayoutEffect, useSyncExternalStore, useState, type CSSProperties } from 'react'
 import { Header, type Section } from './ui/Header'
 import { Studio, Viewer } from './studio/Studio'
 import { initial, paletteVars, type Appearance, type Swatch } from './studio/samples'
@@ -9,8 +9,17 @@ import { applyPalette, selectedPalette, changeStop } from './editor/design'
 import { ExportDialog, ImportDialog } from './editor/Transfer'
 import type { Transfer } from './editor/Actions'
 
+import { SaveDialog, ShareDialog, BackupDialog, RestoreDialog } from './projects/Dialogs'
+import type { Workspace } from './projects/workspace'
+import { Saved } from './projects/Saved'
+import { Notices } from './projects/Notices'
 type Modal = 'notes' | 'fullscreen' | Transfer | Swatch | null
-export function App() {
+type Props = { book: Workspace }
+export function App({ book }: Props) {
+  const state = useSyncExternalStore(book.subscribe, book.snapshot)
+  return <Session book={book} key={state.session} />
+}
+function Session({ book }: Props) {
   const [section, setSection] = useState<Section>('Studio')
   const [tab, selectTab] = useState<Tab>('Design')
   const [samples, setSamples] = useState(false)
@@ -18,8 +27,23 @@ export function App() {
   const [view, changeView] = useState<Appearance>({ ...initial, title: false })
   const [panel, setPanel] = useState(true)
   const [modal, setModal] = useState<Modal>(null)
-  const editor = useEditor(!samples && section === 'Studio' && !modal)
-  const { doc } = editor
+  const state = book.snapshot()
+  const status = state.shared
+    ? 'Shared copy'
+    : state.problem
+      ? 'Autosave paused'
+      : state.pending
+        ? 'Saving draft…'
+        : state.restored
+          ? 'Draft restored'
+          : state.changed
+            ? 'Draft saved'
+            : 'Local draft'
+  const editor = useEditor(!samples && section === 'Studio' && !modal, state.work.design, status)
+  const { doc, pending } = editor
+  useLayoutEffect(() => {
+    if (!pending) book.observe(doc)
+  }, [book, doc, pending])
   const choice = selectedPalette(doc)
   const value = samples ? sample : view
   const stops = doc.gradient.stops
@@ -67,7 +91,8 @@ export function App() {
     <div className="app" style={surface}>
       <div className="backdrop" aria-hidden="true" />
       <div className="shell">
-        <Header {...{ section, goTo, notes }} />
+        <Header {...{ section, goTo, notes }} count={state.cards.length} />
+        <Notices book={book} backup={() => setModal('backup')} />
         {section === 'Studio' ? (
           <Studio
             {...{ value, update, tab, selectTab, notes, toggleSamples }}
@@ -78,6 +103,8 @@ export function App() {
             togglePanel={() => setPanel((current) => !current)}
             fullscreen={() => setModal('fullscreen')}
           />
+        ) : section === 'Saved' ? (
+          <Saved book={book} restore={() => setModal('restore')} back={() => goTo('Studio')} />
         ) : (
           <Sections
             key={section}
@@ -95,12 +122,30 @@ export function App() {
           />
         )}
       </div>
+      {state.message && (
+        <div className="project-toast glass" role="status">
+          {state.message}
+        </div>
+      )}
+      {modal === 'save' && (
+        <SaveDialog book={book} close={close} openFiles={() => setModal('backup')} />
+      )}
+      {modal === 'share' && <ShareDialog book={book} close={close} />}
+      {modal === 'backup' && (
+        <BackupDialog book={book} close={close} restore={() => setModal('restore')} />
+      )}
+      {modal === 'restore' && <RestoreDialog book={book} close={close} />}
       {modal === 'notes' && <ProjectNotes close={close} />}
       {modal === 'fullscreen' && (
         <Viewer {...{ value, update, close }} editor={samples ? null : editor} />
       )}
       {(modal === 'export' || modal === 'manual') && (
-        <ExportDialog doc={doc} close={close} manual={modal === 'manual'} />
+        <ExportDialog
+          backup={() => setModal('backup')}
+          doc={doc}
+          close={close}
+          manual={modal === 'manual'}
+        />
       )}
       {modal === 'import' && (
         <ImportDialog

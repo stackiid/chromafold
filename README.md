@@ -2,11 +2,19 @@
 
 A free, open-source gradient editor for developers, built for static hosting.
 
-**Phase 4 of 15 · Colour tools, mesh and framing are ready for review.** Phases 1–3 are approved. Work with linear, radial, conic and mesh gradients. Choose from 126 named colours or mix your own, then export the design as PNG, CSS or editable JSON.
+**Phase 5 of 15 · Local projects, recovery and sharing are ready for review.** Phases 1–4 are approved. Edit linear, radial, conic and mesh gradients locally. Keep named copies in the browser, download backups or share editable designs without an account.
 
-![Chromafold mesh editor](docs/review/phase-04/desktop-mesh.png)
+![Six projects in the Saved view](docs/review/phase-05/desktop-saved.png)
 
-[Phone preview](docs/review/phase-04/phone-mesh.png) · [Phase 4 review and example downloads](docs/PHASE-04.md) · [Feature comparison](docs/FEATURES.md) · [Implementation roadmap](docs/ROADMAP.md)
+[Phone preview](docs/review/phase-05/phone-saved.png) · [Phase 5 review](docs/PHASE-05.md) · [Feature comparison](docs/FEATURES.md) · [Implementation roadmap](docs/ROADMAP.md)
+
+## Save and share
+
+- **Draft** — Studio writes completed edits to IndexedDB automatically. A reload restores your last committed draft. Unapplied input, undo history and view settings do not survive a reload. Your theme preference stays in localStorage.
+- **Save** — Choose a name and select **Save to collection**. This creates a separate snapshot. Open **Saved** to reopen, duplicate, download or remove a project. Opening a project asks before replacing the working draft.
+- **Backup** — Use **Export → Project backup** to attach reference images or download a .chromafold file. Reopen it from **Saved → Open backup**. Try [the portrait project](examples/afterglow.chromafold). Reference images travel with the file and stay off the canvas.
+- **Share** — Copy an editable link. It includes the gradient settings and name. Attached files, preferences, history and saved projects stay local. A link opens a separate workspace with autosave off. Use **Save** to keep a copy, then **Back to draft** to resume your own work.
+- **Storage limits** — Browser data is specific to the browser profile, site and app path. Clearing site data or closing private browsing can remove it. Keep separate backups. If a warning appears, download the current backup before reloading. If a different tab changed the draft, return to the newly saved version after backing up your own work.
 
 ## Try the editor
 
@@ -14,7 +22,7 @@ A free, open-source gradient editor for developers, built for static hosting.
 2. Choose a ring, open **Palette**, filter by **Blue** and search for **Cobalt**. Check the target stop and click the swatch. Studio reopens with that colour applied. Click a colour in the inspector to mix a custom shade, or type a hex value and press Enter.
 3. Drag a row by its grip or focus the grip and use the arrow keys. On a ring, origin or divider, use arrows for small adjustments and hold Shift for steps of 10 percentage points. Undo with Ctrl+Z or ⌘Z and add Shift to redo.
 4. Expand **Texture** to adjust softening or grain. Use the **Fit** menu to choose a locked frame for an exact preview. Fit fills the workspace and exports a square. Choose **9:16** for 1080 × 1920.
-5. Open **Export** to check the final framing and download the files. **Download JSON before refreshing.** Only the theme persists locally. Use **Import JSON** to reopen a design from this or the previous version.
+5. Open **Export** to check the final framing and download the files. Use **Import JSON** for a gradient-only document from this or an earlier release. Project backups also include the attached reference files.
 6. **Copy CSS** gives a native gradient for plain linear, radial and conic designs. Mesh and textured artwork use a PNG embedded in CSS to preserve the result. These declarations can be several megabytes. For smaller stylesheets, save the PNG as a separate asset and reference its URL.
 7. **Samples** opens the six earlier studies. Choose **Back to editor** to resume your active design.
 
@@ -38,7 +46,7 @@ npm run build
 npm run preview
 ```
 
-Open the URL printed by the preview server. Use HTTP to serve the compiled files because the browser loads JavaScript modules. The Phase 4 ZIP includes a ready-built `dist/` for the root path. Running the build regenerates it.
+Open the URL printed by the preview server. Use HTTP to serve the compiled files because the browser loads JavaScript modules. The Phase 5 ZIP includes a ready-built `dist/` for the root path. Running the build regenerates it.
 
 ### Check a GitHub Pages project path
 
@@ -78,20 +86,21 @@ The smoke tests use `/chromafold/` by default. Set `SMOKE_BASE_PATH` to test a d
 
 ## Source layout
 
-| Location                          | Purpose                                                                           |
-| --------------------------------- | --------------------------------------------------------------------------------- |
-| `src/main.tsx`                    | React entry point                                                                 |
-| `src/App.tsx`, `src/Sections.tsx` | Navigation, section views and project information                                 |
-| `src/editor/`                     | Versioned document, renderer, editor controls, history, file transfer and tests   |
-| `examples/`                       | Solstice and Afterglow CSS, PNG and JSON examples with an offline comparison page |
-| `src/studio/`                     | Canvas, inspector, sample artwork, fixed presets and tests                        |
-| `src/ui/`                         | Header, accessible dialog and theme preference                                    |
-| `src/styles/`                     | Tailwind entry, typography, themes, artwork and layout                            |
-| `src/assets/`                     | Artwork imported and fingerprinted by Vite                                        |
-| `public/`                         | Unhashed project mark and third-party licence notices                             |
-| `config/`                         | Base-path handling and unit tests                                                 |
-| `tests/e2e/`                      | Production browser tests                                                          |
-| `docs/`                           | Review evidence, roadmap and feature matrix                                       |
+| Location                          | Purpose                                                                            |
+| --------------------------------- | ---------------------------------------------------------------------------------- |
+| `src/main.tsx`                    | React entry point                                                                  |
+| `src/App.tsx`, `src/Sections.tsx` | Navigation, section views and project information                                  |
+| `src/editor/`                     | Versioned document, renderer, editor controls, history, file transfer and tests    |
+| `examples/`                       | Offline comparison, original gradient exports, project backups and a link fragment |
+| `src/projects/`                   | IndexedDB storage, project controls, backup format and sharing                     |
+| `src/studio/`                     | Canvas, inspector, sample artwork, fixed presets and tests                         |
+| `src/ui/`                         | Header, accessible dialog and theme preference                                     |
+| `src/styles/`                     | Tailwind entry, typography, themes, artwork and layout                             |
+| `src/assets/`                     | Artwork imported and fingerprinted by Vite                                         |
+| `public/`                         | Unhashed project mark and third-party licence notices                              |
+| `config/`                         | Base-path handling and unit tests                                                  |
+| `tests/e2e/`                      | Production browser tests                                                           |
+| `docs/`                           | Review evidence, roadmap and feature matrix                                        |
 
 ## Contributing and licensing
 

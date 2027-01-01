@@ -30,7 +30,7 @@ test('the comparison page works directly from the extracted folder without a ser
         getComputedStyle(el).backgroundImage.startsWith('url("data:image/png;base64,'),
       ),
   ).toBe(true)
-  await expect(page.getByRole('link')).toHaveCount(12)
+  await expect(page.getByRole('link')).toHaveCount(15)
   expect(external).toEqual([])
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.screenshot({ path: info.outputPath('examples.png'), fullPage: true })

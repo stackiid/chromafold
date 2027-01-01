@@ -6,9 +6,14 @@ import { useTheme } from './theme'
 const sections = ['Studio', 'Gallery', 'Palette', 'Saved', 'What’s new'] as const
 export type Section = (typeof sections)[number]
 
-type Props = { section: Section; goTo: (section: Section) => void; notes: () => void }
+type Props = {
+  count: number
+  section: Section
+  goTo: (section: Section) => void
+  notes: () => void
+}
 
-export function Header({ section, goTo, notes }: Props) {
+export function Header({ section, goTo, notes, count }: Props) {
   const { theme, toggle } = useTheme()
   const [menu, setMenu] = useState(false)
   useEffect(() => {
@@ -35,6 +40,11 @@ export function Header({ section, goTo, notes }: Props) {
             }}
           >
             {name}
+            {name === 'Saved' && count > 0 && (
+              <span className="saved-count" aria-hidden="true">
+                {count > 99 ? '99+' : count}
+              </span>
+            )}
             {compact && section === name && <Check size={17} aria-hidden="true" />}
           </button>
         ))}

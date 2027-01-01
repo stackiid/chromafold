@@ -91,8 +91,8 @@ function Anchors({ editor }: { editor: Editor }) {
             data-node={i}
             className="mesh-anchor"
             style={{
-              left: 'clamp(16px, ' + x + '%, 100% - 16px)',
-              top: 'clamp(16px, ' + y + '%, 100% - 16px)',
+              left: 'clamp(min(16px, 20cqw), ' + x + '%, 100% - min(16px, 20cqw))',
+              top: 'clamp(min(16px, 20cqh), ' + y + '%, 100% - min(16px, 20cqh))',
             }}
             aria-pressed={selected === stop.id}
             aria-label={'Mesh anchor ' + (i + 1)}

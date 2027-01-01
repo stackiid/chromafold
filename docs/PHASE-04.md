@@ -1,6 +1,6 @@
 # Phase 4 review · Colour tools, mesh and framing
 
-**Chromafold 0.4.0 is ready for review.** The maintainer approved Phase 3 on 14 December 2026. Four of the [33 planned styles](style-matrix.csv) are editable. Phase 5 has not started. Nothing has been published.
+**Chromafold 0.4.0 was approved on 14 December 2026.** The maintainer approved Phase 3 on 14 December 2026. Four of the [33 planned styles](style-matrix.csv) are editable. See [the Phase 5 handoff](PHASE-05.md). Nothing has been published.
 
 ## Review the result
 
@@ -78,5 +78,5 @@ Tests ran in headless Chromium 158 on Linux with Node.js 24 and npm 11. Mobile p
 - [x] Filter, search, apply, reorder and undo a colour using the keyboard.
 - [x] Move anchors and adjust neighbouring weights independently, then reset.
 - [x] Export and compare a guide-free 1080 × 1920 portrait.
-- [ ] Maintainer approves Phase 4.
-- [ ] Maintainer authorizes Phase 5.
+- [x] Maintainer approves Phase 4.
+- [x] Maintainer authorizes Phase 5.

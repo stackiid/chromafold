@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Editor } from './editor/useEditor'
 import { Catalogue } from './editor/Catalogue'
-import { ArrowRight, ArrowUpRight, Bookmark, Check } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import { Artwork } from './studio/Artwork'
 import { colourways, samples, type Appearance, type Study, type Swatch } from './studio/samples'
 import type { Section } from './ui/Header'
@@ -11,14 +11,13 @@ import original from './assets/afterglow.svg'
 const summaries = {
   Gallery: 'Explore six fixed studies. Choose Back to editor to return to your gradient.',
   Palette: 'Apply a four-colour preset to your current gradient or sample study.',
-  Saved: 'Your collection',
   'What’s new': 'The latest changes to Chromafold.',
 }
 type Props = {
   editor: Editor
   apply: (hex: string) => void
   samplesOpen: boolean
-  section: Exclude<Section, 'Studio'>
+  section: Exclude<Section, 'Studio' | 'Saved'>
   choice: Study | undefined
   open: (patch: Partial<Appearance>) => void
   notes: () => void
@@ -99,18 +98,20 @@ export function Sections({ section, choice, open, notes, editor, apply, samplesO
             ))}
           </div>
         )}
-        {section === 'Saved' && (
-          <div className="empty glass">
-            <Bookmark size={30} aria-hidden="true" />
-            <h2>Nothing saved yet</h2>
-            <p>Saving designs in this browser is planned for Phase 5.</p>
-            <button type="button" className="btn btn-dark" onClick={() => open({})}>
-              Return to Studio <ArrowRight size={16} aria-hidden="true" />
-            </button>
-          </div>
-        )}
         {section === 'What’s new' && (
           <div className="news">
+            <article className="glass">
+              <span className="eyebrow">Phase 05 · Local projects</span>
+              <h2>Pick up where you left off</h2>
+              <p>
+                Your draft now reopens automatically. Keep named copies in Saved, download a project
+                backup with images or share an editable gradient link.
+              </p>
+              <button type="button" className="btn" onClick={() => open({})}>
+                Open Studio
+                <ArrowRight size={16} />
+              </button>
+            </article>
             <article className="glass">
               <span className="eyebrow">Phase 04 · Mesh and colour</span>
               <h2>Shape a mesh</h2>
@@ -165,7 +166,7 @@ export function ProjectNotes({ close }: { close: () => void }) {
   return (
     <Dialog title="Project notes" close={close}>
       <div className="dialog-copy">
-        <span className="eyebrow">Phase 04 of 15</span>
+        <span className="eyebrow">Phase 05 of 15</span>
         <h3>Gradient editor</h3>
         <p>
           For Mesh, drag rings to place colours and dividers to set weights. For all types, use the
@@ -178,8 +179,9 @@ export function ProjectNotes({ close }: { close: () => void }) {
           the file.
         </p>
         <p>
-          Download JSON before refreshing. Only your theme is remembered. Samples opens the original
-          studies without changing your gradient.
+          Your draft stays in this browser. Save creates an independent copy. Use Export → Project
+          backup to include attachments. Share creates an editable link without images. Samples
+          opens the original studies.
         </p>
         <dl>
           <div>

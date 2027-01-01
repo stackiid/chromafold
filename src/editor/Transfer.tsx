@@ -5,23 +5,14 @@ import { designJSON, maxBytes, parseDesign, type Design } from './design'
 import { GradientCanvas } from './GradientCanvas'
 import { exportCSS, rasterCSS, pngBlob } from './renderer'
 
-function save(blob: Blob, file: string) {
-  const url = URL.createObjectURL(blob)
-  const anchor = document.createElement('a')
-  anchor.href = url
-  anchor.download = file
-  document.body.append(anchor)
-  anchor.click()
-  anchor.remove()
-  window.setTimeout(() => URL.revokeObjectURL(url), 30000)
-}
-
+import { save } from '../projects/download'
 type Common = { close: () => void }
 export function ExportDialog({
   doc,
   close,
   manual = false,
-}: { doc: Design; manual?: boolean } & Common) {
+  backup,
+}: { doc: Design; manual?: boolean; backup: () => void } & Common) {
   const field = useRef<HTMLTextAreaElement>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -136,7 +127,11 @@ export function ExportDialog({
           <FileJson size={17} />
           Download JSON
         </button>
-        <p>Import the JSON to edit this gradient again.</p>
+        <p>Use JSON for the gradient alone. A backup also includes reference images.</p>
+        <button className="btn" type="button" onClick={backup}>
+          <Download size={16} />
+          Project backup
+        </button>
         {error && <p role="alert">{error}</p>}
       </div>
     </Dialog>
@@ -168,7 +163,7 @@ export function ImportDialog({ load, close }: Common & { load: (doc: Design) => 
       <div className="transfer">
         <p>
           Choose a Chromafold design or paste its JSON. Importing replaces the current gradient. You
-          can undo it.
+          can undo it. Existing reference attachments stay with this draft.
         </p>
         <input
           className="file-field"
