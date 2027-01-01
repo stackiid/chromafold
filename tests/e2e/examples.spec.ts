@@ -20,7 +20,17 @@ test('the comparison page works directly from the extracted folder without a ser
     await expect(img).toHaveJSProperty('naturalWidth', 1080)
     await expect(img).toHaveJSProperty('naturalHeight', 1080)
   }
-  await expect(page.getByRole('link')).toHaveCount(9)
+  const mesh = page.getByRole('img', { name: 'Afterglow mesh PNG' })
+  await expect(mesh).toHaveJSProperty('naturalWidth', 1080)
+  await expect(mesh).toHaveJSProperty('naturalHeight', 1920)
+  expect(
+    await page
+      .locator('.afterglow-mesh')
+      .evaluate((el) =>
+        getComputedStyle(el).backgroundImage.startsWith('url("data:image/png;base64,'),
+      ),
+  ).toBe(true)
+  await expect(page.getByRole('link')).toHaveCount(12)
   expect(external).toEqual([])
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.screenshot({ path: info.outputPath('examples.png'), fullPage: true })

@@ -2,9 +2,18 @@ import { useLayoutEffect, useRef } from 'react'
 import type { Design } from './design'
 import { renderScene, outputScene } from './renderer'
 
-export function GradientCanvas({ doc, exact = false }: { doc: Design; exact?: boolean }) {
+export function GradientCanvas({
+  doc,
+  exact = false,
+  dragging = false,
+}: {
+  doc: Design
+  exact?: boolean
+  dragging?: boolean
+}) {
   const ref = useRef<HTMLCanvasElement>(null)
   useLayoutEffect(() => {
+    const fixed = exact || (doc.frame.mode !== 'Fit' && !dragging)
     const canvas = ref.current
     if (!canvas) return
     function draw(target: HTMLCanvasElement) {
@@ -13,9 +22,9 @@ export function GradientCanvas({ doc, exact = false }: { doc: Design; exact?: bo
         const scale = Math.min(
           window.devicePixelRatio,
           2,
-          4096 / Math.max(box.width, box.height, 1),
+          (dragging ? 620 : 4096) / Math.max(box.width, box.height, 1),
         )
-        const scene = exact
+        const scene = fixed
           ? outputScene(doc)
           : renderScene({
               design: doc,
@@ -31,11 +40,11 @@ export function GradientCanvas({ doc, exact = false }: { doc: Design; exact?: bo
       }
     }
     draw(canvas)
-    if (exact) return
+    if (fixed) return
     const observer = new ResizeObserver(() => draw(canvas))
     observer.observe(canvas)
     return () => observer.disconnect()
-  }, [doc, exact])
+  }, [doc, exact, dragging])
   return (
     <div
       className="gradient-surface"

@@ -1,16 +1,17 @@
+import { frameFor, frames, nodesFor, type Node, type FrameMode } from './geometry'
 import { colourways, type Study } from '../studio/samples'
 
-export const kinds = ['Linear', 'Radial', 'Conic'] as const
+export const kinds = ['Linear', 'Radial', 'Conic', 'Mesh'] as const
 export type Kind = (typeof kinds)[number]
 export type Stop = { id: string; colour: string; position: number }
 export type Point = { x: number; y: number }
 type LayerRef = { type: 'gradient'; ref: string }
 export type Design = {
-  version: 1
+  version: 2
   id: string
   name: string
   seed: number
-  frame: { width: 1080; height: 1080 }
+  frame: ReturnType<typeof frameFor>
   layers: [LayerRef]
   gradient: {
     id: string
@@ -18,6 +19,9 @@ export type Design = {
     angle: number
     origin: Point
     stops: Stop[]
+    mesh: Node[]
+    softness: number
+    grain: number
   }
 }
 export const maxStops = 8
@@ -28,16 +32,19 @@ export const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.mi
 export function createDesign(id: string, seed: number): Design {
   const study = colourways[0]
   return {
-    version: 1,
+    version: 2,
     id,
     name: study.name,
     seed,
-    frame: { width: 1080, height: 1080 },
+    frame: frameFor('Fit'),
     layers: [{ type: 'gradient', ref: 'paint' }],
     gradient: {
       id: 'paint',
       kind: 'Linear',
       angle: 137,
+      mesh: nodesFor(4),
+      softness: 0,
+      grain: 0,
       origin: { x: 0.48, y: 0.46 },
       stops: study.swatches.map(([, colour], i) => ({
         id: 'stop-' + (i + 1),
@@ -57,7 +64,10 @@ export function newDesign() {
 }
 
 export function withGradient(doc: Design, patch: Partial<Omit<Design['gradient'], 'id'>>): Design {
-  return { ...doc, gradient: { ...doc.gradient, ...patch } }
+  const gradient = { ...doc.gradient, ...patch }
+  if (gradient.mesh.length !== gradient.stops.length)
+    gradient.mesh = nodesFor(gradient.stops.length)
+  return { ...doc, gradient }
 }
 
 export function applyPalette(doc: Design, study: Study): Design {
@@ -107,7 +117,13 @@ export function changeStop(
 
 export function removeStop(doc: Design, id: string) {
   if (doc.gradient.stops.length <= 2) return doc
-  return withGradient(doc, { stops: doc.gradient.stops.filter((stop) => stop.id !== id) })
+  const { stops, mesh } = doc.gradient
+  const index = stops.findIndex((s) => s.id === id)
+  if (index < 0) return doc
+  const next = mesh.toSpliced(index, 1)
+  const target = Math.min(index, next.length - 1)
+  next[target] = { ...next[target]!, weight: next[target]!.weight + mesh[index]!.weight }
+  return withGradient(doc, { stops: stops.toSpliced(index, 1), mesh: next })
 }
 
 function unusedId(ids: Set<string>) {
@@ -151,7 +167,15 @@ export function addStop(doc: Design): Design {
   const colour =
     left && right ? mix(left.colour, right.colour, offset / gap) : (left ?? right)!.colour
   const id = unusedId(new Set(stops.map((s) => s.id)))
-  return withGradient(doc, { stops: stops.toSpliced(index, 0, { id, position, colour }) })
+  const mesh = [...doc.gradient.mesh]
+  const heavy = mesh.reduce((a, n, i) => (n.weight > mesh[a]!.weight ? i : a), 0)
+  const weight = Math.floor(mesh[heavy]!.weight / 2)
+  mesh[heavy] = { ...mesh[heavy]!, weight: mesh[heavy]!.weight - weight }
+  const candidates = [...nodesFor(8), { x: 0.5, y: 0.5 }]
+  const distance = (p: Point) => Math.min(...mesh.map((q) => Math.hypot(p.x - q.x, p.y - q.y)))
+  const { x, y } = candidates.sort((a, b) => distance(b) - distance(a))[0]!
+  mesh.splice(index, 0, { x, y, weight })
+  return withGradient(doc, { stops: stops.toSpliced(index, 0, { id, position, colour }), mesh })
 }
 
 function record(value: unknown, keys: string): asserts value is Record<string, unknown> {
@@ -159,7 +183,8 @@ function record(value: unknown, keys: string): asserts value is Record<string, u
     !value ||
     typeof value !== 'object' ||
     Array.isArray(value) ||
-    Object.keys(value).sort().join(' ') !== keys.split(' ').sort().join(' ')
+    Object.keys(value).length !== keys.split(' ').length ||
+    keys.split(' ').some((k) => !Object.hasOwn(value, k))
   ) {
     throw new Error('Missing or unexpected fields in the design.')
   }
@@ -181,7 +206,8 @@ export function parseDesign(text: string): Design {
     throw new Error('Invalid JSON. Choose a Chromafold design file.')
   }
   record(data, 'version id name seed frame layers gradient')
-  if (data.version !== 1) throw new Error('Unsupported version. Choose a version 1 design.')
+  if (data.version !== 1 && data.version !== 2)
+    throw new Error('Choose a Chromafold version 1 or 2 design.')
   if (
     !isId(data.id) ||
     typeof data.name !== 'string' ||
@@ -194,11 +220,20 @@ export function parseDesign(text: string): Design {
     data.seed > 0xffffffff
   )
     throw new Error('Invalid design name, ID or seed.')
-  record(data.frame, 'width height')
-  if (data.frame.width !== 1080 || data.frame.height !== 1080)
-    throw new Error('This version supports 1080 × 1080 PNG frames.')
+  const legacy = data.version === 1
+  record(data.frame, legacy ? 'width height' : 'mode width height')
+  const mode = legacy ? 'Fit' : data.frame.mode
+  if (typeof mode !== 'string' || !Object.hasOwn(frames, mode))
+    throw new Error('Unsupported frame.')
+  const frame = frameFor(mode as FrameMode)
+  if (data.frame.width !== frame.width || data.frame.height !== frame.height)
+    throw new Error('Invalid frame dimensions.')
   const g = data.gradient
-  record(g, 'id kind angle origin stops')
+  record(
+    g,
+    legacy ? 'id kind angle origin stops' : 'id kind angle origin stops mesh softness grain',
+  )
+  if (legacy && g.kind === 'Mesh') throw new Error('Mesh requires document version 2.')
   if (!Array.isArray(data.layers) || data.layers.length !== 1)
     throw new Error('Expected one gradient layer.')
   const ref: unknown = data.layers[0]
@@ -236,9 +271,56 @@ export function parseDesign(text: string): Design {
     prev = stop.position
     seen.add(stop.id)
   }
+  if (legacy) {
+    data.version = 2
+    data.frame = frame
+    g.mesh = nodesFor(g.stops.length)
+    g.softness = 0
+    g.grain = 0
+  }
+  const level = (n: unknown) => typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= 100
+  if (!level(g.softness) || !level(g.grain)) throw new Error('Invalid texture amount.')
+  if (!Array.isArray(g.mesh) || g.mesh.length !== g.stops.length)
+    throw new Error('Each colour needs an anchor.')
+  let total = 0
+  for (const node of g.mesh as unknown[]) {
+    record(node, 'x y weight')
+    if (
+      !isUnit(node.x) ||
+      !isUnit(node.y) ||
+      typeof node.weight !== 'number' ||
+      !level(node.weight) ||
+      node.weight < 1
+    )
+      throw new Error('Invalid anchor or weight.')
+    total += node.weight
+  }
+  if (total !== 100) throw new Error('Mesh weights must total 100%.')
   return data as Design
 }
 
 export function designJSON(doc: Design) {
   return JSON.stringify(doc, null, 2) + '\n'
+}
+
+// A content key for identifying the same artwork across independently named
+// documents. Storage and favourite collections are outside the editor state.
+export function artworkKey(doc: Design) {
+  const { kind, origin, angle, stops, mesh, grain, softness } = doc.gradient
+  return JSON.stringify([
+    'chromafold-v2',
+    doc.frame.mode,
+    kind,
+    softness,
+    grain,
+    grain ? doc.seed : null,
+    kind === 'Radial' || kind === 'Conic' ? [origin.x, origin.y] : null,
+    kind === 'Linear' || kind === 'Conic' ? angle % 360 : null,
+    stops.map((s, i) => {
+      const n = mesh[i]!
+      return kind === 'Mesh'
+        ? [s.colour.toUpperCase(), n.x, n.y, n.weight]
+        : [s.colour.toUpperCase(), s.position]
+    }),
+  ])
 }

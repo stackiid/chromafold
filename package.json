@@ -1,8 +1,8 @@
 {
   "name": "chromafold",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
-  "description": "Chromafold, a browser-based gradient editor with PNG, CSS and JSON output.",
+  "description": "A frontend-only gradient and mesh editor with a colour library, frames and developer exports.",
   "license": "MIT",
   "type": "module",
   "engines": {

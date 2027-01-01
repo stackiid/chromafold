@@ -3,10 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Solstice · Chromafold export examples</title>
+    <title>Solstice and Afterglow · Chromafold export examples</title>
     <link rel="stylesheet" href="linear.css" />
     <link rel="stylesheet" href="radial.css" />
     <link rel="stylesheet" href="conic.css" />
+    <link rel="stylesheet" href="mesh-portrait.css" />
     <style>
       * {
         box-sizing: border-box;
@@ -86,6 +87,26 @@
         aspect-ratio: 1;
         border-radius: 12px;
       }
+      .portrait {
+        margin: 36px auto 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(18px, 4vw, 50px);
+        align-items: center;
+      }
+      .portrait h2 {
+        font:
+          normal clamp(44px, 5vw, 80px)/1 Georgia,
+          serif;
+        letter-spacing: -0.05em;
+      }
+      .portrait img,
+      .afterglow-mesh {
+        display: block;
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        border-radius: 12px;
+      }
       figcaption {
         text-align: center;
         font-size: 11px;
@@ -108,7 +129,8 @@
         text-underline-offset: 4px;
       }
       @media (max-width: 1060px) {
-        section {
+        section,
+        .portrait {
           grid-template-columns: 1fr;
         }
         main {
@@ -194,6 +216,31 @@
           </nav>
         </article>
       </section>
+      <article class="portrait">
+        <div>
+          <h2>Afterglow</h2>
+          <p>
+            This 9:16 mesh uses four anchors, 28% softening and 4% grain. The CSS embeds the same
+            1080 × 1920 PNG you see on the right. Use the JSON to move the anchors or change the
+            colours in Studio.
+          </p>
+          <nav aria-label="Afterglow files">
+            <a href="mesh-portrait.css">View CSS</a>
+            <a href="mesh-portrait.png" download>Save PNG</a>
+            <a href="mesh-portrait.json" download>Save JSON</a>
+          </nav>
+        </div>
+        <div class="pair">
+          <figure>
+            <div class="afterglow-mesh" role="img" aria-label="Afterglow CSS background"></div>
+            <figcaption>CSS</figcaption>
+          </figure>
+          <figure>
+            <img src="mesh-portrait.png" width="1080" height="1920" alt="Afterglow mesh PNG" />
+            <figcaption>PNG</figcaption>
+          </figure>
+        </div>
+      </article>
     </main>
   </body>
 </html>

@@ -1,3 +1,4 @@
+import { drawMesh, texture } from './mesh'
 import { percent, type Design } from './design'
 
 type Scene = { design: Design; width: number; height: number; time: number }
@@ -64,21 +65,40 @@ export function renderScene(scene: Scene) {
     width,
     height,
   } = scene
-  const paint = renderers[kind](scene)
+  const paint = kind === 'Mesh' ? null : renderers[kind](scene)
   const list = stops.map((s) => s.colour + ' ' + percent(s.position) + '%')
-  const image = kind.toLowerCase() + '-gradient(' + [paint.css, ...list].join(', ') + ')'
+  const image = paint
+    ? kind.toLowerCase() + '-gradient(' + [paint.css, ...list].join(', ') + ')'
+    : scene.design.gradient.mesh
+        .map(
+          (n, i) =>
+            'radial-gradient(ellipse at ' +
+            percent(n.x) +
+            '% ' +
+            percent(n.y) +
+            '%, ' +
+            stops[i]!.colour +
+            ', transparent 70%)',
+        )
+        .join(', ') +
+      ', linear-gradient(' +
+      list.join(', ') +
+      ')'
   return {
     image,
-    css: 'background-image: ' + image + ';',
+    css: rasterCSS(scene.design) ? '' : 'background-image: ' + image + ';',
     draw(canvas: HTMLCanvasElement) {
       if (canvas.width !== width) canvas.width = width
       if (canvas.height !== height) canvas.height = height
       const ctx = canvas.getContext('2d')
       if (!ctx) throw new Error('Canvas 2D is unavailable in this browser.')
-      const brush = paint.fill(ctx)
-      for (const stop of stops) brush.addColorStop(stop.position, stop.colour)
-      ctx.fillStyle = brush
-      ctx.fillRect(0, 0, width, height)
+      if (paint) {
+        const brush = paint.fill(ctx)
+        for (const stop of stops) brush.addColorStop(stop.position, stop.colour)
+        ctx.fillStyle = brush
+        ctx.fillRect(0, 0, width, height)
+      } else drawMesh(ctx, scene.design, width, height)
+      texture(ctx, scene.design, width, height)
     },
   }
 }
@@ -96,4 +116,19 @@ export async function pngBlob(design: Design) {
       'image/png',
     )
   })
+}
+
+// Preserve the exact artwork for effects with no native CSS gradient equivalent.
+export function rasterCSS(design: Design) {
+  const { kind, softness, grain } = design.gradient
+  return kind === 'Mesh' || softness > 0 || grain > 0
+}
+export function exportCSS(design: Design) {
+  const scene = outputScene(design)
+  if (!rasterCSS(design)) return scene.css
+  const canvas = document.createElement('canvas')
+  scene.draw(canvas)
+  const url = canvas.toDataURL('image/png')
+  if (!url.startsWith('data:image/png;')) throw new Error('PNG encoding failed.')
+  return 'background: url("' + url + '") center / 100% 100% no-repeat;'
 }

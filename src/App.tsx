@@ -5,7 +5,7 @@ import { initial, paletteVars, type Appearance, type Swatch } from './studio/sam
 import type { Tab } from './studio/Inspector'
 import { ProjectNotes, Sections, SwatchDetails } from './Sections'
 import { useEditor } from './editor/useEditor'
-import { applyPalette, selectedPalette } from './editor/design'
+import { applyPalette, selectedPalette, changeStop } from './editor/design'
 import { ExportDialog, ImportDialog } from './editor/Transfer'
 import type { Transfer } from './editor/Actions'
 
@@ -81,6 +81,15 @@ export function App() {
         ) : (
           <Sections
             key={section}
+            editor={editor}
+            samplesOpen={samples}
+            apply={(hex) => {
+              editor.edit(changeStop(doc, editor.selected, { colour: hex }))
+              setSamples(false)
+              selectTab('Design')
+              setPanel(true)
+              goTo('Studio')
+            }}
             {...{ section, open, notes }}
             choice={samples ? sample.study : choice}
           />

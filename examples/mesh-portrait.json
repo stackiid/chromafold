@@ -1,0 +1,72 @@
+{
+  "version": 2,
+  "id": "cf-ykh7or-167vc6v",
+  "name": "Afterglow",
+  "seed": 2590676055,
+  "frame": {
+    "mode": "9:16",
+    "width": 1080,
+    "height": 1920
+  },
+  "layers": [
+    {
+      "type": "gradient",
+      "ref": "paint"
+    }
+  ],
+  "gradient": {
+    "id": "paint",
+    "kind": "Mesh",
+    "angle": 137,
+    "mesh": [
+      {
+        "x": 0.38,
+        "y": 0.21,
+        "weight": 25
+      },
+      {
+        "x": 0.78,
+        "y": 0.56,
+        "weight": 35
+      },
+      {
+        "x": 0.4,
+        "y": 0.8,
+        "weight": 15
+      },
+      {
+        "x": 0.2,
+        "y": 0.44,
+        "weight": 25
+      }
+    ],
+    "softness": 28,
+    "grain": 4,
+    "origin": {
+      "x": 0.48,
+      "y": 0.46
+    },
+    "stops": [
+      {
+        "id": "stop-1",
+        "colour": "#FFDEAC",
+        "position": 0
+      },
+      {
+        "id": "stop-2",
+        "colour": "#FF687E",
+        "position": 0.34
+      },
+      {
+        "id": "stop-3",
+        "colour": "#5539DD",
+        "position": 0.68
+      },
+      {
+        "id": "stop-4",
+        "colour": "#21115E",
+        "position": 1
+      }
+    ]
+  }
+}

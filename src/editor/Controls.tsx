@@ -1,6 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { GradientCanvas } from './GradientCanvas'
+import { Picker } from './Picker'
+import { Reorder } from './Reorder'
+import { layoutNames, moveNode, nodesFor, shuffleDesign } from './geometry'
+import { useState } from 'react'
 import { Check, Layers, Minus, Plus, RotateCcw, Shuffle } from 'lucide-react'
-import { colourways, nextStudy, paletteVars } from '../studio/samples'
+import { colourways, paletteVars } from '../studio/samples'
 import {
   addStop,
   applyPalette,
@@ -95,37 +99,37 @@ function Slider({ editor, ...props }: NumberProps & { editor: Editor }) {
 function ColourField({ editor, stop, index }: { editor: Editor; stop: Stop; index: number }) {
   const [draft, write] = useState<string | null>(null)
   const [invalid, error] = useState(false)
-  const native = useRef<HTMLInputElement>(null)
+  const [picking, show] = useState(false)
   const label = 'Stop ' + (index + 1)
   const { edit, doc } = editor
   const update = (hex: string) => edit(changeStop(doc, stop.id, { colour: hex.toUpperCase() }))
-  // Native colour panels stream input events and commit with a change event.
-  const { finish } = editor
-  useEffect(() => {
-    const el = native.current
-    el?.addEventListener('change', finish)
-    return () => el?.removeEventListener('change', finish)
-  }, [finish])
   return (
     <>
-      <label
+      <button
+        type="button"
         className="colour-field"
         style={{ backgroundColor: stop.colour }}
+        aria-haspopup="dialog"
+        aria-label={'Edit colour ' + (index + 1)}
         title={'Choose ' + stop.colour}
-      >
-        <input
-          ref={native}
-          aria-label={label + ' colour'}
-          type="color"
-          value={stop.colour}
-          onChange={(e) => {
-            if (e.nativeEvent.type === 'input') editor.begin()
-            update(e.currentTarget.value)
-            error(false)
+        onClick={() => {
+          error(false)
+          editor.begin()
+          show(true)
+        }}
+      />
+      {picking && (
+        <Picker
+          hex={stop.colour}
+          label={label}
+          change={update}
+          close={(apply) => {
+            if (apply) editor.finish()
+            else editor.cancel()
+            show(false)
           }}
-          onBlur={finish}
         />
-      </label>
+      )}
       <div className="hex-edit">
         <input
           aria-label={label + ' hex'}
@@ -170,7 +174,10 @@ function ColourField({ editor, stop, index }: { editor: Editor; stop: Stop; inde
 
 export function Controls({ editor, samples }: { editor: Editor; samples: () => void }) {
   const { doc, edit, selected, select } = editor
-  const { kind, origin, angle, stops } = doc.gradient
+  const { kind, origin, angle, stops, mesh, softness, grain } = doc.gradient
+  const active = stops.findIndex((s) => s.id === selected)
+  const point = mesh[active]!
+  const [effectOpen, setEffectOpen] = useState(false)
   const preset = selectedPalette(doc)
   const original = createDesign(doc.id, doc.seed)
   function insert() {
@@ -202,6 +209,11 @@ export function Controls({ editor, samples }: { editor: Editor; samples: () => v
                 className="sample-frame"
                 style={{ backgroundImage: outputScene(withGradient(doc, { kind: type })).image }}
               >
+                {type === 'Mesh' && (
+                  <span aria-hidden="true">
+                    <GradientCanvas doc={withGradient(doc, { kind: type })} dragging />
+                  </span>
+                )}
                 {type === kind && (
                   <span className="sample-check">
                     <Check size={12} />
@@ -213,7 +225,65 @@ export function Controls({ editor, samples }: { editor: Editor; samples: () => v
           ))}
         </div>
         <div className="geometry">
-          {kind !== 'Radial' && (
+          {kind === 'Mesh' && (
+            <>
+              <div className="mesh-setup">
+                <span>Anchor {active + 1}</span>
+                {(['x', 'y'] as const).map((axis) => (
+                  <div key={axis}>
+                    {axis.toUpperCase()}
+                    <NumberField
+                      label={'Anchor ' + axis.toUpperCase()}
+                      value={percent(point[axis])}
+                      min={0}
+                      max={100}
+                      unit="%"
+                      set={(n) =>
+                        edit(
+                          moveNode(
+                            doc,
+                            active,
+                            axis === 'x' ? n : percent(point.x),
+                            axis === 'y' ? n : percent(point.y),
+                          ),
+                        )
+                      }
+                    />
+                  </div>
+                ))}
+              </div>
+              <div className="mesh-layouts">
+                {layoutNames.map((name) => (
+                  <button
+                    type="button"
+                    key={name}
+                    onClick={() =>
+                      edit(
+                        withGradient(doc, {
+                          mesh: nodesFor(stops.length, name).map((n, i) => ({
+                            ...n,
+                            weight: mesh[i]!.weight,
+                          })),
+                        }),
+                      )
+                    }
+                  >
+                    {name}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  title="Reset anchors and balance"
+                  aria-label="Reset mesh"
+                  onClick={() => edit(withGradient(doc, { mesh: nodesFor(stops.length) }))}
+                >
+                  <RotateCcw size={15} />
+                </button>
+              </div>
+            </>
+          )}
+
+          {kind !== 'Mesh' && kind !== 'Radial' && (
             <Slider
               editor={editor}
               label="Angle"
@@ -224,7 +294,8 @@ export function Controls({ editor, samples }: { editor: Editor; samples: () => v
               set={(n) => edit(withGradient(doc, { angle: n }))}
             />
           )}
-          {kind !== 'Linear' &&
+          {kind !== 'Mesh' &&
+            kind !== 'Linear' &&
             (['x', 'y'] as const).map((axis) => (
               <Slider
                 key={axis}
@@ -256,18 +327,26 @@ export function Controls({ editor, samples }: { editor: Editor; samples: () => v
           {stops.map((stop, i) => (
             <div
               key={stop.id}
+              data-index={i}
               className={'stop-row' + (selected === stop.id ? ' selected' : '')}
               onFocus={() => select(stop.id)}
               onPointerDown={() => select(stop.id)}
             >
+              <Reorder editor={editor} index={i} />
               <ColourField editor={editor} stop={stop} index={i} />
-              <NumberField
-                label={'Stop ' + (i + 1) + ' position'}
-                value={percent(stop.position)}
-                unit="%"
-                {...limits(stops, i)}
-                set={(n) => edit(changeStop(doc, stop.id, { position: n / 100 }))}
-              />
+              {kind === 'Mesh' ? (
+                <span className="weight-readout" aria-label={'Weight ' + (i + 1)}>
+                  {mesh[i]!.weight}%
+                </span>
+              ) : (
+                <NumberField
+                  label={'Stop ' + (i + 1) + ' position'}
+                  value={percent(stop.position)}
+                  unit="%"
+                  {...limits(stops, i)}
+                  set={(n) => edit(changeStop(doc, stop.id, { position: n / 100 }))}
+                />
+              )}
               <button
                 type="button"
                 className="remove-stop"
@@ -286,6 +365,42 @@ export function Controls({ editor, samples }: { editor: Editor; samples: () => v
           ))}
         </div>
       </section>
+      <section className="texture">
+        <button
+          className="effects-head"
+          type="button"
+          aria-expanded={effectOpen}
+          onClick={() => setEffectOpen(!effectOpen)}
+        >
+          <span>Texture</span>
+          <span>
+            Soften {softness}% · Grain {grain}%
+          </span>
+          <span>{effectOpen ? '−' : '+'}</span>
+        </button>
+        {effectOpen && (
+          <div className="geometry">
+            <Slider
+              label="Soften"
+              min={0}
+              max={100}
+              value={softness}
+              unit="%"
+              editor={editor}
+              set={(n) => edit(withGradient(doc, { softness: n }))}
+            />
+            <Slider
+              label="Grain"
+              min={0}
+              max={100}
+              value={grain}
+              unit="%"
+              editor={editor}
+              set={(n) => edit(withGradient(doc, { grain: n }))}
+            />
+          </div>
+        )}
+      </section>
       <section>
         <div className="group-heading">
           <h2>Colour presets</h2>
@@ -303,11 +418,9 @@ export function Controls({ editor, samples }: { editor: Editor; samples: () => v
             <button
               type="button"
               className="hint"
-              title="Shuffle preset"
-              aria-label="Shuffle preset"
-              onClick={() =>
-                edit(applyPalette(doc, nextStudy(preset ?? colourways[0], Math.random())))
-              }
+              title="Shuffle colours"
+              aria-label="Shuffle colours"
+              onClick={() => edit(shuffleDesign(doc))}
             >
               <Shuffle size={16} />
             </button>

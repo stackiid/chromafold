@@ -141,7 +141,7 @@ test.describe('Fixed exports', () => {
         await expect(page.getByLabel('CSS', { exact: true })).toHaveValue(css)
         const png = await download(page, 'Download PNG', info.outputPath(slug + '.png'))
         const json = await download(page, 'Download JSON', info.outputPath(slug + '.json'))
-        expect(JSON.parse(json.toString())).toEqual(design)
+        expect(JSON.parse(json.toString())).toMatchObject({ ...design, version: 2 })
         const blank = await browser.newPage({ deviceScaleFactor: 1, isMobile: false })
         const square = await pixels(
           blank,

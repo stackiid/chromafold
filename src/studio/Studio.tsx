@@ -1,6 +1,7 @@
+import { Frame, FrameChoice, Balance } from '../editor/Frame'
 import { Actions, type Transfer } from '../editor/Actions'
-import { Origin, Rail, StopTags } from '../editor/Guides'
-import { GradientCanvas } from '../editor/GradientCanvas'
+import { Rail, StopTags } from '../editor/Guides'
+
 import type { Editor } from '../editor/useEditor'
 import { useRef, type RefObject } from 'react'
 import {
@@ -98,12 +99,22 @@ export function Studio({
       />
       <div className={'workspace' + (editor ? ' editable' : '')}>
         <div
-          className="canvas"
+          className={'canvas' + (editor?.doc.gradient.kind === 'Mesh' ? ' mesh-preview' : '')}
           role="region"
           aria-label={editor ? 'Gradient preview' : study.name + ' ' + style.name + ' sample'}
         >
-          {editor ? <GradientCanvas doc={editor.doc} /> : <Artwork style={style} study={study} />}
-          <Title value={value} editor={editor} />
+          {editor ? (
+            <div className="stage">
+              <Frame editor={editor} guides={tags}>
+                <Title value={value} editor={editor} />
+              </Frame>
+            </div>
+          ) : (
+            <>
+              <Artwork style={style} study={study} />
+              <Title value={value} editor={editor} />
+            </>
+          )}
           <div className="canvas-tools">
             <button
               className="glass-btn pane-toggle"
@@ -146,8 +157,11 @@ export function Studio({
               <Maximize2 size={17} />
             </button>
           )}
-          {editor && tags && <StopTags editor={editor} choose={choose} />}
-          {editor && tags && editor.doc.gradient.kind !== 'Linear' && <Origin editor={editor} />}
+          {editor && <FrameChoice editor={editor} />}
+          {editor && tags && editor.doc.gradient.kind !== 'Mesh' && (
+            <StopTags editor={editor} choose={choose} />
+          )}
+
           {tags && !editor && (
             <div className="colour-tags" role="group" aria-label="Colour tags">
               {study.swatches.map(([colour, hex], i) => (
@@ -171,7 +185,11 @@ export function Studio({
         </div>
         {editor ? (
           <>
-            <Rail editor={editor} />
+            {editor.doc.gradient.kind === 'Mesh' ? (
+              <Balance editor={editor} />
+            ) : (
+              <Rail editor={editor} />
+            )}
             <Actions {...{ editor, transfer }} />
           </>
         ) : (
@@ -266,13 +284,17 @@ export function Viewer({
     <Dialog variant="viewer" title="Fullscreen preview" close={close}>
       <div className="full-art">
         {editor ? (
-          <GradientCanvas doc={editor.doc} />
+          <Frame editor={editor}>
+            <Title value={value} editor={editor} />
+          </Frame>
         ) : (
-          <Artwork style={value.style} study={value.study} />
+          <>
+            <Artwork style={value.style} study={value.study} />
+            <Title value={value} editor={editor} />
+          </>
         )}
-        <Title value={value} editor={editor} />
         <span className="sr-only">
-          {editor?.doc.name ?? value.study.name} · {value.style.name}
+          {editor?.doc.name ?? value.study.name} · {editor?.doc.gradient.kind ?? value.style.name}
         </span>
       </div>
       <button

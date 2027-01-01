@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import type { Editor } from './editor/useEditor'
+import { Catalogue } from './editor/Catalogue'
 import { ArrowRight, ArrowUpRight, Bookmark, Check } from 'lucide-react'
 import { Artwork } from './studio/Artwork'
 import { colourways, samples, type Appearance, type Study, type Swatch } from './studio/samples'
@@ -12,18 +15,40 @@ const summaries = {
   'What’s new': 'The latest changes to Chromafold.',
 }
 type Props = {
+  editor: Editor
+  apply: (hex: string) => void
+  samplesOpen: boolean
   section: Exclude<Section, 'Studio'>
   choice: Study | undefined
   open: (patch: Partial<Appearance>) => void
   notes: () => void
 }
 
-export function Sections({ section, choice, open, notes }: Props) {
+export function Sections({ section, choice, open, notes, editor, apply, samplesOpen }: Props) {
+  const [library, showLibrary] = useState(!samplesOpen)
   return (
     <main tabIndex={-1} id="main" className="sections-page">
       <div className="section-wrap">
         <h1>{section}</h1>
-        <p className="section-intro">{summaries[section]}</p>
+        {section === 'Palette' ? (
+          <>
+            <div className="palette-mode">
+              <button type="button" aria-pressed={library} onClick={() => showLibrary(true)}>
+                Swatches
+              </button>
+              <button type="button" aria-pressed={!library} onClick={() => showLibrary(false)}>
+                Presets
+              </button>
+            </div>
+            {library ? (
+              <Catalogue editor={editor} apply={apply} />
+            ) : (
+              <p className="section-intro">{summaries.Palette}</p>
+            )}
+          </>
+        ) : (
+          <p className="section-intro">{summaries[section]}</p>
+        )}
         {section === 'Gallery' && (
           <div className="gallery-grid">
             {samples.map((style) => (
@@ -45,7 +70,7 @@ export function Sections({ section, choice, open, notes }: Props) {
             ))}
           </div>
         )}
-        {section === 'Palette' && (
+        {section === 'Palette' && !library && (
           <div className="palette-grid">
             {colourways.map((study) => (
               <button
@@ -86,6 +111,17 @@ export function Sections({ section, choice, open, notes }: Props) {
         )}
         {section === 'What’s new' && (
           <div className="news">
+            <article className="glass">
+              <span className="eyebrow">Phase 04 · Mesh and colour</span>
+              <h2>Shape a mesh</h2>
+              <p>
+                Drag an anchor to place its colour. Move a divider underneath to change its
+                influence. Pick a frame, add texture or explore 126 named colours in Palette.
+              </p>
+              <button type="button" className="btn" onClick={() => open({})}>
+                Open Studio <ArrowRight size={16} aria-hidden="true" />
+              </button>
+            </article>
             <article className="glass">
               <span className="eyebrow">Phase 03 · Gradient editor</span>
               <h2>Create a gradient</h2>
@@ -129,15 +165,17 @@ export function ProjectNotes({ close }: { close: () => void }) {
   return (
     <Dialog title="Project notes" close={close}>
       <div className="dialog-copy">
-        <span className="eyebrow">Phase 03 of 15</span>
+        <span className="eyebrow">Phase 04 of 15</span>
         <h3>Gradient editor</h3>
         <p>
-          Choose Linear, Radial or Conic. Drag a colour stop below the canvas or focus it and use
-          arrow keys. Hold Shift for 10% steps. Press Enter to apply a typed value.
+          For Mesh, drag rings to place colours and dividers to set weights. For all types, use the
+          grip to reorder colours. Focus a control and use arrow keys. Hold Shift for 10% steps.
+          Press Enter to apply a typed value.
         </p>
         <p>
-          Use Ctrl or ⌘ with Z to undo and Shift+Z to redo. The preview fills its container. Export
-          shows the exact square PNG. Guides and sample text stay out of the file.
+          Use Ctrl or ⌘ with Z to undo and Shift+Z to redo. Choose a ratio to preview the exact PNG
+          frame. Fit fills the workspace and exports a square. Guides and sample text stay out of
+          the file.
         </p>
         <p>
           Download JSON before refreshing. Only your theme is remembered. Samples opens the original

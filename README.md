@@ -2,21 +2,23 @@
 
 A free, open-source gradient editor for developers, built for static hosting.
 
-**Phase 3 of 15 · Gradient editor ready for review.** Create linear, radial and conic gradients, change colours and positions, undo changes and take the result into a web project. Phases 1 and 2 are approved.
+**Phase 4 of 15 · Colour tools, mesh and framing are ready for review.** Phases 1–3 are approved. Work with linear, radial, conic and mesh gradients. Choose from 126 named colours or mix your own, then export the design as PNG, CSS or editable JSON.
 
-![Chromafold gradient editor](docs/review/phase-03/desktop-light.png)
+![Chromafold mesh editor](docs/review/phase-04/desktop-mesh.png)
 
-[Phone preview](docs/review/phase-03/phone-light.png) · [Review and downloads](docs/PHASE-03.md) · [Feature comparison](docs/FEATURES.md) · [Implementation roadmap](docs/ROADMAP.md)
+[Phone preview](docs/review/phase-04/phone-mesh.png) · [Phase 4 review and example downloads](docs/PHASE-04.md) · [Feature comparison](docs/FEATURES.md) · [Implementation roadmap](docs/ROADMAP.md)
 
 ## Try the editor
 
-1. Choose **Linear**, **Radial** or **Conic**. Drag the circular handles on the strip below the canvas. You can also press the arrow keys, hold Shift for 10% steps, or use Home and End.
-2. Click a colour tag to focus its hex field. Type a three- or six-digit hex value, then press Enter. Click the swatch for the browser colour picker. Use **Add stop** or the minus buttons to choose between two and eight stops.
-3. Adjust the angle or origin. Drag the origin marker or use its arrow keys. Ctrl+Z or ⌘Z undoes an edit. Add Shift to redo.
-4. Choose **Copy CSS** to paste a declaration into a CSS rule. **Export** previews the square PNG and offers downloads. **Download JSON before refreshing.** The theme persists, but the design and history are in memory. Reopen a file with **Import JSON** next to Copy CSS.
-5. **Samples** opens six fixed studies. **Back to editor** restores the active gradient. Sample titles, controls and tags are preview aids and stay out of the exported files.
+1. Start in **Studio**. Switch from **Linear** to **Mesh** to explore the new controls. Drag a ring to position a colour. Drag a divider below the canvas to change the balance between two colours. Try **Ribbon**, **Orbit** or **Tide**.
+2. Choose a ring, open **Palette**, filter by **Blue** and search for **Cobalt**. Check the target stop and click the swatch. Studio reopens with that colour applied. Click a colour in the inspector to mix a custom shade, or type a hex value and press Enter.
+3. Drag a row by its grip or focus the grip and use the arrow keys. On a ring, origin or divider, use arrows for small adjustments and hold Shift for steps of 10 percentage points. Undo with Ctrl+Z or ⌘Z and add Shift to redo.
+4. Expand **Texture** to adjust softening or grain. Use the **Fit** menu to choose a locked frame for an exact preview. Fit fills the workspace and exports a square. Choose **9:16** for 1080 × 1920.
+5. Open **Export** to check the final framing and download the files. **Download JSON before refreshing.** Only the theme persists locally. Use **Import JSON** to reopen a design from this or the previous version.
+6. **Copy CSS** gives a native gradient for plain linear, radial and conic designs. Mesh and textured artwork use a PNG embedded in CSS to preserve the result. These declarations can be several megabytes. For smaller stylesheets, save the PNG as a separate asset and reference its URL.
+7. **Samples** opens the six earlier studies. Choose **Back to editor** to resume your active design.
 
-For an offline comparison, open [the example page](examples/index.html) directly after extraction. It pairs the generated CSS with the actual PNGs for all three designs. Try importing [the conic example](examples/conic.json).
+For an offline comparison, open [examples/index.html](examples/index.html) directly after extraction. Compare the CSS and PNG for each of the four styles. Import [the Afterglow portrait](examples/mesh-portrait.json) in Studio to edit it.
 
 ## Start locally
 
@@ -36,7 +38,7 @@ npm run build
 npm run preview
 ```
 
-Open the URL printed by the preview server. Use HTTP to serve the compiled files because the browser loads JavaScript modules. The Phase 3 ZIP includes a ready-built `dist/` for the root path. Running the build regenerates it.
+Open the URL printed by the preview server. Use HTTP to serve the compiled files because the browser loads JavaScript modules. The Phase 4 ZIP includes a ready-built `dist/` for the root path. Running the build regenerates it.
 
 ### Check a GitHub Pages project path
 
@@ -76,20 +78,20 @@ The smoke tests use `/chromafold/` by default. Set `SMOKE_BASE_PATH` to test a d
 
 ## Source layout
 
-| Location                          | Purpose                                                                         |
-| --------------------------------- | ------------------------------------------------------------------------------- |
-| `src/main.tsx`                    | React entry point                                                               |
-| `src/App.tsx`, `src/Sections.tsx` | Navigation, section views and project information                               |
-| `src/editor/`                     | Versioned document, renderer, editor controls, history, file transfer and tests |
-| `examples/`                       | Solstice CSS, PNG and JSON examples with an offline comparison page             |
-| `src/studio/`                     | Canvas, inspector, sample artwork, fixed presets and tests                      |
-| `src/ui/`                         | Header, accessible dialog and theme preference                                  |
-| `src/styles/`                     | Tailwind entry, typography, themes, artwork and layout                          |
-| `src/assets/`                     | Artwork imported and fingerprinted by Vite                                      |
-| `public/`                         | Unhashed project mark and third-party licence notices                           |
-| `config/`                         | Base-path handling and unit tests                                               |
-| `tests/e2e/`                      | Production browser tests                                                        |
-| `docs/`                           | Review evidence, roadmap and feature matrix                                     |
+| Location                          | Purpose                                                                           |
+| --------------------------------- | --------------------------------------------------------------------------------- |
+| `src/main.tsx`                    | React entry point                                                                 |
+| `src/App.tsx`, `src/Sections.tsx` | Navigation, section views and project information                                 |
+| `src/editor/`                     | Versioned document, renderer, editor controls, history, file transfer and tests   |
+| `examples/`                       | Solstice and Afterglow CSS, PNG and JSON examples with an offline comparison page |
+| `src/studio/`                     | Canvas, inspector, sample artwork, fixed presets and tests                        |
+| `src/ui/`                         | Header, accessible dialog and theme preference                                    |
+| `src/styles/`                     | Tailwind entry, typography, themes, artwork and layout                            |
+| `src/assets/`                     | Artwork imported and fingerprinted by Vite                                        |
+| `public/`                         | Unhashed project mark and third-party licence notices                             |
+| `config/`                         | Base-path handling and unit tests                                                 |
+| `tests/e2e/`                      | Production browser tests                                                          |
+| `docs/`                           | Review evidence, roadmap and feature matrix                                       |
 
 ## Contributing and licensing
 

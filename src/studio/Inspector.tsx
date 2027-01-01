@@ -69,6 +69,7 @@ export function Inspector({
       hidden={!open}
       onKeyDown={(e) => {
         if (e.key === 'Escape') {
+          if ((e.target as HTMLElement).closest('dialog')) return
           if (editor?.pending) {
             e.preventDefault()
             editor.cancel()

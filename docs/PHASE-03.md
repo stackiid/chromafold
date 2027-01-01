@@ -1,6 +1,6 @@
 # Phase 3 review · First usable gradient editor
 
-**0.3.0 is ready for review.** Phases 1 and 2 are approved. This build covers three of the 33 styles in the [comparison matrix](style-matrix.csv). Phase 4 has not started. No site has been published.
+**0.3.0 was approved on 14 December 2026.** This build covers three of the 33 styles in the [comparison matrix](style-matrix.csv). The next handoff is [Phase 4](PHASE-04.md). No site has been published.
 
 ## Inspect the exports first
 
@@ -65,5 +65,5 @@ Follow the [verification instructions](../README.md#verify-changes) to repeat th
 - [x] Create and edit a three-stop gradient, then undo and redo one drag without moving the other stops.
 - [x] Verify downloaded PNG dimensions and colour placement, and compare pasted CSS with the preview.
 - [x] Reopen exported JSON and compare all three fixed designs.
-- [ ] Maintainer approves Phase 3.
-- [ ] Maintainer authorizes Phase 4.
+- [x] Maintainer approves Phase 3.
+- [x] Maintainer authorizes Phase 4.

@@ -1,7 +1,7 @@
 import { Check, Code2, Download, FileUp, Redo2, Undo2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { Editor } from './useEditor'
-import { outputScene } from './renderer'
+import { exportCSS } from './renderer'
 
 export type Transfer = 'export' | 'manual' | 'import'
 export function Actions({
@@ -12,17 +12,17 @@ export function Actions({
   transfer: (mode: Transfer) => void
 }) {
   const { doc, canUndo, canRedo, undo, redo } = editor
-  const [copied, setCopied] = useState('')
-  const css = outputScene(doc).css
+  const [copied, setCopied] = useState<typeof doc | null>(null)
+
   useEffect(() => {
     if (!copied) return
-    const timer = setTimeout(() => setCopied(''), 1900)
+    const timer = setTimeout(() => setCopied(null), 1900)
     return () => clearTimeout(timer)
   }, [copied])
   async function copy() {
     try {
-      await navigator.clipboard.writeText(css)
-      setCopied(css)
+      await navigator.clipboard.writeText(exportCSS(doc))
+      setCopied(doc)
     } catch {
       transfer('manual')
     }
@@ -69,12 +69,12 @@ export function Actions({
         <button
           className="btn quick-css"
           type="button"
-          aria-label={copied === css ? 'CSS copied' : 'Copy CSS'}
+          aria-label={copied === doc ? 'CSS copied' : 'Copy CSS'}
           title="Copy CSS"
           onClick={() => void copy()}
         >
-          {copied === css ? <Check size={17} /> : <Code2 size={17} />}
-          <span>{copied === css ? 'Copied' : 'Copy CSS'}</span>
+          {copied === doc ? <Check size={17} /> : <Code2 size={17} />}
+          <span>{copied === doc ? 'Copied' : 'Copy CSS'}</span>
         </button>
         <button
           className="btn btn-dark export"
@@ -87,7 +87,7 @@ export function Actions({
           <span>Export</span>
         </button>
         <span role="status" className="sr-only">
-          {copied === css ? 'CSS copied' : ''}
+          {copied === doc ? 'CSS copied' : ''}
         </span>
       </div>
     </div>

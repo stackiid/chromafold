@@ -3,7 +3,7 @@ import { Check, Copy, Download, FileJson, FileUp } from 'lucide-react'
 import { Dialog } from '../ui/Dialog'
 import { designJSON, maxBytes, parseDesign, type Design } from './design'
 import { GradientCanvas } from './GradientCanvas'
-import { outputScene, pngBlob } from './renderer'
+import { exportCSS, rasterCSS, pngBlob } from './renderer'
 
 function save(blob: Blob, file: string) {
   const url = URL.createObjectURL(blob)
@@ -34,7 +34,15 @@ export function ExportDialog({
       field.current?.select()
     }
   }, [manual])
-  const css = outputScene(doc).css
+  const embedded = rasterCSS(doc)
+  const [css] = useState(() => {
+    try {
+      return exportCSS(doc)
+    } catch {
+      return ''
+    }
+  })
+  const { width, height } = doc.frame
   const name = 'chromafold-' + doc.gradient.kind.toLowerCase()
   async function png() {
     setError('')
@@ -61,39 +69,58 @@ export function ExportDialog({
     <Dialog title="Export gradient" close={close}>
       <div className="transfer">
         <div className="export-frame">
-          <div className="square-preview">
+          <div className="square-preview" style={{ aspectRatio: width + '/' + height }}>
             <GradientCanvas doc={doc} exact />
           </div>
           <div>
             <h3>{doc.gradient.kind} gradient</h3>
-            <p>1080 × 1080 px · PNG</p>
-            <p>Square preview. Excludes guides and sample text.</p>
+            <p>
+              {width} × {height} px · PNG
+            </p>
+            <p>
+              {doc.frame.mode === 'Fit' ? 'Fit exports a square.' : 'Frame ' + doc.frame.mode + '.'}{' '}
+              No guides or sample text.
+            </p>
           </div>
         </div>
         <button className="btn btn-dark" type="button" onClick={() => void png()} disabled={busy}>
           <Download size={17} />
           {busy ? 'Preparing PNG…' : 'Download PNG'}
         </button>
-        <div className="code-heading">
-          <label htmlFor="css-output">CSS</label>
-          <button className="btn" type="button" onClick={() => void copy()}>
-            {copyState === 'copied' ? <Check size={15} /> : <Copy size={15} />}
-            {copyState === 'copied' ? 'Copied' : 'Copy CSS'}
-          </button>
-        </div>
-        <textarea
-          ref={field}
-          readOnly
-          rows={4}
-          id="css-output"
-          value={css}
-          onFocus={(e) => e.currentTarget.select()}
-          onClick={(e) => e.currentTarget.select()}
-        />
-        {copyState === 'manual' && (
-          <p role="status">
-            Select the CSS and press Ctrl+C or ⌘C. On mobile, press and hold to copy.
-          </p>
+        {css ? (
+          <>
+            <div className="code-heading">
+              <label htmlFor="css-output">CSS</label>
+              <button className="btn" type="button" onClick={() => void copy()}>
+                {copyState === 'copied' ? <Check size={15} /> : <Copy size={15} />}
+                {copyState === 'copied' ? 'Copied' : 'Copy CSS'}
+              </button>
+            </div>
+            {embedded && (
+              <p>
+                CSS embeds the full PNG ({(css.length / 1048576).toFixed(2)} MB). Match the frame
+                ratio to avoid stretching.
+              </p>
+            )}
+            <textarea
+              wrap={embedded ? 'off' : 'soft'}
+              spellCheck={false}
+              ref={field}
+              readOnly
+              rows={4}
+              id="css-output"
+              value={css}
+              onFocus={(e) => e.currentTarget.select()}
+              onClick={(e) => e.currentTarget.select()}
+            />
+            {copyState === 'manual' && (
+              <p role="status">
+                Select the CSS and press Ctrl+C or ⌘C. On mobile, press and hold to copy.
+              </p>
+            )}
+          </>
+        ) : (
+          <p role="alert">Could not generate CSS. Try downloading the PNG.</p>
         )}
         <button
           type="button"

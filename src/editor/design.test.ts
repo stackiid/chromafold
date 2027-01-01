@@ -19,7 +19,7 @@ import { renderScene, outputScene } from './renderer'
 const start = createDesign('unit', 123)
 const base = removeStop(start, 'stop-2')
 const move = (value: number) => changeStop(base, 'stop-3', { position: value })
-describe('Document v1', () => {
+describe('Document v2', () => {
   it.each(kinds)('keeps IDs, reference, geometry, seed and stops for %s', (kind) => {
     const doc = withGradient(base, { kind, angle: 180, origin: { x: 0.24, y: 0.69 } })
     const json = designJSON(doc)
@@ -71,7 +71,7 @@ describe('Document v1', () => {
     ['invalid reference', { ...base, layers: [{ type: 'gradient', ref: 'absent' }] }],
     ['oversized image', { ...base, frame: { width: 99999, height: 1080 } }],
     ['unexpected fields', { ...base, theme: true }],
-    ['unknown style', { ...base, gradient: { ...base.gradient, kind: 'Mesh' } }],
+    ['unknown style', { ...base, gradient: { ...base.gradient, kind: 'Unrecognised' } }],
     ['out-of-range origin', withGradient(base, { origin: { x: 0, y: 2 } })],
     ['fractional angle', withGradient(base, { angle: 13.4 })],
     [
