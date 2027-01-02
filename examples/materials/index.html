@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chromafold · Material studies</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        background: #f4f3f1;
+        color: #201d26;
+        font:
+          16px/1.46 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1152px;
+        padding: 42px 40px 30px;
+        margin: auto;
+      }
+      header {
+        border-top: 2px solid #25222b;
+        padding-top: 16px;
+      }
+      header div,
+      article,
+      footer,
+      nav,
+      section {
+        display: flex;
+        align-items: center;
+      }
+      header div,
+      footer {
+        justify-content: space-between;
+      }
+      header div,
+      footer,
+      section small {
+        font:
+          600 12px/1.4 ui-monospace,
+          monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      header div span + span {
+        color: #645c71;
+      }
+      h1 {
+        font:
+          normal clamp(40px, 6.4vw, 75px)/1 Georgia,
+          serif;
+        letter-spacing: -0.052em;
+        margin: 26px 0 12px;
+      }
+      h1 em {
+        color: #76408c;
+      }
+      p {
+        margin: 0 0 30px;
+        color: #56505f;
+        max-width: 800px;
+        line-height: 1.55;
+      }
+      article,
+      section {
+        border-top: 1px solid #cecbd0;
+        gap: 20px;
+        padding: 24px 0;
+      }
+      aside {
+        width: 21%;
+        flex: none;
+      }
+      small {
+        font-size: 13px;
+        letter-spacing: 0.01em;
+        color: #635e6a;
+      }
+      h2 {
+        font:
+          normal clamp(22px, 3vw, 37px)/1.1 Georgia,
+          serif;
+        letter-spacing: -0.045em;
+        margin: 8px 0;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 10px 0 4px;
+      }
+      nav {
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 22px;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      nav a,
+      section a {
+        background: #fff;
+        border: 1px solid #dedbe1;
+        border-radius: 50px;
+        padding: 7px 12px;
+        font-size: 13px;
+        font-weight: 560;
+      }
+      a:hover,
+      a:focus-visible {
+        color: #733784;
+        outline: 2px solid #ab82cf;
+        outline-offset: 2px;
+      }
+      figure {
+        margin: 0;
+        flex: 1;
+        min-width: 0;
+      }
+      figure a {
+        display: block;
+        border-radius: 13px;
+        overflow: hidden;
+      }
+      img {
+        width: 100%;
+        aspect-ratio: 1;
+        display: block;
+        object-fit: cover;
+      }
+      figcaption {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 10px;
+        font-size: 14px;
+        font-weight: 590;
+      }
+      figcaption span {
+        font-weight: 420;
+        color: #655d6d;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      section {
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+      section div {
+        flex: 1;
+        min-width: 150px;
+      }
+      section a {
+        display: inline-block;
+        margin: 7px 4px 0 0;
+      }
+      footer {
+        border-top: 1px solid #cecbd0;
+        padding: 24px 0 5px;
+      }
+      @media (max-width: 830px) {
+        main {
+          padding: 28px 18px;
+        }
+        article {
+          gap: 12px;
+          flex-wrap: wrap;
+          align-items: flex-start;
+        }
+        aside {
+          width: 100%;
+          position: relative;
+        }
+        h2 {
+          font-size: 27px;
+        }
+        nav {
+          position: absolute;
+          right: 0;
+          bottom: 4px;
+          gap: 3px;
+        }
+        nav a {
+          padding: 7px 10px;
+        }
+        figcaption {
+          font-size: 12px;
+          display: grid;
+        }
+        figcaption span {
+          font-size: 12px;
+        }
+        header div,
+        footer {
+          font-size: 10px;
+        }
+        article {
+          padding: 18px 0;
+        }
+        figure a {
+          border-radius: 9px;
+        }
+      }
+      @media (max-width: 365px) {
+        nav {
+          position: static;
+          margin: 8px 0;
+        }
+        figcaption {
+          font-size: 11px;
+        }
+        article {
+          gap: 7px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <span>Chromafold &nbsp; / &nbsp; Studio</span><span>08 &nbsp; · &nbsp; Materials</span>
+        </div>
+        <h1>Six studies <em>in light</em></h1>
+        <p>
+          Each row starts with a preset at zero seconds. The next two frames change one setting at a
+          time. Undo restored the starting image in all 12 checks. Select a frame to enlarge it or
+          use the links to open a full export.
+        </p>
+      </header>
+      <article>
+        <aside>
+          <small>01 &nbsp; / &nbsp; Mulberry</small>
+          <h2>Silk</h2>
+          <nav aria-label="Silk exports">
+            <a href="Silk.png" download>PNG</a><a href="Silk.json" download>JSON</a>
+          </nav>
+        </aside>
+        <figure>
+          <a href="Silk-start.png"
+            ><img
+              width="400"
+              height="400"
+              style="height: auto"
+              src="Silk-start.png"
+              alt="Silk · Original 0.00 s"
+          /></a>
+          <figcaption>Original<span>0.00 s</span></figcaption>
+        </figure>
+        <figure>
+          <a href="Silk-1.png"
+            ><img
+              width="400"
+              height="400"
+              style="height: auto"
+              src="Silk-1.png"
+              alt="Silk · Depth 67% → 12%"
+          /></a>
+          <figcaption>Depth<span>67% → 12%</span></figcaption>
+        </figure>
+        <figure>
+          <a href="Silk-2.png"
+            ><img
+              width="400"
+              height="400"
+              style="height: auto"
+              src="Silk-2.png"
+              alt="Silk · Light angle 318° → 128°"
+          /></a>
+          <figcaption>Light angle<span>318° → 128°</span></figcaption>
+        </figure>
+      </article>
+      <article>
+        <aside>
+          <small>02 &nbsp; / &nbsp; Salt garden</small>
+          <h2>Watercolors</h2>
+          <nav aria-label="Watercolors exports">
+            <a href="Watercolors.png" download>PNG</a><a href="Watercolors.json" download>JSON</a>
+          </nav>
+        </aside>
+        <figure>
+          <a href="Watercolors-start.png"
+            ><img
+              width="400"
+              height="400"
+              style="height: auto"
+              src="Watercolors-start.png"
+              alt="Watercolors · Original 0.00 s"
+          /></a>
+          <figcaption>Original<span>0.00 s</span></figcaption>
+        </figure>
+        <figure>
+          <a href="Watercolors-1.png"
+            ><img
+              width="400"
+              height="400"
+              style="height: auto"
+              src="Watercolors-1.png"
+              alt="Watercolors · Wetness 54% → 98%"
+          /></a>
+          <figcaption>Wetness<span>54% → 98%</span></figcaption>
+        </figure>
+        <figure>
+          <a href="Watercolors-2.png"
+            ><img
+              width="400"
+              height="400"
+              style="height: auto"
+              src="Watercolors-2.png"
+              alt="Watercolors · Dry edges 56% → 0%"
+          /></a>
+          <figcaption>Dry edges<span>56% → 0%</span></figcaption>
+        </figure>
+      </article>
+      <article>
+        <aside>
+          <small>03 &nbsp; / &nbsp; Spectrum</small>
+          <h2>Prism</h2>
+          <nav aria-label="Prism exports">
+            <a href="Prism.png" download>PNG</a><a href="Prism.json" download>JSON</a
+            ><a href="Prism.svg" download>SVG</a>
+          </nav>
+        </aside>
+        <figure>
+          <a href="Prism-start.png"
+            ><img
+              width="400"
+              height="400"
+              style="height: auto"
+              src="Prism-start.png"
+              alt="Prism · Original 0.00 s"
+          /></a>
+          <figcaption>Original<span>0.00 s</span></figcaption>
+        </figure>
+        <figure>
+          <a href="Prism-1.png"
+            ><img
+              width="400"
+              height="400"
+              style="height: auto"
+              src="Prism-1.png"
+              alt="Prism · Strips 12 → 4"
+          /></a>
+          <figcaption>Strips<span>12 → 4</span></figcaption>
+        </figure>
+        <figure>
+          <a href="Prism-2.png"
+            ><img
+              width="400"
+              height="400"
+              style="height: auto"
+              src="Prism-2.png"
+              alt="Prism · Blend 64% → 0%"
+          /></a>
+          <figcaption>Blend<span>64% → 0%</span></figcaption>
+        </figure>
+      </article>
+      <article>
+        <aside>
+          <small>04 &nbsp; / &nbsp; Loop studio</small>
+          <h2>Lines</h2>
+          <nav aria-label="Lines exports">
+            <a href="Lines.png" download>PNG</a><a href="Lines.json" download>JSON</a>
+          </nav>
+        </aside>
+        <figure>
+          <a href="Lines-start.png"
+            ><img
+              width="400"
+              height="400"
+              style="height: auto"
+              src="Lines-start.png"
+              alt="Lines · Original 0.00 s"
+          /></a>
+          <figcaption>Original<span>0.00 s</span></figcaption>
+        </figure>
+        <figure>
+          <a href="Lines-1.png"
+            ><img
+              width="400"
+              height="400"
+              style="height: auto"
+              src="Lines-1.png"
+              alt="Lines · Taper 58% → 0%"
+          /></a>
+          <figcaption>Taper<span>58% → 0%</span></figcaption>
+        </figure>
+        <figure>
+          <a href="Lines-2.png"
+            ><img
+              width="400"
+              height="400"
+              style="height: auto"
+              src="Lines-2.png"
+              alt="Lines · Curl 24% → 100%"
+          /></a>
+          <figcaption>Curl<span>24% → 100%</span></figcaption>
+        </figure>
+      </article>
+      <article>
+        <aside>
+          <small>05 &nbsp; / &nbsp; After hours</small>
+          <h2>Glow</h2>
+          <nav aria-label="Glow exports">
+            <a href="Glow.png" download>PNG</a><a href="Glow.json" download>JSON</a>
+          </nav>
+        </aside>
+        <figure>
+          <a href="Glow-start.png"
+            ><img
+              width="400"
+              height="400"
+              style="height: auto"
+              src="Glow-start.png"
+              alt="Glow · Original 0.00 s"
+          /></a>
+          <figcaption>Original<span>0.00 s</span></figcaption>
+        </figure>
+        <figure>
+          <a href="Glow-1.png"
+            ><img
+              width="400"
+              height="400"
+              style="height: auto"
+              src="Glow-1.png"
+              alt="Glow · Edge glow 84% → 0%"
+          /></a>
+          <figcaption>Edge glow<span>84% → 0%</span></figcaption>
+        </figure>
+        <figure>
+          <a href="Glow-2.png"
+            ><img
+              width="400"
+              height="400"
+              style="height: auto"
+              src="Glow-2.png"
+              alt="Glow · Diffusion 23% → 100%"
+          /></a>
+          <figcaption>Diffusion<span>23% → 100%</span></figcaption>
+        </figure>
+      </article>
+      <article>
+        <aside>
+          <small>06 &nbsp; / &nbsp; Polar lens</small>
+          <h2>Glassy</h2>
+          <nav aria-label="Glassy exports">
+            <a href="Glassy.png" download>PNG</a><a href="Glassy.json" download>JSON</a>
+          </nav>
+        </aside>
+        <figure>
+          <a href="Glassy-start.png"
+            ><img
+              width="400"
+              height="400"
+              style="height: auto"
+              src="Glassy-start.png"
+              alt="Glassy · Original 0.00 s"
+          /></a>
+          <figcaption>Original<span>0.00 s</span></figcaption>
+        </figure>
+        <figure>
+          <a href="Glassy-1.png"
+            ><img
+              width="400"
+              height="400"
+              style="height: auto"
+              src="Glassy-1.png"
+              alt="Glassy · Frost 37% → 100%"
+          /></a>
+          <figcaption>Frost<span>37% → 100%</span></figcaption>
+        </figure>
+        <figure>
+          <a href="Glassy-2.png"
+            ><img
+              width="400"
+              height="400"
+              style="height: auto"
+              src="Glassy-2.png"
+              alt="Glassy · Refraction 67% → 0%"
+          /></a>
+          <figcaption>Refraction<span>67% → 0%</span></figcaption>
+        </figure>
+      </article>
+      <section>
+        <aside>
+          <small>Saved revisions</small>
+          <h2>Reopened</h2>
+        </aside>
+        <div>
+          <h3>Seed 367134</h3>
+          <a download href="Watercolors-edit.png">PNG</a
+          ><a download href="Watercolors-edit.json">JSON</a>
+        </div>
+        <div>
+          <h3>Restacked paths</h3>
+          <a download href="Lines-edit.png">PNG</a><a download href="Lines-edit.json">JSON</a>
+        </div>
+        <div>
+          <h3>Restacked shapes</h3>
+          <a download href="Glow-edit.png">PNG</a><a download href="Glow-edit.json">JSON</a>
+        </div>
+        <div>
+          <h3>Wide glass · 1920 × 1080</h3>
+          <a download href="Glassy-wide.png">PNG</a>
+        </div>
+      </section>
+      <p>
+        Use Import JSON in Studio to edit these designs. The three moving preset downloads show 1.65
+        seconds. Glassy Wide shows 2.67 seconds at full refraction. The SVG includes editable paths
+        and gradients.
+      </p>
+      <footer><span>Chromafold &nbsp; · &nbsp; 0.8.0</span><span>26 of 33 styles</span></footer>
+    </main>
+  </body>
+</html>

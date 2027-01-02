@@ -1,0 +1,62 @@
+[
+  {
+    "kind": "Silk",
+    "seed": 907,
+    "ms": 1650,
+    "width": 1080,
+    "height": 1080,
+    "studioDifferences": 0,
+    "exportDifferences": 0,
+    "css": true
+  },
+  {
+    "kind": "Watercolors",
+    "seed": 4831,
+    "ms": 0,
+    "width": 1080,
+    "height": 1080,
+    "studioDifferences": 0,
+    "exportDifferences": 0,
+    "css": true
+  },
+  {
+    "kind": "Prism",
+    "seed": 464,
+    "ms": 1650,
+    "width": 1080,
+    "height": 1080,
+    "studioDifferences": 0,
+    "exportDifferences": 0,
+    "css": true
+  },
+  {
+    "kind": "Lines",
+    "seed": 363,
+    "ms": 0,
+    "width": 1080,
+    "height": 1080,
+    "studioDifferences": 0,
+    "exportDifferences": 0,
+    "css": true
+  },
+  {
+    "kind": "Glow",
+    "seed": 151,
+    "ms": 0,
+    "width": 1080,
+    "height": 1080,
+    "studioDifferences": 0,
+    "exportDifferences": 0,
+    "css": true
+  },
+  {
+    "kind": "Glassy",
+    "seed": 355,
+    "ms": 1650,
+    "width": 1080,
+    "height": 1080,
+    "studioDifferences": 0,
+    "exportDifferences": 0,
+    "css": true
+  }
+]

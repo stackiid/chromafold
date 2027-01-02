@@ -1,3 +1,4 @@
+import { usesGPU } from '../materials/settings'
 import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { renderScene, outputScene } from '../editor/renderer'
 import type { Editor } from '../editor/useEditor'
@@ -6,34 +7,61 @@ import { withGradient } from '../editor/design'
 
 export function Live({ editor, hidden = false }: { editor: Editor; hidden?: boolean }) {
   const { doc, clock, pending } = editor
-  const ref = useRef<HTMLCanvasElement>(null)
+  // Keep at most one canvas of each kind across material changes.
+  const ref = useRef<HTMLDivElement>(null)
+  const pool = useRef<Partial<Record<'webgl2' | '2d', HTMLCanvasElement>>>({})
+
   useLayoutEffect(() => {
-    const canvas = ref.current
-    if (!canvas || hidden) return
-    const target = canvas
+    const host = ref.current
+    if (!host || hidden) return
+    const api = usesGPU(doc) ? 'webgl2' : '2d'
+    const target = (pool.current[api] ??= document.createElement('canvas'))
+    target.setAttribute('aria-hidden', 'true')
+    if (host.firstChild !== target) host.replaceChildren(target)
+    const cores = navigator.hardwareConcurrency
+    const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory
+    const limited = (cores > 0 && cores <= 4) || (memory !== undefined && memory <= 4)
+
     let lost = false
     let box = target.getBoundingClientRect()
     function draw() {
       const state = clock.snapshot()
       if (lost || state.issue || document.hidden) return
       const moving = state.playing || pending
+      const quality =
+        doc.material && moving && state.quality === 'Auto'
+          ? {
+              ...state,
+              limit: Math.min(
+                state.limit,
+                limited
+                  ? 460
+                  : doc.gradient.kind === 'Lines' || doc.gradient.kind === 'Watercolors'
+                    ? 720
+                    : 1050,
+              ),
+            }
+          : state
       const bounds =
         !moving && doc.frame.mode !== 'Fit'
           ? doc.frame
-          : dimensions(box.width, box.height, window.devicePixelRatio, state, moving)
+          : dimensions(box.width, box.height, window.devicePixelRatio, quality, moving)
       try {
         renderScene({
           design: doc,
           width: bounds.width,
           height: bounds.height,
           time: state.ms,
+          draft:
+            !!doc.material && moving && (limited || state.quality === '50%' || state.limit < 760),
         }).draw(target, true)
         target.dataset.ms = String(state.ms)
+        target.dataset.style = doc.gradient.kind
         target.style.visibility = 'visible'
       } catch {
         target.style.visibility = 'hidden'
         clock.fault(
-          doc.pattern
+          !usesGPU(doc)
             ? 'Canvas 2D unavailable. Choose a basic gradient to keep editing.'
             : 'WebGL2 unavailable. Choose a basic gradient to keep editing.',
         )
@@ -77,7 +105,7 @@ export function Live({ editor, hidden = false }: { editor: Editor; hidden?: bool
       aria-label={doc.name + ' ' + doc.gradient.kind + ' gradient'}
       style={{ backgroundImage: outputScene(doc).image }}
     >
-      <canvas ref={ref} aria-hidden="true" />
+      <div ref={ref} className="live-canvas" />
     </div>
   )
 }

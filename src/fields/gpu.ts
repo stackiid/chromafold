@@ -1,3 +1,7 @@
+import { lettering } from '../materials/lettering'
+import { segments } from '../materials/curves'
+import { isMaterial, recipes, type Material } from '../materials/settings'
+import { canPlay } from '../patterns/settings'
 import common from './common.glsl?raw'
 import { fields, loopMs, type Field } from './settings'
 import type { Design } from '../editor/design'
@@ -7,6 +11,12 @@ const sources = import.meta.glob<string>('./[A-Za-z]*.glsl', {
   import: 'default',
   eager: true,
 })
+const materials = import.meta.glob<string>('../materials/*.glsl', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+})
+type Effect = Field | Material
 const vertex = `#version 300 es
 void main(){
   vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
@@ -14,7 +24,7 @@ void main(){
 }`
 type GL = WebGL2RenderingContext
 type Program = { handle: WebGLProgram; loc: Record<string, WebGLUniformLocation | null> }
-type Surface = { gl: GL; programs: Map<Field, Program> }
+type Surface = { gl: GL; programs: Map<Effect, Program> }
 const surfaces = new WeakMap<HTMLCanvasElement, Surface>()
 let scratch: HTMLCanvasElement | undefined
 const options: WebGLContextAttributes = {
@@ -36,15 +46,26 @@ function compile(gl: GL, type: number, code: string) {
   }
   return shader
 }
-function link(gl: GL, kind: Field): Program {
-  const body = sources['./' + kind + '.glsl']
+function link(gl: GL, kind: Effect): Program {
+  const material = isMaterial(kind)
+  const body = material
+    ? materials['../materials/' + kind + '.glsl']
+    : sources['./' + kind + '.glsl']
   if (!body) throw new Error('Missing renderer for ' + kind)
   const program = gl.createProgram()
   if (!program) throw new Error('Unable to allocate a program.')
   try {
     for (const [type, code] of [
       [gl.VERTEX_SHADER, vertex],
-      [gl.FRAGMENT_SHADER, common + '\n' + body],
+      [
+        gl.FRAGMENT_SHADER,
+        common +
+          '\n' +
+          (material
+            ? 'uniform float ctrl[8]; uniform vec4 stackData[12]; uniform int layerCount; uniform bool draft;\n'
+            : '') +
+          body,
+      ],
     ] as const) {
       const shader = compile(gl, type, code)
       gl.attachShader(program, shader)
@@ -66,6 +87,13 @@ function link(gl: GL, kind: Field): Program {
         'grain',
         'count',
         'stops[0]',
+        'ctrl[0]',
+        'segments[0]',
+        'letters[0]',
+        'steps',
+        'stackData[0]',
+        'layerCount',
+        'draft',
       ].map((n) => [n, gl.getUniformLocation(program, n)]),
     )
     return { handle: program, loc }
@@ -87,11 +115,21 @@ function surface(canvas: HTMLCanvasElement): Surface {
   })
   return s
 }
-export type FieldScene = { design: Design; width: number; height: number; time: number }
-export function paintField(canvas: HTMLCanvasElement, { design, width, height, time }: FieldScene) {
+export type FieldScene = {
+  design: Design
+  width: number
+  height: number
+  time: number
+  draft?: boolean
+}
+export function paintField(
+  canvas: HTMLCanvasElement,
+  { design, width, height, time, draft = false }: FieldScene,
+) {
   const { gradient: g, field: f } = design
-  const kind = g.kind as Field
-  if (!f || !fields.includes(kind)) throw new Error('Expected a field design.')
+  const kind = g.kind as Effect
+  if (!design.material && (!f || !fields.includes(kind as Field)))
+    throw new Error('Expected a GPU design.')
   if (canvas.width !== width) canvas.width = width
   if (canvas.height !== height) canvas.height = height
   const { gl, programs } = surface(canvas)
@@ -107,11 +145,47 @@ export function paintField(canvas: HTMLCanvasElement, { design, width, height, t
   gl.useProgram(handle)
   gl.uniform2f(loc.size!, width, height)
   gl.uniform1ui(loc.seed!, design.seed)
-  gl.uniform1f(loc.phase!, kind === 'Still' ? 0 : Math.PI * 2 * ((time % loopMs) / loopMs))
-  gl.uniform1f(loc.zoom!, f.scale / 100)
-  gl.uniform1f(loc.bend!, f.bend / 100)
-  gl.uniform1f(loc.detail!, f.detail / 100)
-  gl.uniform1f(loc.angle!, (f.direction * Math.PI) / 180)
+  gl.uniform1f(loc.phase!, !canPlay(design) ? 0 : Math.PI * 2 * ((time % loopMs) / loopMs))
+  if (design.material && isMaterial(kind)) {
+    const m = design.material
+    const u = new Float32Array(8)
+    recipes[kind].controls.forEach((axis, i) => {
+      u[i] = m.values[axis.key]!
+    })
+    gl.uniform1fv(loc['ctrl[0]']!, u)
+    gl.uniform1i(loc.draft!, draft ? 1 : 0)
+    gl.uniform1i(loc.layerCount!, m.layers.length)
+    if (kind === 'Lines') {
+      const steps = draft ? 12 : 28
+      gl.uniform1i(loc.steps!, steps)
+      gl.uniform4uiv(loc['letters[0]']!, lettering(m.layers))
+      gl.uniform4fv(loc['segments[0]']!, segments(m, width, height, steps))
+    }
+    if (m.layers.length) {
+      const rows = new Float32Array(48)
+      m.layers.forEach((l, i) => {
+        const at = i * 12
+        rows.set(
+          [
+            l.size / 100,
+            l.tone / 100,
+            l.type === 'shape' ? l.shape : l.text.length,
+            l.type === 'shape' ? (l.rotation * Math.PI) / 180 : 0,
+          ],
+          at,
+        )
+        if (l.type === 'shape') rows.set([l.x / 100, l.y / 100], at + 4)
+        else l.points.forEach(({ x, y }, j) => rows.set([x / 100, y / 100], at + 4 + 2 * j))
+      })
+      gl.uniform4fv(loc['stackData[0]']!, rows)
+    }
+  }
+  if (f) {
+    gl.uniform1f(loc.zoom!, f.scale / 100)
+    gl.uniform1f(loc.bend!, f.bend / 100)
+    gl.uniform1f(loc.detail!, f.detail / 100)
+    gl.uniform1f(loc.angle!, (f.direction * Math.PI) / 180)
+  }
   gl.uniform1f(loc.softness!, g.softness / 100)
   gl.uniform1f(loc.grain!, g.grain / 100)
   gl.uniform1i(loc.count!, g.stops.length)

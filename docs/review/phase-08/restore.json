@@ -1,0 +1,29 @@
+[
+  {
+    "kind": "Watercolors",
+    "before": 828046086,
+    "after": 828046086,
+    "reopened": 828046086,
+    "order": [],
+    "seed": 367134,
+    "exportMatches": true
+  },
+  {
+    "kind": "Lines",
+    "before": 3790754976,
+    "after": 3790754976,
+    "reopened": 3790754976,
+    "order": ["Path 1", "Path 3", "Path 2"],
+    "seed": 363,
+    "exportMatches": true
+  },
+  {
+    "kind": "Glow",
+    "before": 4277375598,
+    "after": 4277375598,
+    "reopened": 4277375598,
+    "order": ["Shape 1", "Shape 3", "Shape 2"],
+    "seed": 151,
+    "exportMatches": true
+  }
+]

@@ -11,3 +11,6 @@ examples/*.css
 examples/fields/*.json
 examples/patterns/*.json
 examples/patterns/*.svg
+
+examples/materials/*.json
+examples/materials/*.svg

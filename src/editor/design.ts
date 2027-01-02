@@ -1,4 +1,13 @@
 import {
+  isMaterial,
+  recipes as materialRecipes,
+  materialKey,
+  surfaceDefaults,
+  validSurface,
+  type Surface,
+  type Material,
+} from '../materials/settings'
+import {
   hasOrigin,
   isPattern,
   isValidPattern,
@@ -19,12 +28,13 @@ import { frameFor, frames, nodesFor, type Node, type FrameMode } from './geometr
 import { colourways, type Study } from '../studio/samples'
 
 export const kinds = ['Linear', 'Radial', 'Conic', 'Mesh'] as const
-export type Kind = (typeof kinds)[number] | Field | Pattern
+export type Kind = (typeof kinds)[number] | Field | Pattern | Material
 export type Stop = { id: string; colour: string; position: number }
 export type Point = { x: number; y: number }
 type LayerRef = { type: 'gradient'; ref: string }
 export type Design = {
-  version: 2 | 3 | 4
+  version: 2 | 3 | 4 | 5
+  material?: Surface
   pattern?: PatternSettings
   field?: FieldSettings
   id: string
@@ -87,8 +97,16 @@ export function withGradient(doc: Design, patch: Partial<Omit<Design['gradient']
   if (gradient.mesh.length !== gradient.stops.length)
     gradient.mesh = nodesFor(gradient.stops.length)
   const result: Design = { ...doc, gradient, version: 2 }
+  delete result.material
   delete result.field
   delete result.pattern
+  if (isMaterial(gradient.kind)) {
+    const material =
+      doc.material && doc.gradient.kind === gradient.kind
+        ? doc.material
+        : surfaceDefaults(gradient.kind)
+    return { ...result, version: 5, material }
+  }
   if (isPattern(gradient.kind)) {
     const pattern =
       doc.pattern && doc.gradient.kind === gradient.kind
@@ -108,6 +126,12 @@ export function withGradient(doc: Design, patch: Partial<Omit<Design['gradient']
   return result
 }
 
+export function materialPreset(doc: Design, kind: Material): Design {
+  const spec = materialRecipes[kind]
+  const base = createDesign(doc.id, spec.seed)
+  const stops = base.gradient.stops.map((s, i) => ({ ...s, colour: spec.palette[i]! }))
+  return withGradient({ ...base, name: spec.title, frame: doc.frame }, { kind, stops })
+}
 export function patternPreset(doc: Design, kind: Pattern): Design {
   const recipe = patternsByName[kind]
   const base = createDesign(doc.id, doc.seed)
@@ -265,15 +289,23 @@ export function parseDesign(text: string): Design {
   }
   const animated =
     typeof data === 'object' && data !== null && 'version' in data && data.version === 3
+  const surface =
+    typeof data === 'object' && data !== null && 'version' in data && data.version === 5
   const patterned =
     typeof data === 'object' && data !== null && 'version' in data && data.version === 4
   record(
     data,
     'version id name seed frame layers gradient' +
-      (patterned ? ' pattern' : animated ? ' field' : ''),
+      (surface ? ' material' : patterned ? ' pattern' : animated ? ' field' : ''),
   )
-  if (data.version !== 1 && data.version !== 2 && data.version !== 3 && data.version !== 4)
-    throw new Error('Choose a Chromafold version 1, 2, 3 or 4 design.')
+  if (
+    data.version !== 1 &&
+    data.version !== 2 &&
+    data.version !== 3 &&
+    data.version !== 4 &&
+    data.version !== 5
+  )
+    throw new Error('Choose a Chromafold version 1, 2, 3, 4 or 5 design.')
   if (
     !isId(data.id) ||
     typeof data.name !== 'string' ||
@@ -308,11 +340,13 @@ export function parseDesign(text: string): Design {
     throw new Error('Invalid gradient reference.')
   record(g.origin, 'x y')
   if (
-    (patterned
-      ? typeof g.kind !== 'string' || !isPattern(g.kind)
-      : animated
-        ? typeof g.kind !== 'string' || !isField(g.kind)
-        : !kinds.some((k) => k === g.kind)) ||
+    (surface
+      ? typeof g.kind !== 'string' || !isMaterial(g.kind)
+      : patterned
+        ? typeof g.kind !== 'string' || !isPattern(g.kind)
+        : animated
+          ? typeof g.kind !== 'string' || !isField(g.kind)
+          : !kinds.some((k) => k === g.kind)) ||
     typeof g.angle !== 'number' ||
     !Number.isInteger(g.angle) ||
     g.angle < 0 ||
@@ -366,6 +400,8 @@ export function parseDesign(text: string): Design {
     total += node.weight
   }
   if (total !== 100) throw new Error('Mesh weights must total 100%.')
+  if (surface && (typeof g.kind !== 'string' || !validSurface(g.kind, data.material)))
+    throw Error('Invalid material settings or layers.')
   if (patterned && (typeof g.kind !== 'string' || !isValidPattern(g.kind, data.pattern)))
     throw Error('Invalid pattern settings or timeline.')
   if (animated) {
@@ -396,28 +432,36 @@ export function designJSON(doc: Design) {
 export function artworkKey(doc: Design) {
   const { kind, origin, angle, stops, mesh, grain, softness } = doc.gradient
   return JSON.stringify([
-    doc.pattern ? 'chromafold-v4' : doc.field ? 'chromafold-v3' : 'chromafold-v2',
-    doc.pattern && isPattern(kind)
-      ? [
-          doc.pattern.speed,
-          doc.pattern.frameMs,
-          ...patternsByName[kind].controls.map((c) => doc.pattern!.values[c.key]),
-        ]
-      : doc.field
+    doc.material
+      ? 'chromafold-v5'
+      : doc.pattern
+        ? 'chromafold-v4'
+        : doc.field
+          ? 'chromafold-v3'
+          : 'chromafold-v2',
+    doc.material
+      ? materialKey(doc)
+      : doc.pattern && isPattern(kind)
         ? [
-            doc.field.scale,
-            doc.field.bend,
-            doc.field.detail,
-            doc.field.direction,
-            doc.field.frameMs,
-            doc.field.speed,
+            doc.pattern.speed,
+            doc.pattern.frameMs,
+            ...patternsByName[kind].controls.map((c) => doc.pattern!.values[c.key]),
           ]
-        : null,
+        : doc.field
+          ? [
+              doc.field.scale,
+              doc.field.bend,
+              doc.field.detail,
+              doc.field.direction,
+              doc.field.frameMs,
+              doc.field.speed,
+            ]
+          : null,
     doc.frame.mode,
     kind,
     softness,
     grain,
-    grain || doc.field ? doc.seed : null,
+    grain || doc.field || (doc.material && kind !== 'Prism') ? doc.seed : null,
     hasOrigin(kind) || kind === 'Radial' || kind === 'Conic' ? [origin.x, origin.y] : null,
     kind === 'Linear' || kind === 'Conic' ? angle % 360 : null,
     stops.map((s, i) => {

@@ -1,3 +1,4 @@
+import { isMaterial, recipes as materialRecipes } from '../materials/settings'
 import type { Design } from '../editor/design'
 import { loopMs } from '../fields/settings'
 
@@ -169,12 +170,17 @@ export function hasOrigin(kind: string) {
 }
 export function canPlay(doc: Design) {
   const k = doc.gradient.kind
-  return isPattern(k) ? patternsByName[k].moving : !!doc.field && k !== 'Still'
+  return isMaterial(k)
+    ? materialRecipes[k].moving
+    : isPattern(k)
+      ? patternsByName[k].moving
+      : !!doc.field && k !== 'Still'
 }
 export function timing(doc: Design) {
-  return doc.pattern ?? doc.field
+  return doc.material ?? doc.pattern ?? doc.field
 }
 export function setTiming(doc: Design, patch: { speed?: number; frameMs?: number }): Design {
+  if (doc.material) return { ...doc, material: { ...doc.material, ...patch } }
   if (doc.pattern) return { ...doc, pattern: { ...doc.pattern, ...patch } }
   if (doc.field) return { ...doc, field: { ...doc.field, ...patch } }
   throw Error('No active timeline.')

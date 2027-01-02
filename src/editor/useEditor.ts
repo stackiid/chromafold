@@ -6,6 +6,7 @@ import { Clock } from '../fields/clock'
 
 export function useEditor(active: boolean, initial: Design, draftStatus: string, motion = active) {
   const [history, dispatch] = useReducer(reduceHistory, initial, historyOf)
+  const [layerId, selectLayer] = useState(0)
   const [selection, select] = useState('')
   const doc = history.present
   const [clock] = useState(() => new Clock())
@@ -30,6 +31,7 @@ export function useEditor(active: boolean, initial: Design, draftStatus: string,
   }
   function chooseField(next: Design) {
     dispatch({ type: 'edit', next })
+    selectLayer(0)
     clock.sync(next)
     clock.seek(timing(next)!.frameMs)
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) clock.play()
@@ -60,6 +62,8 @@ export function useEditor(active: boolean, initial: Design, draftStatus: string,
     clock,
     freeze,
     chooseField,
+    layer: doc.material?.layers.find((l) => l.id === layerId) ?? doc.material?.layers.at(-1),
+    selectLayer,
     selected,
     select,
     edit: (next: Design) => dispatch({ type: 'edit', next }),

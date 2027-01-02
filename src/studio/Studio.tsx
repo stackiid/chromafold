@@ -104,7 +104,10 @@ export function Studio({
       />
       <div className={'workspace' + (editor ? ' editable' : '')}>
         <div
-          className={'canvas' + (editor?.doc.gradient.kind === 'Mesh' ? ' mesh-preview' : '')}
+          className={
+            'canvas' +
+            (editor?.layer || editor?.doc.gradient.kind === 'Mesh' ? ' mesh-preview' : '')
+          }
           role="region"
           aria-label={editor ? 'Gradient preview' : study.name + ' ' + style.name + ' sample'}
         >
@@ -163,7 +166,7 @@ export function Studio({
             </button>
           )}
           {editor && <FrameChoice editor={editor} />}
-          {editor && tags && editor.doc.gradient.kind !== 'Mesh' && (
+          {editor && tags && !editor.layer && editor.doc.gradient.kind !== 'Mesh' && (
             <StopTags editor={editor} choose={choose} />
           )}
 
@@ -195,7 +198,9 @@ export function Studio({
             ) : (
               <Rail editor={editor} />
             )}
-            {(editor.doc.field || editor.doc.pattern) && <Capability editor={editor} />}
+            {(editor.doc.material || editor.doc.field || editor.doc.pattern) && (
+              <Capability editor={editor} />
+            )}
             {canPlay(editor.doc) && <Timeline editor={editor} />}
             <Actions {...{ editor, transfer }} />
           </>
@@ -304,9 +309,9 @@ export function Viewer({
           {editor?.doc.name ?? value.study.name} · {editor?.doc.gradient.kind ?? value.style.name}
         </span>
       </div>
-      {editor && (editor.doc.field || canPlay(editor.doc)) && (
+      {editor && (editor.doc.material || editor.doc.field || canPlay(editor.doc)) && (
         <div className="full-timeline glass">
-          {editor.doc.field && <Capability editor={editor} />}
+          {(editor.doc.material || editor.doc.field) && <Capability editor={editor} />}
           {canPlay(editor.doc) && <Timeline editor={editor} />}
         </div>
       )}

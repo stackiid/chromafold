@@ -1,6 +1,6 @@
 # Phase 7 review · Geometric gradients and patterns
 
-**Chromafold 0.7.0 is ready for review.** Phase 6 was approved on 14 December 2026. There are now 20 of the [33 planned styles](style-matrix.csv). Work stops here for approval before Phase 8. Nothing was published.
+**Chromafold 0.7.0 was approved on 14 December 2026.** Phase 7 brought the editor to 20 of the [33 planned styles](style-matrix.csv). See [the Phase 8 handoff](PHASE-08.md). Nothing was published.
 
 ## Review in five minutes
 
@@ -71,5 +71,5 @@ The new encoding call took 5–17 ms across a second set of 24 saves on the same
 - [x] Inspect nine designs at 1:1, 9:16 and 16:9, including circles, joins and frame edges.
 - [x] Check control limits and verify all nine saved designs after reopening.
 - [x] Supply editable vectors and verify scale independence.
-- [ ] Maintainer approves Phase 7.
-- [ ] Maintainer authorizes Phase 8.
+- [x] Maintainer approves Phase 7.
+- [x] Maintainer authorizes Phase 8.

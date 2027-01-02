@@ -2,11 +2,20 @@
 
 A free, open-source gradient editor for developers, built for static hosting.
 
-**Phase 7 of 15 · Geometric patterns are ready for review.** Phases 1–6 are approved. Edit 20 gradient styles, save local projects, share editable links and download your work.
+**Phase 8 of 15 · Materials are ready for review.** Phases 1–7 are approved. Edit 26 gradient styles, save local projects, share editable links and download your work.
 
-![Chromafold Studio showing the Prism column preset](docs/review/phase-07/desktop-studio.png)
+![Chromafold Studio showing the Mulberry silk preset](docs/review/phase-08/desktop-studio.png)
 
-[Phone preview](docs/review/phase-07/phone-studio.png) · [Phase 7 review](docs/PHASE-07.md) · [Feature comparison](docs/FEATURES.md) · [Implementation roadmap](docs/ROADMAP.md)
+[Phone preview](docs/review/phase-08/phone-studio.png) · [Phase 8 review](docs/PHASE-08.md) · [Feature comparison](docs/FEATURES.md) · [Implementation roadmap](docs/ROADMAP.md)
+
+## Explore the six materials
+
+Open the [offline comparison sheet](examples/materials/index.html) after extraction for the six presets, 12 control changes and editable downloads. To edit a preset, [start the app](#start-locally) and choose **Studio → Materials**.
+
+1. Select a style to keep your colours. Apply its named preset to load the original palette and settings. **Silk**, **Glassy** and **Prism** have an eight-second timeline. Pause on a locked frame for full detail.
+2. In **Watercolors**, change the seed and wetness. Save and reopen to recreate the wash. In **Lines** or **Glow**, select a layer and drag the canvas handles. Arrow keys move by one percentage point, Shift by ten. Hide tags to hide guides.
+3. Read the layer list from back to front. Use the arrows to restack, or add and remove paths and shapes. In **Lines**, press Enter to set a short tube label. The custom block alphabet supports A–Z, digits, spaces, hyphens and periods.
+4. All six materials support PNG, embedded CSS and JSON. **Prism** also exports native SVG and uses Canvas 2D. The other five materials require WebGL2.
 
 ## Make a pattern
 
@@ -41,7 +50,7 @@ Open [the field samples](examples/fields/index.html) directly after extraction t
 3. Drag a row by its grip or focus the grip and use the arrow keys. On a ring, origin or divider, use arrows for small adjustments and hold Shift for steps of 10 percentage points. Undo with Ctrl+Z or ⌘Z and add Shift to redo.
 4. Expand **Texture** to adjust softening or grain. Use the **Fit** menu to choose a locked frame for an exact preview. Fit fills the workspace and exports a square. Choose **9:16** for 1080 × 1920.
 5. Open **Export** to check the final framing and download the files. Use **Import JSON** for a gradient-only document from this or an earlier release. Project backups also include the attached reference files.
-6. **Copy CSS** gives a native gradient for plain linear, radial and conic designs. Mesh, fields, patterns and textured artwork use a PNG embedded in CSS to preserve the result. These declarations can be several megabytes. For smaller stylesheets, save the PNG as a separate asset and reference its URL.
+6. **Copy CSS** gives a native gradient for plain linear, radial and conic designs. Mesh, fields, patterns, materials and textured artwork use a PNG embedded in CSS to preserve the result. These declarations can be several megabytes. For smaller stylesheets, save the PNG as a separate asset and reference its URL.
 7. **Samples** opens the six earlier studies. Choose **Back to editor** to resume your active design.
 
 For an offline comparison, open [examples/index.html](examples/index.html) directly after extraction. Compare the CSS and PNG for each of the four styles. Import [the Afterglow portrait](examples/mesh-portrait.json) in Studio to edit it.
@@ -64,7 +73,7 @@ npm run build
 npm run preview
 ```
 
-Open the URL printed by the preview server. Use HTTP to serve the compiled files because the browser loads JavaScript modules. The Phase 7 ZIP includes a ready-built `dist/` for the root path. Running the build regenerates it.
+Open the URL printed by the preview server. Use HTTP to serve the compiled files because the browser loads JavaScript modules. The Phase 8 ZIP includes a ready-built `dist/` for the root path. Running the build regenerates it.
 
 ### Check a GitHub Pages project path
 
@@ -112,6 +121,7 @@ The smoke tests use `/chromafold/` by default. Set `SMOKE_BASE_PATH` to test a d
 | `src/App.tsx`, `src/Sections.tsx` | Navigation, section views and project information                                  |
 | `src/editor/`                     | Versioned document, renderer, editor controls, history, file transfer and tests    |
 | `examples/`                       | Offline comparison, original gradient exports, project backups and a link fragment |
+| `src/materials/`                  | Material settings, shaders, path and shape editing, tube lettering and tests       |
 | `src/patterns/`                   | Pattern registry, shared geometry, Canvas rendering and SVG serialization          |
 | `src/fields/`                     | WebGL2 shaders, presets, playhead, rendering controls and capability messages      |
 | `scripts/`                        | Optional measurement and codec experiments                                         |

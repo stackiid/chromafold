@@ -1,0 +1,168 @@
+.live-canvas,
+.path-arms {
+  position: absolute;
+  inset: 0;
+}
+.path-arms {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  stroke: #fff;
+  stroke-width: 1.5px;
+  stroke-dasharray: 5 4;
+  filter: drop-shadow(0 1px 2px #000a);
+}
+.material-grip {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  translate: -50% -50%;
+  width: 34px;
+  height: 34px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  border-radius: 50%;
+  z-index: 1;
+}
+.material-grip:active {
+  cursor: grabbing;
+}
+.material-grip span {
+  width: 17px;
+  height: 17px;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: #161628bf;
+  box-shadow:
+    0 1px 5px #0008,
+    0 0 0 1px #14152166;
+}
+.material-grip.tangent span {
+  width: 13px;
+  height: 13px;
+  transform: rotate(45deg);
+  border-radius: 3px;
+  border-width: 2px;
+}
+.material-grip:hover span,
+.material-grip:focus-visible span {
+  scale: 1.22;
+}
+.editor-kind {
+  container-type: inline-size;
+}
+.pattern-categories {
+  grid-template-columns: 0.65fr 0.9fr 1fr 1.24fr 1.4fr;
+}
+.pattern-categories button {
+  font-size: clamp(10px, 3.85cqi, 12px);
+  padding: 0 2px;
+}
+.editor-kind .style-grid[data-category='Materials'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.editor-kind .material-button {
+  font-size: clamp(10px, 4cqi, 12px);
+}
+.editor-kind .style-grid[data-category='All'] .material-button {
+  font-size: clamp(9.5px, 3.35cqi, 12px);
+}
+.material-stack {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  min-width: 0;
+}
+.layer-order,
+.layer-actions,
+.path-point,
+.path-point > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.layer-order button,
+.layer-actions button {
+  border-radius: 10px;
+  background: var(--wash);
+  min-height: 34px;
+}
+.layer-order button {
+  flex: 1;
+}
+.layer-order button[aria-pressed='true'] {
+  color: var(--solid);
+  background: var(--ink);
+}
+.layer-actions {
+  margin: 6px 0;
+  color: var(--muted);
+}
+.layer-actions span,
+.path-point span:first-child {
+  margin-right: auto;
+}
+.layer-actions button {
+  width: 34px;
+  display: grid;
+  place-items: center;
+}
+.layer-actions button:enabled:hover,
+.layer-order button[aria-pressed='false']:hover {
+  background: var(--line);
+}
+.path-point {
+  min-height: 38px;
+}
+.path-point > div {
+  color: var(--muted);
+}
+.path-point .numeric {
+  color: var(--ink);
+}
+@container (max-width:234px) {
+  .pattern-categories {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .pattern-categories button {
+    grid-column: span 2;
+  }
+  .pattern-categories button:nth-last-child(-n + 2) {
+    grid-column: span 3;
+  }
+  .editor-kind .style-grid[data-category='Materials'],
+  .editor-kind .style-grid[data-category='All'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .layer-order {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .path-point {
+    flex-wrap: wrap;
+  }
+}
+.tube-letters {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  font-size: 13px;
+  font-weight: 490;
+}
+.tube-letters input {
+  background: var(--wash);
+  border-radius: 10px;
+  min-width: 0;
+  max-width: 65%;
+  padding: 7px 10px;
+  font-size: 12px;
+  color: var(--ink);
+}
+.tube-letters input::placeholder {
+  color: var(--muted);
+}

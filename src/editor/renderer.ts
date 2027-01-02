@@ -1,3 +1,4 @@
+import { usesGPU, isMaterial } from '../materials/settings'
 import { isPattern, timing } from '../patterns/settings'
 import { layout } from '../patterns/geometry'
 import { drawPattern } from '../patterns/render'
@@ -6,7 +7,7 @@ import { isField } from '../fields/settings'
 import { drawMesh, texture } from './mesh'
 import { percent, type Design } from './design'
 
-type Scene = { design: Design; width: number; height: number; time: number }
+type Scene = { design: Design; width: number; height: number; time: number; draft?: boolean }
 type Paint = { css: string; fill: (ctx: CanvasRenderingContext2D) => CanvasGradient }
 type Renderer = (scene: Scene) => Paint
 
@@ -70,7 +71,10 @@ export function renderScene(scene: Scene) {
     width,
     height,
   } = scene
-  const paint = kind === 'Mesh' || isField(kind) || isPattern(kind) ? null : renderers[kind](scene)
+  const paint =
+    kind === 'Mesh' || isField(kind) || isPattern(kind) || isMaterial(kind)
+      ? null
+      : renderers[kind](scene)
   const list = stops.map((s) => s.colour + ' ' + percent(s.position) + '%')
   const image = paint
     ? kind.toLowerCase() + '-gradient(' + [paint.css, ...list].join(', ') + ')'
@@ -93,19 +97,19 @@ export function renderScene(scene: Scene) {
     image,
     css: rasterCSS(scene.design) ? '' : 'background-image: ' + image + ';',
     draw(canvas: HTMLCanvasElement, live = false) {
-      if (scene.design.field && live) {
+      if (usesGPU(scene.design) && live) {
         paintField(canvas, scene)
         return
       }
       if (canvas.width !== width) canvas.width = width
       if (canvas.height !== height) canvas.height = height
-      if (scene.design.field) {
+      if (usesGPU(scene.design)) {
         fieldStill(canvas, scene)
         return
       }
       const ctx = canvas.getContext('2d')
       if (!ctx) throw new Error('Canvas 2D is unavailable in this browser.')
-      if (scene.design.pattern)
+      if (scene.design.pattern || kind === 'Prism')
         drawPattern(ctx, layout(scene.design, width, height, scene.time), width, height)
       else if (paint) {
         const brush = paint.fill(ctx)
@@ -136,7 +140,14 @@ export async function pngBlob(design: Design) {
 // Preserve the exact artwork for effects with no native CSS gradient equivalent.
 export function rasterCSS(design: Design) {
   const { kind, softness, grain } = design.gradient
-  return !!design.pattern || !!design.field || kind === 'Mesh' || softness > 0 || grain > 0
+  return (
+    !!design.material ||
+    !!design.pattern ||
+    !!design.field ||
+    kind === 'Mesh' ||
+    softness > 0 ||
+    grain > 0
+  )
 }
 export function exportCSS(design: Design) {
   const scene = outputScene(design)

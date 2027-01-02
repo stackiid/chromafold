@@ -1,3 +1,4 @@
+import { usesGPU } from '../materials/settings'
 import { timing, canPlay } from '../patterns/settings'
 import { patternSVG } from '../patterns/render'
 import { useEffect, useRef, useState } from 'react'
@@ -83,12 +84,12 @@ export function ExportDialog({
           className="btn btn-dark"
           type="button"
           onClick={() => void png()}
-          disabled={busy || (!!doc.field && !css)}
+          disabled={busy || (usesGPU(doc) && !css)}
         >
           <Download size={17} />
           {busy ? 'Preparing PNG…' : 'Download PNG'}
         </button>
-        {doc.pattern && (
+        {(doc.pattern || doc.gradient.kind === 'Prism') && (
           <>
             <button
               className="btn"
@@ -146,7 +147,7 @@ export function ExportDialog({
           </>
         ) : (
           <p role="alert">
-            {doc.field
+            {usesGPU(doc)
               ? 'WebGL2 is unavailable. Keep this design as JSON or a project backup.'
               : 'Could not generate CSS. Try downloading the PNG.'}
           </p>

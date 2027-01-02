@@ -1,0 +1,110 @@
+[
+  {
+    "kind": "Silk",
+    "label": "Depth",
+    "original": 67,
+    "value": 12,
+    "before": 2327936696,
+    "after": 3176509011,
+    "undo": 2327936696
+  },
+  {
+    "kind": "Silk",
+    "label": "Light angle",
+    "original": 318,
+    "value": 128,
+    "before": 2327936696,
+    "after": 2668859134,
+    "undo": 2327936696
+  },
+  {
+    "kind": "Watercolors",
+    "label": "Wetness",
+    "original": 54,
+    "value": 98,
+    "before": 2996971934,
+    "after": 2051428805,
+    "undo": 2996971934
+  },
+  {
+    "kind": "Watercolors",
+    "label": "Dry edges",
+    "original": 56,
+    "value": 0,
+    "before": 2996971934,
+    "after": 2242249362,
+    "undo": 2996971934
+  },
+  {
+    "kind": "Prism",
+    "label": "Strips",
+    "original": 12,
+    "value": 4,
+    "before": 3553093601,
+    "after": 2500184877,
+    "undo": 3553093601
+  },
+  {
+    "kind": "Prism",
+    "label": "Blend",
+    "original": 64,
+    "value": 0,
+    "before": 3553093601,
+    "after": 1912187148,
+    "undo": 3553093601
+  },
+  {
+    "kind": "Lines",
+    "label": "Taper",
+    "original": 58,
+    "value": 0,
+    "before": 775326216,
+    "after": 3959440048,
+    "undo": 775326216
+  },
+  {
+    "kind": "Lines",
+    "label": "Curl",
+    "original": 24,
+    "value": 100,
+    "before": 775326216,
+    "after": 1458909465,
+    "undo": 775326216
+  },
+  {
+    "kind": "Glow",
+    "label": "Edge glow",
+    "original": 84,
+    "value": 0,
+    "before": 2129123851,
+    "after": 2446173871,
+    "undo": 2129123851
+  },
+  {
+    "kind": "Glow",
+    "label": "Diffusion",
+    "original": 23,
+    "value": 100,
+    "before": 2129123851,
+    "after": 1408540986,
+    "undo": 2129123851
+  },
+  {
+    "kind": "Glassy",
+    "label": "Frost",
+    "original": 37,
+    "value": 100,
+    "before": 4177115207,
+    "after": 726253141,
+    "undo": 4177115207
+  },
+  {
+    "kind": "Glassy",
+    "label": "Refraction",
+    "original": 67,
+    "value": 0,
+    "before": 4177115207,
+    "after": 1980172779,
+    "undo": 4177115207
+  }
+]

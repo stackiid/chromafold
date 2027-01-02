@@ -156,7 +156,7 @@ test('all five sections work with desktop or compact navigation', async ({ page 
   await button(page, 'Return to Studio').click()
   await go(page, 'What’s new')
   await verifyLayout(page)
-  await expect(page.getByRole('article')).toHaveCount(7)
+  await expect(page.getByRole('article')).toHaveCount(8)
   await go(page, 'Studio')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Matcha')
   await expect(button(page, 'Silk')).toHaveAttribute('aria-pressed', 'true')

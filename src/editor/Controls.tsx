@@ -1,5 +1,8 @@
+import { NumberField, Slider } from './Inputs'
+import { LayerControls } from '../materials/LayerControls'
+import { materials, isMaterial, recipes as surfaceRecipes } from '../materials/settings'
 import { hasOrigin, isPattern, patterns, patternsByName } from '../patterns/settings'
-import { patternPreset } from './design'
+import { materialPreset, patternPreset } from './design'
 import { fields, recipes, isField } from '../fields/settings'
 import { fieldPreset, setField } from './design'
 import { GradientCanvas } from './GradientCanvas'
@@ -13,7 +16,6 @@ import {
   addStop,
   applyPalette,
   changeStop,
-  clamp,
   createDesign,
   kinds,
   limits,
@@ -37,80 +39,12 @@ const tiles = import.meta.glob<string>('../assets/patterns/*.webp', {
   import: 'default',
   eager: true,
 })
+const swatches = import.meta.glob<string>('../assets/materials/*.webp', {
+  query: '?url',
+  import: 'default',
+  eager: true,
+})
 const axes = ['scale', 'bend', 'detail', 'direction'] as const
-type NumberProps = {
-  label: string
-  value: number
-  unit: string
-  min: number
-  max: number
-  set: (n: number) => void
-}
-function NumberField({ label, value, unit, min, max, set }: NumberProps) {
-  const [draft, write] = useState<string | null>(null)
-  return (
-    <label className="numeric">
-      <input
-        type="number"
-        aria-label={label}
-        inputMode="numeric"
-        value={draft ?? value}
-        min={min}
-        max={max}
-        onFocus={(e) => e.target.select()}
-        onChange={(e) => write(e.currentTarget.value)}
-        onBlur={(e) => {
-          const n = e.currentTarget.valueAsNumber
-          if (Number.isFinite(n) && draft !== null) set(clamp(Math.round(n), min, max))
-          write(null)
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter') e.currentTarget.blur()
-          if (e.key === 'Escape') {
-            e.stopPropagation()
-            write(null)
-            e.currentTarget.select()
-          }
-          if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-            e.preventDefault()
-            write(null)
-            set(clamp(value + (e.key === 'ArrowUp' ? 1 : -1), min, max))
-          }
-        }}
-      />
-      <span>{unit}</span>
-    </label>
-  )
-}
-
-function Slider({ editor, ...props }: NumberProps & { editor: Editor }) {
-  const { label, value, min, max, set } = props
-  return (
-    <div className="slider-line">
-      <span>{label}</span>
-      <input
-        type="range"
-        aria-label={label + ' slider'}
-        min={min}
-        max={max}
-        step={1}
-        value={value}
-        style={{ backgroundSize: ((value - min) / (max - min)) * 100 + '% 100%' }}
-        onPointerDown={(e) => {
-          if (e.button !== 0 || !e.isPrimary) return
-          e.currentTarget.setPointerCapture(e.pointerId)
-          editor.begin()
-        }}
-        onPointerCancel={editor.cancel}
-        onLostPointerCapture={editor.finish}
-        onBlur={editor.finish}
-        onChange={(e) => set(e.currentTarget.valueAsNumber)}
-      />
-      <NumberField {...props} />
-    </div>
-  )
-}
-
 function ColourField({ editor, stop, index }: { editor: Editor; stop: Stop; index: number }) {
   const [draft, write] = useState<string | null>(null)
   const [invalid, error] = useState(false)
@@ -187,15 +121,21 @@ function ColourField({ editor, stop, index }: { editor: Editor; stop: Stop; inde
   )
 }
 
-function PatternControls({ editor }: { editor: Editor }) {
+function RecipeControls({ editor }: { editor: Editor }) {
   const { doc, edit } = editor
   const kind = doc.gradient.kind
-  const p = doc.pattern
-  if (!p || !isPattern(kind)) return null
-  const spec = patternsByName[kind]
+  const p = doc.pattern ?? doc.material
+  const spec = isPattern(kind)
+    ? patternsByName[kind]
+    : isMaterial(kind)
+      ? surfaceRecipes[kind]
+      : null
+  if (!p || !spec) return null
   function change(key: string, n: number) {
     if (!p) return
-    edit({ ...doc, pattern: { ...p, values: { ...p.values, [key]: n } } })
+    const values = { ...p.values, [key]: n }
+    if (doc.material) edit({ ...doc, material: { ...doc.material, values } })
+    else edit({ ...doc, pattern: { ...p, values } })
   }
   return (
     <>
@@ -206,7 +146,11 @@ function PatternControls({ editor }: { editor: Editor }) {
           className="inline-tool"
           title={'Load ' + spec.title + ' colours and settings'}
           aria-label={'Apply ' + spec.title}
-          onClick={() => editor.chooseField(patternPreset(doc, kind))}
+          onClick={() =>
+            isPattern(kind)
+              ? editor.chooseField(patternPreset(doc, kind))
+              : isMaterial(kind) && editor.chooseField(materialPreset(doc, kind))
+          }
         >
           <span className="recipe-colours">
             {spec.palette.map((c) => (
@@ -249,6 +193,30 @@ function PatternControls({ editor }: { editor: Editor }) {
   )
 }
 
+function Seed({ editor, label }: { editor: Editor; label: string }) {
+  const { doc, edit } = editor
+  return (
+    <div className="field-seed">
+      <span>Seed</span>
+      <NumberField
+        label={label}
+        min={0}
+        max={4294967295}
+        value={doc.seed}
+        unit=""
+        set={(seed) => edit({ ...doc, seed })}
+      />
+      <button
+        type="button"
+        title="New seed"
+        aria-label="New seed"
+        onClick={() => edit({ ...doc, seed: crypto.getRandomValues(new Uint32Array(1))[0]! })}
+      >
+        <Shuffle size={15} />
+      </button>
+    </div>
+  )
+}
 function FieldControls({ editor }: { editor: Editor }) {
   const { doc, edit } = editor
   const kind = doc.gradient.kind
@@ -286,25 +254,7 @@ function FieldControls({ editor }: { editor: Editor }) {
           set={(value) => edit(setField(doc, { [k]: value }))}
         />
       ))}
-      <div className="field-seed">
-        <span>Seed</span>
-        <NumberField
-          label="Field seed"
-          min={0}
-          max={4294967295}
-          value={doc.seed}
-          unit=""
-          set={(seed) => edit({ ...doc, seed })}
-        />
-        <button
-          type="button"
-          title="New seed"
-          aria-label="New seed"
-          onClick={() => edit({ ...doc, seed: crypto.getRandomValues(new Uint32Array(1))[0]! })}
-        >
-          <Shuffle size={15} />
-        </button>
-      </div>
+      <Seed editor={editor} label="Field seed" />
     </>
   )
 }
@@ -335,7 +285,7 @@ export function Controls({ editor, samples }: { editor: Editor; samples: () => v
           </button>
         </div>
         <div role="group" aria-label="Style categories" className="pattern-categories">
-          {['All', 'Basic', 'Fields', 'Patterns'].map((group) => (
+          {['All', 'Basic', 'Fields', 'Patterns', 'Materials'].map((group) => (
             <button
               type="button"
               key={group}
@@ -433,9 +383,39 @@ export function Controls({ editor, samples }: { editor: Editor; samples: () => v
                 {type}
               </button>
             ))}
+          {show('Materials') &&
+            materials.map((type) => (
+              <button
+                type="button"
+                key={type}
+                aria-pressed={type === kind}
+                title={type + ' · ' + surfaceRecipes[type].title}
+                className="sample field-button material-button"
+                onClick={() => {
+                  if (type !== kind) editor.chooseField(withGradient(doc, { kind: type }))
+                }}
+              >
+                <span
+                  className="sample-frame"
+                  style={{
+                    backgroundImage:
+                      'url(' + swatches['../assets/materials/' + type + '.webp'] + ')',
+                  }}
+                >
+                  {type === kind && (
+                    <span className="sample-check">
+                      <Check size={12} />
+                    </span>
+                  )}
+                </span>
+                {type}
+              </button>
+            ))}
         </div>
         <div className="geometry">
-          {doc.pattern && <PatternControls editor={editor} />}
+          {(doc.pattern || doc.material) && <RecipeControls editor={editor} />}
+          {kind === 'Watercolors' && <Seed editor={editor} label="Paint seed" />}
+          {editor.layer && <LayerControls layer={editor.layer} editor={editor} />}
           {doc.field && <FieldControls editor={editor} />}
           {kind === 'Mesh' && (
             <>
@@ -495,7 +475,7 @@ export function Controls({ editor, samples }: { editor: Editor; samples: () => v
             </>
           )}
 
-          {!doc.pattern && !doc.field && kind !== 'Mesh' && kind !== 'Radial' && (
+          {!doc.material && !doc.pattern && !doc.field && kind !== 'Mesh' && kind !== 'Radial' && (
             <Slider
               editor={editor}
               label="Angle"
@@ -506,7 +486,8 @@ export function Controls({ editor, samples }: { editor: Editor; samples: () => v
               set={(n) => edit(withGradient(doc, { angle: n }))}
             />
           )}
-          {(!doc.pattern || hasOrigin(kind)) &&
+          {!doc.material &&
+            (!doc.pattern || hasOrigin(kind)) &&
             !doc.field &&
             kind !== 'Mesh' &&
             kind !== 'Linear' &&

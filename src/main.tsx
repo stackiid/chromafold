@@ -8,6 +8,7 @@ import './styles/mesh.css'
 import './styles/projects.css'
 import './styles/fields.css'
 import './styles/patterns.css'
+import './styles/materials.css'
 import { Workspace } from './projects/workspace'
 
 const root = document.getElementById('root')

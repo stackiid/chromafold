@@ -2,7 +2,7 @@
 
 The target is a free, browser-only tool for developers. A visitor should eventually be able to start with a preset, edit it locally and use the result in a project without signing in. The reference observations below come from the 13 December 2026 desktop review of [FeralUI Gradient Builder](https://feralui.dev/gradients). The implementation uses original assets and algorithms.
 
-**Current state** — The [Phase 7 editor](PHASE-07.md) offers 20 styles. Nine geometric patterns support editable SVG downloads. Six patterns and six atmospheric fields support live motion. The editor also provides 126 swatches, a colour picker, texture controls, five frames, local drafts, projects, sharing, backups and PNG, CSS and JSON export. Video remains a development experiment. See the [matrix](style-matrix.csv) for individual styles. The remaining tables describe longer-term goals.
+**Current state** — The [Phase 8 editor](PHASE-08.md) offers 26 styles. Six materials add controls for folds, pigment, facets, curves, glow and glass. Nine patterns and Prism support editable SVG downloads. Six patterns, six fields and three materials support live motion. The editor also provides 126 swatches, a colour picker, texture controls, five frames, local drafts, projects, sharing, backups and PNG, CSS and JSON export. Video remains a development experiment. See the [matrix](style-matrix.csv) for individual styles. The remaining tables describe longer-term goals.
 
 ## Five sections
 

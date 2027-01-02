@@ -1,0 +1,125 @@
+{
+  "vector": {
+    "paths": 60,
+    "eightfold": [8, 8],
+    "unchanged": true,
+    "editable": true,
+    "recoloured": true
+  },
+  "vectorPixels": {
+    "transparentPixels": 0,
+    "svgMeanAbsError": 0.00001
+  },
+  "results": [
+    {
+      "kind": "Silk",
+      "time": 1650,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "3c563a022eddba4fa340378981124c7be153f2950d3d47f0e66732e5cd1a2941"
+    },
+    {
+      "kind": "Watercolors",
+      "time": 0,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "09b8a16abbc7af3480034fc12dae0c06cae72ee765fe4362475358320105fa95"
+    },
+    {
+      "kind": "Prism",
+      "time": 1650,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "819b7a3548e03f0cf8ee5e2861d658208886cba1a6c4557f5abdffe9457c4f00"
+    },
+    {
+      "kind": "Glassy",
+      "time": 1650,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "40a14346ba803c6947f8b4171bf1c5fa9f1fd35480dd000f8c5b7bda1f642d73"
+    },
+    {
+      "kind": "Lines",
+      "time": 0,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "e4d6e9d531f440c6a47152a68350707c551281654043d7d826e5bf8bc72d1d56"
+    },
+    {
+      "kind": "Glow",
+      "time": 0,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "b993ce856a3b5527fd3921272687c1219a106c61d1ce573a4319de7c2943aaf4"
+    },
+    {
+      "kind": "Watercolors-edit",
+      "time": 0,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "1dfdb1eee1285113f41d42402b5566dd61738daac5adb9896c14e3db307f53b1"
+    },
+    {
+      "kind": "Glow-edit",
+      "time": 0,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "0859d6b9c985f145029fd959bfd86dffa516b1e77bfb11f2abbc1abb38a50071"
+    },
+    {
+      "kind": "Lines-edit",
+      "time": 0,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "91a5d80ea2bb76decf3ec2b99dea353962cf956daf7e0b9ffaaa3c590ad50e0d"
+    }
+  ],
+  "sharedMatches": true,
+  "drags": [
+    {
+      "kind": "Lines",
+      "grip": "Path 3 Handle 1",
+      "x": 29,
+      "end": 38,
+      "undo": 29
+    },
+    {
+      "kind": "Glow",
+      "grip": "Shape 3 centre",
+      "x": 54,
+      "end": 63,
+      "undo": 54
+    }
+  ],
+  "motion": [
+    {
+      "kind": "Silk",
+      "playing": true,
+      "pausedMs": 699,
+      "fullscreenMatches": true
+    },
+    {
+      "kind": "Prism",
+      "playing": true,
+      "pausedMs": 233,
+      "fullscreenMatches": true
+    },
+    {
+      "kind": "Glassy",
+      "playing": true,
+      "pausedMs": 666,
+      "fullscreenMatches": true
+    }
+  ],
+  "errors": []
+}

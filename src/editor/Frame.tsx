@@ -1,3 +1,4 @@
+import { Handles } from '../materials/Handles'
 import { hasOrigin } from '../patterns/settings'
 import { Live } from '../fields/Live'
 import { Scan, ChevronDown } from 'lucide-react'
@@ -56,13 +57,19 @@ export function Frame({
             }
       }
     >
-      {doc.field || doc.pattern ? (
-        <Live key={doc.pattern ? 'geometry' : 'field'} editor={editor} hidden={obscured} />
+      {doc.material || doc.field || doc.pattern ? (
+        <Live
+          key={doc.material ? 'material' : doc.pattern ? 'geometry' : 'field'}
+          editor={editor}
+          hidden={obscured}
+        />
       ) : (
         <GradientCanvas doc={doc} dragging={editor.pending} />
       )}
       {children}
+      {guides && editor.layer && <Handles editor={editor} layer={editor.layer} />}
       {guides &&
+        !doc.material &&
         !doc.field &&
         (!doc.pattern || hasOrigin(doc.gradient.kind)) &&
         (doc.gradient.kind === 'Mesh' ? (

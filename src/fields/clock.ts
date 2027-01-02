@@ -85,7 +85,7 @@ export class Clock {
       this.position = t?.frameMs ?? 0
       this.publish({ ms: this.position, playing: false, limit: 1200 })
     } else if (t && t.frameMs !== timing(old)?.frameMs) this.seek(t.frameMs)
-    if (!doc.field && this.state.issue) this.publish({ issue: '' })
+    if (!t && this.state.issue) this.publish({ issue: '' })
   }
   play() {
     if (this.state.issue || !this.lastDesign || !canPlay(this.lastDesign)) return

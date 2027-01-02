@@ -1,0 +1,44 @@
+[
+  {
+    "pass": 1,
+    "images": {
+      "Silk": 2828816903,
+      "Watercolors": 32526875,
+      "Prism": 1315429105,
+      "Lines": 3944690943,
+      "Glow": 1910592328,
+      "Glassy": 4022523332
+    },
+    "counts": {
+      "contexts": 1,
+      "createProgram": 5,
+      "createShader": 10,
+      "deleteShader": 10,
+      "createTexture": 0,
+      "createBuffer": 0,
+      "createFramebuffer": 0,
+      "losses": 0
+    }
+  },
+  {
+    "pass": 2,
+    "images": {
+      "Silk": 2828816903,
+      "Watercolors": 32526875,
+      "Prism": 1315429105,
+      "Lines": 3944690943,
+      "Glow": 1910592328,
+      "Glassy": 4022523332
+    },
+    "counts": {
+      "contexts": 1,
+      "createProgram": 5,
+      "createShader": 10,
+      "deleteShader": 10,
+      "createTexture": 0,
+      "createBuffer": 0,
+      "createFramebuffer": 0,
+      "losses": 0
+    }
+  }
+]

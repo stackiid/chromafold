@@ -42,9 +42,10 @@ function radial(x: number, y: number, r: number, tones: Tone[]): Fill {
   return { kind: 'radial', x, y, r, tones }
 }
 export function layout(design: Design, width: number, height: number, time: number): Drawing {
-  const { gradient: g, pattern } = design
+  const { gradient: g } = design
+  const pattern = design.pattern ?? design.material
   const kind = g.kind
-  if (!pattern || !isPattern(kind) || !(width > 0 && height > 0))
+  if (!pattern || (!isPattern(kind) && kind !== 'Prism') || !(width > 0 && height > 0))
     throw Error('Invalid pattern frame.')
   const w = 1000,
     h = num((1000 * height) / width),
@@ -80,6 +81,110 @@ export function layout(design: Design, width: number, height: number, time: numb
   )
 
   switch (kind) {
+    case 'Prism': {
+      // Cover the frame in rotated strips, with independently lit triangular facets.
+      const span = Math.abs(w * cos) + Math.abs(h * sin) + 6
+      const depth = Math.abs(h * cos) + Math.abs(w * sin) + 6
+      const pitch = span / n,
+        blend = value('blend') / 100
+      const point = (x: number, y: number): [number, number] => [
+        num(w / 2 + x * cos - y * sin),
+        num(h / 2 + x * sin + y * cos),
+      ]
+      const vertex = (x: number, y: number) => point(x, y).join(' ')
+      const paint = (x: number, y: number, endX: number, endY: number, tones: Tone[]) =>
+        line(...point(x, y), ...point(endX, endY), tones)
+      const facet = value('shape')
+      for (let i = 0; i < n; i++) {
+        const l = i * pitch - span / 2,
+          r = l + pitch + 1
+        const q = i / n,
+          shift = t + q * 5.7
+        const hue = 0.47 + 0.34 * Math.sin(shift - 0.9) + 0.1 * Math.cos(i * 4.3 - t)
+        const base = c(hue),
+          top = c(0.52 + 0.47 * Math.cos(shift)),
+          foot = c(0.52 + 0.42 * Math.sin(shift + 1.4))
+        const centre = depth * 0.26 * Math.sin(shift)
+        const reach = depth * (0.08 + 0.0055 * value('height'))
+        const mid = l + pitch * (0.5 + Math.cos(i * 3.8 + t) * 0.31)
+        const x = l + (pitch * value('width')) / 100
+        const hi = -depth / 2,
+          lo = depth / 2
+        const tip = facet === 1 ? r : facet === 2 ? l : mid
+        const vertexY = centre + reach * (facet === 1 ? 0.24 : -0.2)
+        path(
+          'M' +
+            vertex(l, hi) +
+            'L' +
+            vertex(r, hi) +
+            'L' +
+            vertex(r, lo) +
+            'L' +
+            vertex(l, lo) +
+            'Z',
+          paint(l, hi, l, lo, [
+            [0, shade(top, 0.52)],
+            [0.46, base],
+            [1, shade(foot, 0.42)],
+          ]),
+        )
+        const peak = tint(c(0.74 + 0.21 * Math.sin(q * 7 + t)), 0.2)
+        path(
+          'M' + vertex(l, hi) + 'L' + vertex(r, hi) + 'L' + vertex(tip, vertexY) + 'Z',
+          paint(l, hi, r, vertexY, [
+            [0, shade(top, 0.44)],
+            [0.6, mix(top, base, blend)],
+            [1, peak],
+          ]),
+        )
+        path(
+          'M' +
+            vertex(l, centre - reach) +
+            'L' +
+            vertex(x, vertexY) +
+            'L' +
+            vertex(l, centre + reach) +
+            'Z',
+          paint(l, centre - reach, x, centre + reach, [
+            [0, tint(top, 0.35)],
+            [0.45, mix(peak, base, blend)],
+            [1, foot],
+          ]),
+        )
+        path(
+          'M' +
+            vertex(l, centre + reach) +
+            'L' +
+            vertex(tip, vertexY) +
+            'L' +
+            vertex(r, lo) +
+            'L' +
+            vertex(l, lo) +
+            'Z',
+          paint(l, vertexY, r, lo, [
+            [0, mix(peak, foot, blend * 0.72)],
+            [0.63, mix(base, foot, blend)],
+            [1, shade(base, 0.7)],
+          ]),
+        )
+        path(
+          'M' +
+            vertex(l, hi) +
+            'L' +
+            vertex(l + pitch * 0.45, hi) +
+            'L' +
+            vertex(l + pitch * 0.45, lo) +
+            'L' +
+            vertex(l, lo) +
+            'Z',
+          paint(l, 0, l + pitch * 0.45, 0, [
+            [0, '#FFFFFF52'],
+            [1, '#FFFFFF00'],
+          ]),
+        )
+      }
+      break
+    }
     case 'Stripes':
     case 'Waves': {
       // Rotate an overscanned set of cubic paths, closing each band below its neighbour.

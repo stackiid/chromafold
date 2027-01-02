@@ -48,9 +48,10 @@ function tone(offset: number, colour: string) {
 // SVG contains only known shape names, numeric attributes and validated colours.
 // Never interpolate document names, imported markup or external references.
 export function patternSVG(doc: Design) {
-  if (!doc.pattern) throw Error('Choose a geometric pattern.')
+  const settings = doc.pattern ?? (doc.gradient.kind === 'Prism' ? doc.material : undefined)
+  if (!settings) throw Error('Choose a geometric pattern.')
   const { width, height } = doc.frame
-  const { shapes, width: w, height: h } = layout(doc, width, height, doc.pattern.frameMs)
+  const { shapes, width: w, height: h } = layout(doc, width, height, settings.frameMs)
   const definitions: string[] = []
   const elements = shapes.map((s, i) => {
     const f = s.fill
