@@ -32,7 +32,11 @@ export function Live({ editor, hidden = false }: { editor: Editor; hidden?: bool
         target.style.visibility = 'visible'
       } catch {
         target.style.visibility = 'hidden'
-        clock.fault('WebGL2 unavailable. Choose a basic gradient to keep editing.')
+        clock.fault(
+          doc.pattern
+            ? 'Canvas 2D unavailable. Choose a basic gradient to keep editing.'
+            : 'WebGL2 unavailable. Choose a basic gradient to keep editing.',
+        )
       }
     }
     function onLoss(e: Event) {

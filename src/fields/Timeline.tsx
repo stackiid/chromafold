@@ -1,17 +1,17 @@
 import { useSyncExternalStore } from 'react'
 import { Pause, Play, RotateCcw, SlidersHorizontal } from 'lucide-react'
 import type { Editor } from '../editor/useEditor'
-import { setField } from '../editor/design'
+import { timing, setTiming } from '../patterns/settings'
 import type { Quality } from './clock'
 import { loopMs } from './settings'
 
 export function Timeline({ editor }: { editor: Editor }) {
   const { doc, clock, edit } = editor
   const state = useSyncExternalStore(clock.subscribe, clock.snapshot)
-  const f = doc.field!
+  const f = timing(doc)!
   function seek(ms: number) {
     clock.seek(ms)
-    edit(setField(doc, { frameMs: ms }))
+    edit(setTiming(doc, { frameMs: ms }))
   }
   return (
     <div className="timeline" role="group" aria-label="Animation timeline">
@@ -68,7 +68,7 @@ export function Timeline({ editor }: { editor: Editor }) {
         <select
           aria-label="Playback speed"
           value={f.speed}
-          onChange={(e) => edit(setField(doc, { speed: Number(e.target.value) }))}
+          onChange={(e) => edit(setTiming(doc, { speed: Number(e.target.value) }))}
         >
           {[...new Set([10, 25, 50, 75, 100, 125, 150, 200, 250, 300, f.speed])]
             .sort((a, b) => a - b)

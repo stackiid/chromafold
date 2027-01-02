@@ -54,3 +54,26 @@ test('all seven field downloads open in the offline review sheet', async ({ page
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.screenshot({ path: info.outputPath('fields.png'), fullPage: true })
 })
+
+test('the local geometric sheet switches between 27 native vectors', async ({ page }) => {
+  const network: string[] = []
+  page.on('request', (r) => {
+    if (!r.url().startsWith('file:')) network.push(r.url())
+  })
+  await page.goto(pathToFileURL(resolve('examples/patterns/index.html')).href)
+  await expect(page.locator('article img')).toHaveCount(9)
+  for (const [name, w, h] of [
+    ['1:1', 1080, 1080],
+    ['9:16', 1080, 1920],
+    ['16:9', 1920, 1080],
+  ] as const) {
+    await page.getByRole('button', { name, exact: true }).click()
+    for (const img of await page.locator('article img').all()) {
+      await expect(img).toHaveJSProperty('naturalWidth', w)
+      await expect(img).toHaveJSProperty('naturalHeight', h)
+    }
+    await expect(page.getByRole('link', { name: 'SVG ' + name, exact: true })).toHaveCount(9)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  }
+  expect(network).toEqual([])
+})

@@ -1,3 +1,4 @@
+import { canPlay } from '../patterns/settings'
 import { Timeline } from '../fields/Timeline'
 import { Capability } from '../fields/Live'
 import { Frame, FrameChoice, Balance } from '../editor/Frame'
@@ -194,10 +195,8 @@ export function Studio({
             ) : (
               <Rail editor={editor} />
             )}
-            {editor.doc.field && <Capability editor={editor} />}
-            {editor.doc.field && editor.doc.gradient.kind !== 'Still' && (
-              <Timeline editor={editor} />
-            )}
+            {(editor.doc.field || editor.doc.pattern) && <Capability editor={editor} />}
+            {canPlay(editor.doc) && <Timeline editor={editor} />}
             <Actions {...{ editor, transfer }} />
           </>
         ) : (
@@ -305,10 +304,10 @@ export function Viewer({
           {editor?.doc.name ?? value.study.name} · {editor?.doc.gradient.kind ?? value.style.name}
         </span>
       </div>
-      {editor?.doc.field && (
+      {editor && (editor.doc.field || canPlay(editor.doc)) && (
         <div className="full-timeline glass">
-          <Capability editor={editor} />
-          {editor.doc.gradient.kind !== 'Still' && <Timeline editor={editor} />}
+          {editor.doc.field && <Capability editor={editor} />}
+          {canPlay(editor.doc) && <Timeline editor={editor} />}
         </div>
       )}
       <button

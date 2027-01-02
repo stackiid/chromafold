@@ -1,3 +1,4 @@
+import { timing } from '../patterns/settings'
 import { parseDesign, type Design } from '../editor/design'
 import { renderScene } from '../editor/renderer'
 import type { Attachment, Work } from './portable'
@@ -134,16 +135,19 @@ function thumbnail(design: Design) {
   const scale = 400 / Math.max(design.frame.width, design.frame.height)
   renderScene({
     design,
-    time: design.field?.frameMs ?? 0,
+    time: timing(design)?.frameMs ?? 0,
     width: Math.round(design.frame.width * scale),
     height: Math.round(design.frame.height * scale),
   }).draw(canvas)
-  return new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob(
-      (b) => (b ? resolve(b) : reject(new Error('Thumbnail unavailable.'))),
-      'image/png',
-    )
-  })
+  // Only the 400px thumbnail is encoded here. Waiting on idle-time toBlob callbacks
+  // can stall a project save when other canvases are busy. Large exports stay async.
+  const prefix = 'data:image/png;base64,'
+  const url = canvas.toDataURL('image/png')
+  if (!url.startsWith(prefix)) throw new Error('Thumbnail unavailable.')
+  const binary = atob(url.slice(prefix.length))
+  const bytes = new Uint8Array(binary.length)
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i)
+  return new Blob([bytes], { type: 'image/png' })
 }
 
 // Never report success until all three stores have committed together.
@@ -160,7 +164,7 @@ async function change(db: IDBDatabase, apply: (tx: IDBTransaction) => void) {
   await ready
 }
 export async function insert(db: IDBDatabase, work: Work, key: string) {
-  const blob = await thumbnail(work.design)
+  const blob = thumbnail(work.design)
   const card: Entry = { key, design: work.design, saved: Date.now(), count: work.assets.length }
   await change(db, (tx) => {
     tx.objectStore('projects').add(card, key)

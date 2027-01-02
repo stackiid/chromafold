@@ -1,6 +1,6 @@
 # Phase 6 review · Animation engine and atmospheric fields
 
-**Chromafold 0.6.0 is ready for review.** Phase 5 was approved on 14 December 2026. The editor now supports 11 of the [33 planned styles](style-matrix.csv). Phase 7 awaits approval. Nothing has been published.
+**Chromafold 0.6.0 was approved on 14 December 2026.** Phase 6 brought the editor to 11 of the [33 planned styles](style-matrix.csv). See [the Phase 7 handoff](PHASE-07.md). Nothing was published.
 
 [Open the offline field samples](../examples/fields/index.html) after extraction to compare seven actual downloads and play a [two-second Flow clip](review/phase-06/flow-probe.mp4). The interactive Studio requires an HTTP server. See [local setup](../README.md#start-locally).
 
@@ -95,5 +95,5 @@ Chromium emulated the phone and tablet layouts. Physical GPUs, real mobile devic
 - [x] Compare seven paused previews and still exports. Confirm playback resumes without a time jump.
 - [x] Record performance, recover a lost context and edit a basic gradient without WebGL2.
 - [x] Document the browser encoding experiment and remaining video work.
-- [ ] Maintainer approves Phase 6.
-- [ ] Maintainer authorizes Phase 7.
+- [x] Maintainer approves Phase 6.
+- [x] Maintainer authorizes Phase 7.

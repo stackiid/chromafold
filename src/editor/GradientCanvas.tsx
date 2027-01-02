@@ -1,3 +1,4 @@
+import { timing } from '../patterns/settings'
 import { useLayoutEffect, useRef } from 'react'
 import type { Design } from './design'
 import { renderScene, outputScene } from './renderer'
@@ -30,7 +31,7 @@ export function GradientCanvas({
               design: doc,
               width: Math.max(1, Math.round(box.width * scale)),
               height: Math.max(1, Math.round(box.height * scale)),
-              time: doc.field?.frameMs ?? 0,
+              time: timing(doc)?.frameMs ?? 0,
             })
         scene.draw(target)
         target.style.visibility = 'visible'

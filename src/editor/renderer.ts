@@ -1,3 +1,6 @@
+import { isPattern, timing } from '../patterns/settings'
+import { layout } from '../patterns/geometry'
+import { drawPattern } from '../patterns/render'
 import { fieldStill, paintField } from '../fields/gpu'
 import { isField } from '../fields/settings'
 import { drawMesh, texture } from './mesh'
@@ -67,7 +70,7 @@ export function renderScene(scene: Scene) {
     width,
     height,
   } = scene
-  const paint = kind === 'Mesh' || isField(kind) ? null : renderers[kind](scene)
+  const paint = kind === 'Mesh' || isField(kind) || isPattern(kind) ? null : renderers[kind](scene)
   const list = stops.map((s) => s.colour + ' ' + percent(s.position) + '%')
   const image = paint
     ? kind.toLowerCase() + '-gradient(' + [paint.css, ...list].join(', ') + ')'
@@ -102,7 +105,9 @@ export function renderScene(scene: Scene) {
       }
       const ctx = canvas.getContext('2d')
       if (!ctx) throw new Error('Canvas 2D is unavailable in this browser.')
-      if (paint) {
+      if (scene.design.pattern)
+        drawPattern(ctx, layout(scene.design, width, height, scene.time), width, height)
+      else if (paint) {
         const brush = paint.fill(ctx)
         for (const stop of stops) brush.addColorStop(stop.position, stop.colour)
         ctx.fillStyle = brush
@@ -114,7 +119,7 @@ export function renderScene(scene: Scene) {
 }
 
 export function outputScene(design: Design) {
-  return renderScene({ design, ...design.frame, time: design.field?.frameMs ?? 0 })
+  return renderScene({ design, ...design.frame, time: timing(design)?.frameMs ?? 0 })
 }
 
 export async function pngBlob(design: Design) {
@@ -131,7 +136,7 @@ export async function pngBlob(design: Design) {
 // Preserve the exact artwork for effects with no native CSS gradient equivalent.
 export function rasterCSS(design: Design) {
   const { kind, softness, grain } = design.gradient
-  return !!design.field || kind === 'Mesh' || softness > 0 || grain > 0
+  return !!design.pattern || !!design.field || kind === 'Mesh' || softness > 0 || grain > 0
 }
 export function exportCSS(design: Design) {
   const scene = outputScene(design)

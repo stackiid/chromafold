@@ -2,11 +2,20 @@
 
 A free, open-source gradient editor for developers, built for static hosting.
 
-**Phase 6 of 15 · Atmospheric fields are ready for review.** Phases 1–5 are approved. Work with 11 gradient styles, keep named projects locally, share editable links and export stills.
+**Phase 7 of 15 · Geometric patterns are ready for review.** Phases 1–6 are approved. Edit 20 gradient styles, save local projects, share editable links and download your work.
 
-![A paused Aurora field in the Chromafold editor](docs/review/phase-06/desktop-studio.png)
+![Chromafold Studio showing the Prism column preset](docs/review/phase-07/desktop-studio.png)
 
-[Phone preview](docs/review/phase-06/phone-studio.png) · [Phase 6 review](docs/PHASE-06.md) · [Feature comparison](docs/FEATURES.md) · [Implementation roadmap](docs/ROADMAP.md)
+[Phone preview](docs/review/phase-07/phone-studio.png) · [Phase 7 review](docs/PHASE-07.md) · [Feature comparison](docs/FEATURES.md) · [Implementation roadmap](docs/ROADMAP.md)
+
+## Make a pattern
+
+1. Select **Patterns** in Studio. Choosing a style keeps your current colours. Select its named preset to load a palette and reset the geometry.
+2. Try **Columns → Prism** and change the spacing and refraction. Try **Rings** or **Blocks** to drag the origin. The arrow keys move it by 1%. Hold Shift for 10%.
+3. Pause a loop, lock the frame and choose **Export → Download SVG**. The vector contains editable shapes and gradients. Use PNG for exact pixels, especially with grain or softening. Use JSON to reopen the controls in Chromafold.
+4. Select **All** to return to the complete style list. These nine patterns use Canvas 2D and work without WebGL2.
+
+[Open the offline pattern collection](examples/patterns/index.html) after extraction to browse 27 SVGs at three ratios and download nine square PNG and JSON pairs. Try [the editable Waves example](examples/patterns/Waves.svg) in a vector editor.
 
 ## Find a frame
 
@@ -32,7 +41,7 @@ Open [the field samples](examples/fields/index.html) directly after extraction t
 3. Drag a row by its grip or focus the grip and use the arrow keys. On a ring, origin or divider, use arrows for small adjustments and hold Shift for steps of 10 percentage points. Undo with Ctrl+Z or ⌘Z and add Shift to redo.
 4. Expand **Texture** to adjust softening or grain. Use the **Fit** menu to choose a locked frame for an exact preview. Fit fills the workspace and exports a square. Choose **9:16** for 1080 × 1920.
 5. Open **Export** to check the final framing and download the files. Use **Import JSON** for a gradient-only document from this or an earlier release. Project backups also include the attached reference files.
-6. **Copy CSS** gives a native gradient for plain linear, radial and conic designs. Mesh, fields and textured artwork use a PNG embedded in CSS to preserve the result. These declarations can be several megabytes. For smaller stylesheets, save the PNG as a separate asset and reference its URL.
+6. **Copy CSS** gives a native gradient for plain linear, radial and conic designs. Mesh, fields, patterns and textured artwork use a PNG embedded in CSS to preserve the result. These declarations can be several megabytes. For smaller stylesheets, save the PNG as a separate asset and reference its URL.
 7. **Samples** opens the six earlier studies. Choose **Back to editor** to resume your active design.
 
 For an offline comparison, open [examples/index.html](examples/index.html) directly after extraction. Compare the CSS and PNG for each of the four styles. Import [the Afterglow portrait](examples/mesh-portrait.json) in Studio to edit it.
@@ -55,7 +64,7 @@ npm run build
 npm run preview
 ```
 
-Open the URL printed by the preview server. Use HTTP to serve the compiled files because the browser loads JavaScript modules. The Phase 6 ZIP includes a ready-built `dist/` for the root path. Running the build regenerates it.
+Open the URL printed by the preview server. Use HTTP to serve the compiled files because the browser loads JavaScript modules. The Phase 7 ZIP includes a ready-built `dist/` for the root path. Running the build regenerates it.
 
 ### Check a GitHub Pages project path
 
@@ -103,6 +112,7 @@ The smoke tests use `/chromafold/` by default. Set `SMOKE_BASE_PATH` to test a d
 | `src/App.tsx`, `src/Sections.tsx` | Navigation, section views and project information                                  |
 | `src/editor/`                     | Versioned document, renderer, editor controls, history, file transfer and tests    |
 | `examples/`                       | Offline comparison, original gradient exports, project backups and a link fragment |
+| `src/patterns/`                   | Pattern registry, shared geometry, Canvas rendering and SVG serialization          |
 | `src/fields/`                     | WebGL2 shaders, presets, playhead, rendering controls and capability messages      |
 | `scripts/`                        | Optional measurement and codec experiments                                         |
 | `src/projects/`                   | IndexedDB storage, project controls, backup format and sharing                     |

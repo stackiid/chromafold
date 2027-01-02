@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chromafold · Geometric patterns</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: light-dark(#f8f7f5, #14141d);
+        color: light-dark(#171725, #f8f8ff);
+      }
+      body {
+        max-width: 1216px;
+        margin: auto;
+        padding: 2rem clamp(1rem, 5vw, 4.5rem);
+      }
+      nav,
+      header,
+      footer,
+      section,
+      article div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+      }
+      nav {
+        padding-bottom: 1.3rem;
+        border-bottom: 1px solid #8e8d993b;
+      }
+      nav strong {
+        font-size: 1.25rem;
+        letter-spacing: -0.06em;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+      nav img {
+        width: 1.5rem;
+      }
+      a {
+        font-size: 0.9rem;
+        color: inherit;
+        text-underline-offset: 0.23em;
+      }
+      a:hover {
+        color: light-dark(#5730b8, #d4bff9);
+      }
+      header {
+        align-items: flex-end;
+        padding: 2rem 0 2.2rem;
+      }
+      h1 {
+        font:
+          normal clamp(2.5rem, 6vw, 5.5rem)/1.09 Georgia,
+          serif;
+        letter-spacing: -0.056em;
+        margin: 0;
+      }
+      header p {
+        max-width: 42rem;
+        color: light-dark(#515062, #c7c7d4);
+        margin: 0.85rem 0 0;
+      }
+      section {
+        gap: 0.1rem;
+        border-radius: 2rem;
+        background: #8e8d991c;
+        padding: 4px;
+      }
+      button {
+        font: inherit;
+        font-size: 0.92rem;
+        font-weight: 550;
+        color: inherit;
+        padding: 0.58rem 1.1rem;
+        cursor: pointer;
+        border: 0;
+        border-radius: 1.5rem;
+        background: none;
+      }
+      button[aria-pressed='true'] {
+        background: light-dark(#1b1925, #eeeeff);
+        color: light-dark(#fff, #181827);
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2.1rem 1.4rem;
+      }
+      article img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: 1rem;
+        background: #8882;
+      }
+      body[data-mode='wide'] article img {
+        aspect-ratio: 16/9;
+      }
+      body[data-mode='portrait'] article img {
+        aspect-ratio: 9/16;
+      }
+      article h2 {
+        font-size: 1.04rem;
+        letter-spacing: -0.025em;
+        margin: 0.72rem 0 0.23rem;
+      }
+      article h2 span {
+        font-weight: 400;
+        opacity: 0.72;
+      }
+      article div {
+        justify-content: flex-start;
+        gap: 0.85rem;
+      }
+      footer {
+        margin-top: 3rem;
+        padding: 1rem 0;
+        font-size: 0.875rem;
+        border-top: 1px solid #8e8d993b;
+      }
+      @media (max-width: 850px) {
+        main {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 560px) {
+        main {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (prefers-color-scheme: dark) {
+        nav img {
+          filter: invert();
+        }
+      }
+    </style>
+  </head>
+  <body data-mode="square">
+    <nav>
+      <strong><img src="../../public/mark.svg" alt="" />Chromafold</strong
+      ><a href="../fields/index.html">Atmospheric fields</a>
+    </nav>
+    <header>
+      <div>
+        <h1>Geometric patterns</h1>
+        <p>
+          Choose a frame to compare all nine designs. Open an SVG in your vector editor or import
+          the square JSON in Studio to change the colours and geometry.
+        </p>
+      </div>
+      <section aria-label="Preview ratio">
+        <button data-mode="square" aria-pressed="true">1:1</button
+        ><button data-mode="portrait" aria-pressed="false">9:16</button
+        ><button data-mode="wide" aria-pressed="false">16:9</button>
+      </section>
+    </header>
+    <main>
+      <article data-name="Stripes">
+        <img alt="Candy twist Stripes gradient" src="Stripes.svg" />
+        <h2>Stripes <span>· Candy twist</span></h2>
+        <div>
+          <a class="vector" href="Stripes.svg" download>SVG 1:1</a
+          ><a href="Stripes.png">Square PNG</a><a href="Stripes.json" download>JSON</a>
+        </div>
+      </article>
+      <article data-name="Bars">
+        <img alt="Signal Bars gradient" src="Bars.svg" />
+        <h2>Bars <span>· Signal</span></h2>
+        <div>
+          <a class="vector" href="Bars.svg" download>SVG 1:1</a><a href="Bars.png">Square PNG</a
+          ><a href="Bars.json" download>JSON</a>
+        </div>
+      </article>
+      <article data-name="Columns">
+        <img alt="Prism Columns gradient" src="Columns.svg" />
+        <h2>Columns <span>· Prism</span></h2>
+        <div>
+          <a class="vector" href="Columns.svg" download>SVG 1:1</a
+          ><a href="Columns.png">Square PNG</a><a href="Columns.json" download>JSON</a>
+        </div>
+      </article>
+      <article data-name="Waves">
+        <img alt="Blue hour Waves gradient" src="Waves.svg" />
+        <h2>Waves <span>· Blue hour</span></h2>
+        <div>
+          <a class="vector" href="Waves.svg" download>SVG 1:1</a><a href="Waves.png">Square PNG</a
+          ><a href="Waves.json" download>JSON</a>
+        </div>
+      </article>
+      <article data-name="Rings">
+        <img alt="Solar echo Rings gradient" src="Rings.svg" />
+        <h2>Rings <span>· Solar echo</span></h2>
+        <div>
+          <a class="vector" href="Rings.svg" download>SVG 1:1</a><a href="Rings.png">Square PNG</a
+          ><a href="Rings.json" download>JSON</a>
+        </div>
+      </article>
+      <article data-name="Pixel">
+        <img alt="Daybreak Pixel gradient" src="Pixel.svg" />
+        <h2>Pixel <span>· Daybreak</span></h2>
+        <div>
+          <a class="vector" href="Pixel.svg" download>SVG 1:1</a><a href="Pixel.png">Square PNG</a
+          ><a href="Pixel.json" download>JSON</a>
+        </div>
+      </article>
+      <article data-name="Blocks">
+        <img alt="Paper stack Blocks gradient" src="Blocks.svg" />
+        <h2>Blocks <span>· Paper stack</span></h2>
+        <div>
+          <a class="vector" href="Blocks.svg" download>SVG 1:1</a><a href="Blocks.png">Square PNG</a
+          ><a href="Blocks.json" download>JSON</a>
+        </div>
+      </article>
+      <article data-name="Beehive">
+        <img alt="Amber Beehive gradient" src="Beehive.svg" />
+        <h2>Beehive <span>· Amber</span></h2>
+        <div>
+          <a class="vector" href="Beehive.svg" download>SVG 1:1</a
+          ><a href="Beehive.png">Square PNG</a><a href="Beehive.json" download>JSON</a>
+        </div>
+      </article>
+      <article data-name="Balls">
+        <img alt="Bubblegum Balls gradient" src="Balls.svg" />
+        <h2>Balls <span>· Bubblegum</span></h2>
+        <div>
+          <a class="vector" href="Balls.svg" download>SVG 1:1</a><a href="Balls.png">Square PNG</a
+          ><a href="Balls.json" download>JSON</a>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <span>Chromafold 0.7.0 · 27 editable SVGs</span
+      ><a href="../index.html">Classic gradients and mesh</a>
+    </footer>
+    <script>
+      const options = document.querySelectorAll('button[data-mode]')
+      for (const btn of options)
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.mode
+          document.body.dataset.mode = mode
+          for (const option of options) option.setAttribute('aria-pressed', String(option === btn))
+          for (const card of document.querySelectorAll('article')) {
+            const src = card.dataset.name + (mode === 'square' ? '' : '-' + mode) + '.svg'
+            card.querySelector('img').src = src
+            const link = card.querySelector('.vector')
+            link.href = src
+            link.textContent = 'SVG ' + btn.textContent
+          }
+        })
+    </script>
+  </body>
+</html>

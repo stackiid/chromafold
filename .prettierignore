@@ -9,3 +9,5 @@ public/third-party-licenses.txt
 examples/*.json
 examples/*.css
 examples/fields/*.json
+examples/patterns/*.json
+examples/patterns/*.svg

@@ -1,3 +1,4 @@
+import { timing, canPlay } from '../patterns/settings'
 import { loopMs } from './settings'
 import type { Design } from '../editor/design'
 
@@ -77,17 +78,17 @@ export class Clock {
   sync(doc: Design) {
     const old = this.lastDesign
     this.lastDesign = doc
-    this.speed = doc.field?.speed ?? 100
+    const t = timing(doc)
+    this.speed = t?.speed ?? 100
     if (old?.gradient.kind !== doc.gradient.kind || old?.id !== doc.id) {
       this.cancel()
-      this.position = doc.field?.frameMs ?? 0
+      this.position = t?.frameMs ?? 0
       this.publish({ ms: this.position, playing: false, limit: 1200 })
-    } else if (doc.field && doc.field.frameMs !== old.field?.frameMs) this.seek(doc.field.frameMs)
+    } else if (t && t.frameMs !== timing(old)?.frameMs) this.seek(t.frameMs)
     if (!doc.field && this.state.issue) this.publish({ issue: '' })
   }
   play() {
-    if (this.state.issue || !this.lastDesign?.field || this.lastDesign.gradient.kind === 'Still')
-      return
+    if (this.state.issue || !this.lastDesign || !canPlay(this.lastDesign)) return
     this.cancel()
     this.publish({ playing: true })
     this.schedule()

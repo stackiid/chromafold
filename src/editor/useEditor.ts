@@ -1,6 +1,7 @@
 import { useLayoutEffect, useEffect, useReducer, useState } from 'react'
 import { historyOf, reduceHistory } from './history'
-import { setField, type Design } from './design'
+import { timing, setTiming } from '../patterns/settings'
+import { type Design } from './design'
 import { Clock } from '../fields/clock'
 
 export function useEditor(active: boolean, initial: Design, draftStatus: string, motion = active) {
@@ -19,17 +20,18 @@ export function useEditor(active: boolean, initial: Design, draftStatus: string,
     }
   }, [clock, motion])
   function freeze() {
-    if (!doc.field) return doc
+    const t = timing(doc)
+    if (!t) return doc
     const frameMs = clock.pause()
-    if (frameMs === doc.field.frameMs) return doc
-    const next = setField(doc, { frameMs })
+    if (frameMs === t.frameMs) return doc
+    const next = setTiming(doc, { frameMs })
     dispatch({ type: 'edit', next })
     return next
   }
   function chooseField(next: Design) {
     dispatch({ type: 'edit', next })
     clock.sync(next)
-    clock.seek(next.field!.frameMs)
+    clock.seek(timing(next)!.frameMs)
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) clock.play()
   }
   const selected =

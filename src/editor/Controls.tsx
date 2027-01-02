@@ -1,3 +1,5 @@
+import { hasOrigin, isPattern, patterns, patternsByName } from '../patterns/settings'
+import { patternPreset } from './design'
 import { fields, recipes, isField } from '../fields/settings'
 import { fieldPreset, setField } from './design'
 import { GradientCanvas } from './GradientCanvas'
@@ -26,6 +28,11 @@ import { outputScene } from './renderer'
 import type { Editor } from './useEditor'
 
 const thumbs = import.meta.glob<string>('../assets/fields/*.webp', {
+  query: '?url',
+  import: 'default',
+  eager: true,
+})
+const tiles = import.meta.glob<string>('../assets/patterns/*.webp', {
   query: '?url',
   import: 'default',
   eager: true,
@@ -180,6 +187,68 @@ function ColourField({ editor, stop, index }: { editor: Editor; stop: Stop; inde
   )
 }
 
+function PatternControls({ editor }: { editor: Editor }) {
+  const { doc, edit } = editor
+  const kind = doc.gradient.kind
+  const p = doc.pattern
+  if (!p || !isPattern(kind)) return null
+  const spec = patternsByName[kind]
+  function change(key: string, n: number) {
+    if (!p) return
+    edit({ ...doc, pattern: { ...p, values: { ...p.values, [key]: n } } })
+  }
+  return (
+    <>
+      <div className="field-recipe">
+        <span>Preset</span>
+        <button
+          type="button"
+          className="inline-tool"
+          title={'Load ' + spec.title + ' colours and settings'}
+          aria-label={'Apply ' + spec.title}
+          onClick={() => editor.chooseField(patternPreset(doc, kind))}
+        >
+          <span className="recipe-colours">
+            {spec.palette.map((c) => (
+              <span key={c} style={{ backgroundColor: c }} />
+            ))}
+          </span>
+          {spec.title}
+        </button>
+      </div>
+      {spec.controls.map(({ key, label, options, min, max, unit }) =>
+        options ? (
+          <label key={kind + key} className="pattern-choice">
+            <span>{label}</span>
+            <select
+              aria-label={label}
+              value={p.values[key]}
+              onChange={(e) => change(key, Number(e.target.value))}
+            >
+              {options.map((o, i) => (
+                <option key={o} value={i}>
+                  {o}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : (
+          <Slider
+            key={kind + key}
+            editor={editor}
+            label={label}
+            min={min}
+            max={max}
+            value={p.values[key]!}
+            unit={unit}
+            set={(n) => change(key, n)}
+          />
+        ),
+      )}
+    </>
+  )
+}
+
 function FieldControls({ editor }: { editor: Editor }) {
   const { doc, edit } = editor
   const kind = doc.gradient.kind
@@ -244,6 +313,8 @@ export function Controls({ editor, samples }: { editor: Editor; samples: () => v
   const { kind, origin, angle, stops, mesh, softness, grain } = doc.gradient
   const active = stops.findIndex((s) => s.id === selected)
   const point = mesh[active]!
+  const [category, filter] = useState('All')
+  const show = (group: string) => category === 'All' || category === group
   const [effectOpen, setEffectOpen] = useState(false)
   const preset = selectedPalette(doc)
   const original = createDesign(doc.id, doc.seed)
@@ -263,61 +334,108 @@ export function Controls({ editor, samples }: { editor: Editor; samples: () => v
             Samples
           </button>
         </div>
-        <div className="style-grid" role="group" aria-label="Gradient types">
-          {kinds.map((type) => (
-            <button
-              key={type}
-              type="button"
-              className="sample"
-              aria-pressed={type === kind}
-              onClick={() => edit(withGradient(doc, { kind: type }))}
-            >
-              <span
-                className="sample-frame"
-                style={{ backgroundImage: outputScene(withGradient(doc, { kind: type })).image }}
-              >
-                {type === 'Mesh' && (
-                  <span aria-hidden="true">
-                    <GradientCanvas doc={withGradient(doc, { kind: type })} dragging />
-                  </span>
-                )}
-                {type === kind && (
-                  <span className="sample-check">
-                    <Check size={12} />
-                  </span>
-                )}
-              </span>
-              {type}
-            </button>
-          ))}
-          {fields.map((type) => (
+        <div role="group" aria-label="Style categories" className="pattern-categories">
+          {['All', 'Basic', 'Fields', 'Patterns'].map((group) => (
             <button
               type="button"
-              key={type}
-              aria-pressed={type === kind}
-              title={type + ' · ' + (type === 'Still' ? 'Static field' : 'Animated field')}
-              className="sample field-button"
-              onClick={() => {
-                if (type !== kind) editor.chooseField(withGradient(doc, { kind: type }))
-              }}
+              key={group}
+              aria-pressed={category === group}
+              onClick={() => filter(group)}
             >
-              <span
-                className="sample-frame"
-                style={{
-                  backgroundImage: 'url(' + thumbs['../assets/fields/' + type + '.webp'] + ')',
-                }}
-              >
-                {type === kind && (
-                  <span className="sample-check">
-                    <Check size={12} />
-                  </span>
-                )}
-              </span>
-              {type}
+              {group}
             </button>
           ))}
         </div>
+        <div
+          className="style-grid"
+          data-category={category}
+          role="group"
+          aria-label="Gradient types"
+        >
+          {show('Basic') &&
+            kinds.map((type) => (
+              <button
+                key={type}
+                type="button"
+                className="sample"
+                aria-pressed={type === kind}
+                onClick={() => edit(withGradient(doc, { kind: type }))}
+              >
+                <span
+                  className="sample-frame"
+                  style={{ backgroundImage: outputScene(withGradient(doc, { kind: type })).image }}
+                >
+                  {type === 'Mesh' && (
+                    <span aria-hidden="true">
+                      <GradientCanvas doc={withGradient(doc, { kind: type })} dragging />
+                    </span>
+                  )}
+                  {type === kind && (
+                    <span className="sample-check">
+                      <Check size={12} />
+                    </span>
+                  )}
+                </span>
+                {type}
+              </button>
+            ))}
+          {show('Fields') &&
+            fields.map((type) => (
+              <button
+                type="button"
+                key={type}
+                aria-pressed={type === kind}
+                title={type + ' · ' + (type === 'Still' ? 'Static field' : 'Animated field')}
+                className="sample field-button"
+                onClick={() => {
+                  if (type !== kind) editor.chooseField(withGradient(doc, { kind: type }))
+                }}
+              >
+                <span
+                  className="sample-frame"
+                  style={{
+                    backgroundImage: 'url(' + thumbs['../assets/fields/' + type + '.webp'] + ')',
+                  }}
+                >
+                  {type === kind && (
+                    <span className="sample-check">
+                      <Check size={12} />
+                    </span>
+                  )}
+                </span>
+                {type}
+              </button>
+            ))}
+          {show('Patterns') &&
+            patterns.map((type) => (
+              <button
+                type="button"
+                key={type}
+                aria-pressed={type === kind}
+                title={type + ' · ' + patternsByName[type].title}
+                className="sample field-button"
+                onClick={() => {
+                  if (type !== kind) editor.chooseField(withGradient(doc, { kind: type }))
+                }}
+              >
+                <span
+                  className="sample-frame"
+                  style={{
+                    backgroundImage: 'url(' + tiles['../assets/patterns/' + type + '.webp'] + ')',
+                  }}
+                >
+                  {type === kind && (
+                    <span className="sample-check">
+                      <Check size={12} />
+                    </span>
+                  )}
+                </span>
+                {type}
+              </button>
+            ))}
+        </div>
         <div className="geometry">
+          {doc.pattern && <PatternControls editor={editor} />}
           {doc.field && <FieldControls editor={editor} />}
           {kind === 'Mesh' && (
             <>
@@ -377,7 +495,7 @@ export function Controls({ editor, samples }: { editor: Editor; samples: () => v
             </>
           )}
 
-          {!doc.field && kind !== 'Mesh' && kind !== 'Radial' && (
+          {!doc.pattern && !doc.field && kind !== 'Mesh' && kind !== 'Radial' && (
             <Slider
               editor={editor}
               label="Angle"
@@ -388,7 +506,8 @@ export function Controls({ editor, samples }: { editor: Editor; samples: () => v
               set={(n) => edit(withGradient(doc, { angle: n }))}
             />
           )}
-          {!doc.field &&
+          {(!doc.pattern || hasOrigin(kind)) &&
+            !doc.field &&
             kind !== 'Mesh' &&
             kind !== 'Linear' &&
             (['x', 'y'] as const).map((axis) => (
@@ -506,7 +625,10 @@ export function Controls({ editor, samples }: { editor: Editor; samples: () => v
               title="Reset gradient"
               aria-label="Reset gradient"
               disabled={JSON.stringify(doc) === JSON.stringify(original)}
-              onClick={() => edit(original)}
+              onClick={() => {
+                filter('All')
+                edit(original)
+              }}
             >
               <RotateCcw size={15} />
             </button>

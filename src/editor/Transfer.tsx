@@ -1,3 +1,5 @@
+import { timing, canPlay } from '../patterns/settings'
+import { patternSVG } from '../patterns/render'
 import { useEffect, useRef, useState } from 'react'
 import { Check, Copy, Download, FileJson, FileUp } from 'lucide-react'
 import { Dialog } from '../ui/Dialog'
@@ -65,7 +67,9 @@ export function ExportDialog({
           </div>
           <div>
             <h3>{doc.gradient.kind} gradient</h3>
-            {doc.field && <p>Still frame · {(doc.field.frameMs / 1000).toFixed(3)} s</p>}
+            {(doc.field || canPlay(doc)) && (
+              <p>Still frame · {(timing(doc)!.frameMs / 1000).toFixed(3)} s</p>
+            )}
             <p>
               {width} × {height} px · PNG
             </p>
@@ -84,6 +88,30 @@ export function ExportDialog({
           <Download size={17} />
           {busy ? 'Preparing PNG…' : 'Download PNG'}
         </button>
+        {doc.pattern && (
+          <>
+            <button
+              className="btn"
+              type="button"
+              onClick={() => {
+                try {
+                  save(new Blob([patternSVG(doc)], { type: 'image/svg+xml' }), name + '.svg')
+                } catch {
+                  setError('Could not download SVG. Try the PNG or JSON instead.')
+                }
+              }}
+            >
+              <Download size={17} />
+              Download SVG
+            </button>
+            <p>
+              Editable vector shapes at this frame.{' '}
+              {doc.gradient.grain || doc.gradient.softness
+                ? 'SVG filters approximate the texture. For exact pixels, use PNG.'
+                : 'Scale freely in a vector editor.'}
+            </p>
+          </>
+        )}
         {css ? (
           <>
             <div className="code-heading">

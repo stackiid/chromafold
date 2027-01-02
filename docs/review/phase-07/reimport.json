@@ -1,0 +1,84 @@
+{
+  "vector": {
+    "paths": 13,
+    "eightfold": [8, 8],
+    "unchanged": true,
+    "editable": true,
+    "recoloured": true
+  },
+  "results": [
+    {
+      "kind": "Stripes",
+      "time": 1650,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "bb691ecebe38da298e57b649c93fff4701f67a62d8e12f5fc499ceb52861b7c5"
+    },
+    {
+      "kind": "Bars",
+      "time": 1650,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "2a61b459e58d3ed9eb7ee36df3207cf3b652519e40e41a93f891b723abcb6df9"
+    },
+    {
+      "kind": "Columns",
+      "time": 1650,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "af2be4c6350a6cc13f1553682c74666fb2adc81bf5cbcab97ffb82b5ec7ad07b"
+    },
+    {
+      "kind": "Waves",
+      "time": 1650,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "a396456ec066d2aa0826863647c90bb85fb74cb8238ca7d0add5fbe98b5e0787"
+    },
+    {
+      "kind": "Rings",
+      "time": 1650,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "eab4d76b8e0bbf1180b832cb8cdda78bce3acbea1bbdecc622c5a4475c5ac8a8"
+    },
+    {
+      "kind": "Pixel",
+      "time": 1650,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "1bf7196217c5cc54b7e091ea58d013e7799cc4cb3261be8df5cc596cfbd0ef7f"
+    },
+    {
+      "kind": "Blocks",
+      "time": 0,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "f8d7660aacbfc607ae50d00ec5f62bcaffc89580b2aa13e57610b43111e348cb"
+    },
+    {
+      "kind": "Beehive",
+      "time": 0,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "d53c9e19a2cfd2e868a5f8d2ce4c559b16c2f5a2bff3b1964a1c7261f8180d50"
+    },
+    {
+      "kind": "Balls",
+      "time": 0,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "31c101a4d96e940fbf55a13fe914f2f44f8b36731dfc9e8dfa436328da5c08a5"
+    }
+  ],
+  "errors": []
+}

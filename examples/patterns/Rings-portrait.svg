@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1000 1777.7778">
+<title>Chromafold · Rings</title>
+<defs>
+<linearGradient id="paint0" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="1777.7778"><stop offset="0" stop-color="#1c0c3e"/><stop offset="0.55" stop-color="#321035"/><stop offset="1" stop-color="#1c0c3e"/></linearGradient>
+<radialGradient id="paint1" gradientUnits="userSpaceOnUse" cx="389.477828" cy="993.869513" r="1317.739146"><stop offset="0" stop-color="#e24b65"/><stop offset="0.925891" stop-color="#a93952"/><stop offset="0.979991" stop-color="#e24b65"/><stop offset="1" stop-color="#f58f81"/></radialGradient>
+<linearGradient id="paint2" gradientUnits="userSpaceOnUse" x1="-279.277103" y1="-141.561375" x2="1058.232759" y2="2129.3004"><stop offset="0" stop-color="#120927" stop-opacity="0.533333"/><stop offset="0.56" stop-color="#120927" stop-opacity="0"/><stop offset="1" stop-color="#FFF6C6" stop-opacity="0.239216"/></linearGradient>
+<radialGradient id="paint3" gradientUnits="userSpaceOnUse" cx="397.1387" cy="985.196532" r="1222.940494"><stop offset="0" stop-color="#ffab6f"/><stop offset="0.920147" stop-color="#bf8059"/><stop offset="0.97844" stop-color="#ffab6f"/><stop offset="1" stop-color="#ffd5a6"/></radialGradient>
+<linearGradient id="paint4" gradientUnits="userSpaceOnUse" x1="-725.168939" y1="499.38894" x2="1519.446339" y2="1471.004124"><stop offset="0" stop-color="#120927" stop-opacity="0.533333"/><stop offset="0.56" stop-color="#120927" stop-opacity="0"/><stop offset="1" stop-color="#FFF6C6" stop-opacity="0.239216"/></linearGradient>
+<radialGradient id="paint5" gradientUnits="userSpaceOnUse" cx="398.219254" cy="973.675162" r="1123.29311"><stop offset="0" stop-color="#ffe3a0"/><stop offset="0.913063" stop-color="#bfaa7e"/><stop offset="0.976527" stop-color="#ffe3a0"/><stop offset="1" stop-color="#ffe8b7"/></radialGradient>
+<linearGradient id="paint6" gradientUnits="userSpaceOnUse" x1="-697.633994" y1="1220.440373" x2="1494.072502" y2="726.909952"><stop offset="0" stop-color="#120927" stop-opacity="0.533333"/><stop offset="0.56" stop-color="#120927" stop-opacity="0"/><stop offset="1" stop-color="#FFF6C6" stop-opacity="0.239216"/></linearGradient>
+<radialGradient id="paint7" gradientUnits="userSpaceOnUse" cx="392.304617" cy="963.728976" r="1018.460451"><stop offset="0" stop-color="#ffa66a"/><stop offset="0.904114" stop-color="#bf7d56"/><stop offset="0.974111" stop-color="#ffa66a"/><stop offset="1" stop-color="#ffb085"/></radialGradient>
+<linearGradient id="paint8" gradientUnits="userSpaceOnUse" x1="-278.723895" y1="1729.87676" x2="1063.333128" y2="197.581192"><stop offset="0" stop-color="#120927" stop-opacity="0.533333"/><stop offset="0.56" stop-color="#120927" stop-opacity="0"/><stop offset="1" stop-color="#FFF6C6" stop-opacity="0.239216"/></linearGradient>
+<radialGradient id="paint9" gradientUnits="userSpaceOnUse" cx="381.665684" cy="959.176761" r="909.801948"><stop offset="0" stop-color="#df4868"/><stop offset="0.892662" stop-color="#a73754"/><stop offset="0.971019" stop-color="#df4868"/><stop offset="1" stop-color="#eb7d8a"/></radialGradient>
+<linearGradient id="paint10" gradientUnits="userSpaceOnUse" x1="300.519503" y1="1865.352728" x2="462.811864" y2="53.000795"><stop offset="0" stop-color="#120927" stop-opacity="0.533333"/><stop offset="0.56" stop-color="#120927" stop-opacity="0"/><stop offset="1" stop-color="#FFF6C6" stop-opacity="0.239216"/></linearGradient>
+<radialGradient id="paint11" gradientUnits="userSpaceOnUse" cx="370.38722" cy="961.766318" r="799.928368"><stop offset="0" stop-color="#681c62"/><stop offset="0.877919" stop-color="#4f1750"/><stop offset="0.967038" stop-color="#681c62"/><stop offset="1" stop-color="#c67285"/></radialGradient>
+<linearGradient id="paint12" gradientUnits="userSpaceOnUse" x1="782.132693" y1="1647.587766" x2="-41.358254" y2="275.94487"><stop offset="0" stop-color="#120927" stop-opacity="0.533333"/><stop offset="0.56" stop-color="#120927" stop-opacity="0"/><stop offset="1" stop-color="#FFF6C6" stop-opacity="0.239216"/></linearGradient>
+<radialGradient id="paint13" gradientUnits="userSpaceOnUse" cx="362.799534" cy="970.5034" r="691.847899"><stop offset="0" stop-color="#401458"/><stop offset="0.858848" stop-color="#311148"/><stop offset="0.961889" stop-color="#401458"/><stop offset="1" stop-color="#c08e8c"/></radialGradient>
+<linearGradient id="paint14" gradientUnits="userSpaceOnUse" x1="1000.005074" y1="1239.989235" x2="-274.406005" y2="701.017565"><stop offset="0" stop-color="#120927" stop-opacity="0.533333"/><stop offset="0.56" stop-color="#120927" stop-opacity="0"/><stop offset="1" stop-color="#FFF6C6" stop-opacity="0.239216"/></linearGradient>
+<radialGradient id="paint15" gradientUnits="userSpaceOnUse" cx="361.815882" cy="982.033447" r="587.982247"><stop offset="0" stop-color="#aa2a72"/><stop offset="0.833913" stop-color="#80215c"/><stop offset="0.955157" stop-color="#aa2a72"/><stop offset="1" stop-color="#e3b0ac"/></radialGradient>
+<linearGradient id="paint16" gradientUnits="userSpaceOnUse" x1="934.328648" y1="848.047421" x2="-210.696885" y2="1116.019473"><stop offset="0" stop-color="#120927" stop-opacity="0.533333"/><stop offset="0.56" stop-color="#120927" stop-opacity="0"/><stop offset="1" stop-color="#FFF6C6" stop-opacity="0.239216"/></linearGradient>
+<radialGradient id="paint17" gradientUnits="userSpaceOnUse" cx="367.81393" cy="991.929556" r="489.37456"><stop offset="0" stop-color="#f86b49"/><stop offset="0.800447" stop-color="#ba513d"/><stop offset="0.946121" stop-color="#f86b49"/><stop offset="1" stop-color="#fdb591"/></radialGradient>
+<linearGradient id="paint18" gradientUnits="userSpaceOnUse" x1="687.139555" y1="621.094545" x2="48.488305" y2="1362.764566"><stop offset="0" stop-color="#120927" stop-opacity="0.533333"/><stop offset="0.56" stop-color="#120927" stop-opacity="0"/><stop offset="1" stop-color="#FFF6C6" stop-opacity="0.239216"/></linearGradient>
+<radialGradient id="paint19" gradientUnits="userSpaceOnUse" cx="378.490759" cy="996.392165" r="395.348237"><stop offset="0" stop-color="#ffd190"/><stop offset="0.752987" stop-color="#bf9c72"/><stop offset="0.933307" stop-color="#ffd190"/><stop offset="1" stop-color="#fcb390"/></radialGradient>
+<linearGradient id="paint20" gradientUnits="userSpaceOnUse" x1="410.440489" y1="602.337038" x2="346.541029" y2="1390.447292"><stop offset="0" stop-color="#120927" stop-opacity="0.533333"/><stop offset="0.56" stop-color="#120927" stop-opacity="0"/><stop offset="1" stop-color="#FFF6C6" stop-opacity="0.239216"/></linearGradient>
+<radialGradient id="paint21" gradientUnits="userSpaceOnUse" cx="389.747053" cy="993.707879" r="303.728228"><stop offset="0" stop-color="#ffd795"/><stop offset="0.678476" stop-color="#bfa176"/><stop offset="0.913188" stop-color="#ffd795"/><stop offset="1" stop-color="#f5ab9a"/></radialGradient>
+<linearGradient id="paint22" gradientUnits="userSpaceOnUse" x1="231.225908" y1="734.628966" x2="548.268199" y2="1252.786792"><stop offset="0" stop-color="#120927" stop-opacity="0.533333"/><stop offset="0.56" stop-color="#120927" stop-opacity="0"/><stop offset="1" stop-color="#FFF6C6" stop-opacity="0.239216"/></linearGradient>
+<radialGradient id="paint23" gradientUnits="userSpaceOnUse" cx="397.261015" cy="984.907315" r="211.552441"><stop offset="0" stop-color="#fd7243"/><stop offset="0.538384" stop-color="#bd5639"/><stop offset="0.875364" stop-color="#fd7243"/><stop offset="1" stop-color="#fd9675"/></radialGradient>
+<linearGradient id="paint24" gradientUnits="userSpaceOnUse" x1="201.731154" y1="904.145265" x2="592.790877" y2="1065.669365"><stop offset="0" stop-color="#120927" stop-opacity="0.533333"/><stop offset="0.56" stop-color="#120927" stop-opacity="0"/><stop offset="1" stop-color="#FFF6C6" stop-opacity="0.239216"/></linearGradient>
+<radialGradient id="paint25" gradientUnits="userSpaceOnUse" cx="398.147697" cy="973.369405" r="116.040564"><stop offset="0" stop-color="#b92d75"/><stop offset="0.158432" stop-color="#8b235e"/><stop offset="0.772777" stop-color="#b92d75"/><stop offset="1" stop-color="#e8a4a2"/></radialGradient>
+<linearGradient id="paint26" gradientUnits="userSpaceOnUse" x1="285.386398" y1="1000.761044" x2="510.908996" y2="945.977766"><stop offset="0" stop-color="#120927" stop-opacity="0.533333"/><stop offset="0.56" stop-color="#120927" stop-opacity="0"/><stop offset="1" stop-color="#FFF6C6" stop-opacity="0.239216"/></linearGradient>
+</defs>
+<g id="artwork">
+<rect x="0" y="0" width="1000" height="1777.7778" rx="0" fill="url(#paint0)"/>
+<circle cx="389.477828" cy="993.869513" r="1317.739146" fill="url(#paint1)"/>
+<circle cx="389.477828" cy="993.869513" r="1317.739146" fill="url(#paint2)"/>
+<circle cx="397.1387" cy="985.196532" r="1222.940494" fill="url(#paint3)"/>
+<circle cx="397.1387" cy="985.196532" r="1222.940494" fill="url(#paint4)"/>
+<circle cx="398.219254" cy="973.675162" r="1123.29311" fill="url(#paint5)"/>
+<circle cx="398.219254" cy="973.675162" r="1123.29311" fill="url(#paint6)"/>
+<circle cx="392.304617" cy="963.728976" r="1018.460451" fill="url(#paint7)"/>
+<circle cx="392.304617" cy="963.728976" r="1018.460451" fill="url(#paint8)"/>
+<circle cx="381.665684" cy="959.176761" r="909.801948" fill="url(#paint9)"/>
+<circle cx="381.665684" cy="959.176761" r="909.801948" fill="url(#paint10)"/>
+<circle cx="370.38722" cy="961.766318" r="799.928368" fill="url(#paint11)"/>
+<circle cx="370.38722" cy="961.766318" r="799.928368" fill="url(#paint12)"/>
+<circle cx="362.799534" cy="970.5034" r="691.847899" fill="url(#paint13)"/>
+<circle cx="362.799534" cy="970.5034" r="691.847899" fill="url(#paint14)"/>
+<circle cx="361.815882" cy="982.033447" r="587.982247" fill="url(#paint15)"/>
+<circle cx="361.815882" cy="982.033447" r="587.982247" fill="url(#paint16)"/>
+<circle cx="367.81393" cy="991.929556" r="489.37456" fill="url(#paint17)"/>
+<circle cx="367.81393" cy="991.929556" r="489.37456" fill="url(#paint18)"/>
+<circle cx="378.490759" cy="996.392165" r="395.348237" fill="url(#paint19)"/>
+<circle cx="378.490759" cy="996.392165" r="395.348237" fill="url(#paint20)"/>
+<circle cx="389.747053" cy="993.707879" r="303.728228" fill="url(#paint21)"/>
+<circle cx="389.747053" cy="993.707879" r="303.728228" fill="url(#paint22)"/>
+<circle cx="397.261015" cy="984.907315" r="211.552441" fill="url(#paint23)"/>
+<circle cx="397.261015" cy="984.907315" r="211.552441" fill="url(#paint24)"/>
+<circle cx="398.147697" cy="973.369405" r="116.040564" fill="url(#paint25)"/>
+<circle cx="398.147697" cy="973.369405" r="116.040564" fill="url(#paint26)"/>
+</g>
+</svg>

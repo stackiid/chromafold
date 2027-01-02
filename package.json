@@ -1,8 +1,8 @@
 {
   "name": "chromafold",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
-  "description": "Frontend-only gradient editor with editable colours, WebGL2 motion, local projects and developer exports.",
+  "description": "Frontend-only gradient editor with editable SVG patterns, WebGL2 motion, local projects and developer exports.",
   "license": "MIT",
   "type": "module",
   "engines": {

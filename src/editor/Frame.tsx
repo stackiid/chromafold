@@ -1,3 +1,4 @@
+import { hasOrigin } from '../patterns/settings'
 import { Live } from '../fields/Live'
 import { Scan, ChevronDown } from 'lucide-react'
 import { type ReactNode } from 'react'
@@ -55,14 +56,15 @@ export function Frame({
             }
       }
     >
-      {doc.field ? (
-        <Live editor={editor} hidden={obscured} />
+      {doc.field || doc.pattern ? (
+        <Live key={doc.pattern ? 'geometry' : 'field'} editor={editor} hidden={obscured} />
       ) : (
         <GradientCanvas doc={doc} dragging={editor.pending} />
       )}
       {children}
       {guides &&
         !doc.field &&
+        (!doc.pattern || hasOrigin(doc.gradient.kind)) &&
         (doc.gradient.kind === 'Mesh' ? (
           <Anchors editor={editor} />
         ) : doc.gradient.kind !== 'Linear' ? (

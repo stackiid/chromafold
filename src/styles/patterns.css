@@ -1,0 +1,73 @@
+.pattern-categories {
+  display: grid;
+  grid-template-columns: 0.65fr 0.88fr 1fr 1.2fr;
+  padding: 3px;
+  background: var(--wash);
+  border-radius: 14px;
+  margin: 0 0 14px;
+  gap: 2px;
+}
+.pattern-categories button {
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 520;
+  color: var(--muted);
+  min-height: 29px;
+  padding: 0 3px;
+}
+.pattern-categories button:hover {
+  color: var(--ink);
+}
+.pattern-categories button[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--solid);
+  box-shadow: 0 1px 4px #23223421;
+}
+.editor-kind .style-grid {
+  row-gap: 10px;
+}
+.editor-kind .sample {
+  gap: 5px;
+  font-size: 12px;
+}
+.editor-kind .sample-frame {
+  aspect-ratio: 1.84;
+}
+.pattern-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 490;
+  gap: 10px;
+  min-height: 38px;
+}
+.pattern-choice select {
+  background: var(--wash);
+  color: var(--ink);
+  font: inherit;
+  border-radius: 10px;
+  padding: 7px 12px;
+  min-width: 46%;
+}
+.pattern-choice option {
+  background: var(--solid);
+  color: var(--ink);
+}
+@media (max-width: 365px), (max-height: 560px) {
+  .editor-kind .sample {
+    font-size: 10.5px;
+  }
+  .pattern-categories button {
+    font-size: 11px;
+  }
+  .editor-kind .slider-line {
+    gap: 6px;
+  }
+}
+.editor-kind .style-grid[data-category='Patterns'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.editor-kind .style-grid[data-category='Patterns'] .sample-frame {
+  aspect-ratio: 2.18;
+}

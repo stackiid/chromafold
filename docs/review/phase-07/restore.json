@@ -1,0 +1,116 @@
+[
+  {
+    "kind": "Stripes",
+    "bounds": [
+      ["count", 2, 42],
+      ["angle", 0, 360],
+      ["spacing", 0, 85],
+      ["wave", 0, 100],
+      ["fade", 0, 100]
+    ],
+    "before": 3459450571,
+    "after": 3459450571,
+    "reopened": 3459450571
+  },
+  {
+    "kind": "Bars",
+    "bounds": [
+      ["count", 2, 64],
+      ["spacing", 0, 85],
+      ["envelope", 0, 100],
+      ["round", 0, 100],
+      ["mode", 0, 2]
+    ],
+    "before": 143634074,
+    "after": 143634074,
+    "reopened": 143634074
+  },
+  {
+    "kind": "Columns",
+    "bounds": [
+      ["count", 2, 56],
+      ["spacing", 0, 85],
+      ["envelope", 0, 100],
+      ["depth", 0, 100],
+      ["mode", 0, 1]
+    ],
+    "before": 3289724813,
+    "after": 3289724813,
+    "reopened": 3289724813
+  },
+  {
+    "kind": "Waves",
+    "bounds": [
+      ["count", 2, 26],
+      ["height", 0, 100],
+      ["frequency", 1, 9],
+      ["angle", 0, 360],
+      ["mode", 0, 2]
+    ],
+    "before": 2305612079,
+    "after": 2305612079,
+    "reopened": 2305612079
+  },
+  {
+    "kind": "Rings",
+    "bounds": [
+      ["count", 2, 40],
+      ["melt", 0, 100],
+      ["glow", 0, 100],
+      ["sweep", 0, 360]
+    ],
+    "before": 207722727,
+    "after": 207722727,
+    "reopened": 207722727
+  },
+  {
+    "kind": "Pixel",
+    "bounds": [
+      ["count", 3, 48],
+      ["steps", 2, 20],
+      ["weave", 0, 100],
+      ["mode", 0, 2]
+    ],
+    "before": 1524100189,
+    "after": 1524100189,
+    "reopened": 1524100189
+  },
+  {
+    "kind": "Blocks",
+    "bounds": [
+      ["count", 2, 48],
+      ["width", 20, 180],
+      ["height", 20, 180],
+      ["zoom", 1, 200],
+      ["angle", 0, 360],
+      ["focus", 0, 100]
+    ],
+    "before": 2321914845,
+    "after": 2321914845,
+    "reopened": 2321914845
+  },
+  {
+    "kind": "Beehive",
+    "bounds": [
+      ["size", 4, 40],
+      ["spacing", 0, 85],
+      ["mode", 0, 2],
+      ["contrast", 0, 100]
+    ],
+    "before": 3272877919,
+    "after": 3272877919,
+    "reopened": 3272877919
+  },
+  {
+    "kind": "Balls",
+    "bounds": [
+      ["count", 1, 28],
+      ["spacing", 0, 85],
+      ["mode", 0, 2],
+      ["angle", 0, 360]
+    ],
+    "before": 3737326854,
+    "after": 3737326854,
+    "reopened": 3737326854
+  }
+]
