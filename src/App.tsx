@@ -39,7 +39,12 @@ function Session({ book }: Props) {
           : state.changed
             ? 'Draft saved'
             : 'Local draft'
-  const editor = useEditor(!samples && section === 'Studio' && !modal, state.work.design, status)
+  const editor = useEditor(
+    !samples && section === 'Studio' && !modal,
+    state.work.design,
+    status,
+    !samples && section === 'Studio' && (!modal || modal === 'fullscreen'),
+  )
   const { doc, pending } = editor
   useLayoutEffect(() => {
     if (!pending) book.observe(doc)
@@ -97,7 +102,11 @@ function Session({ book }: Props) {
           <Studio
             {...{ value, update, tab, selectTab, notes, toggleSamples }}
             editor={samples ? null : editor}
-            transfer={setModal}
+            transfer={(mode) => {
+              editor.freeze()
+              setModal(mode)
+            }}
+            obscured={modal === 'fullscreen'}
             inspect={setModal}
             expanded={panel}
             togglePanel={() => setPanel((current) => !current)}

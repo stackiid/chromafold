@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chromafold · Atmospheric fields</title>
+    <style>
+      :root {
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        color-scheme: light dark;
+        background: light-dark(#f6f5f1, #111118);
+        color: light-dark(#202031, #efeff8);
+      }
+      body {
+        max-width: 1280px;
+        margin: auto;
+        padding: 2.5rem clamp(1rem, 5vw, 5rem);
+      }
+      nav,
+      footer {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+      nav {
+        padding-bottom: 1.4rem;
+        border-bottom: 1px solid #9795a659;
+      }
+      nav strong {
+        font-size: 1.22rem;
+        letter-spacing: -0.055em;
+      }
+      nav img {
+        width: 1.4rem;
+        vertical-align: middle;
+        margin-right: 0.45rem;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 0.24em;
+      }
+      a:hover {
+        color: light-dark(#5f35be, #c7abff);
+      }
+      h1 {
+        font:
+          normal clamp(2.4rem, 5.4vw, 5.4rem)/1.02 Georgia,
+          serif;
+        letter-spacing: -0.05em;
+        margin: 2.5rem 0 1rem;
+      }
+      header p {
+        max-width: 42rem;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(244px, 100%), 1fr));
+        gap: 2rem 1.3rem;
+        margin: 2.4rem 0 3.5rem;
+      }
+      article img,
+      video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 1.1rem;
+      }
+      video {
+        object-fit: contain;
+        background: #130d29;
+      }
+      h2 {
+        font-size: 1.04rem;
+        letter-spacing: -0.02em;
+        margin: 0.78rem 0 0;
+      }
+      article p,
+      footer {
+        font-size: 0.85rem;
+        opacity: 0.8;
+        margin: 0.3rem 0 0.6rem;
+      }
+      article a {
+        font-size: 0.87rem;
+        margin-right: 0.85rem;
+      }
+      footer {
+        border-top: 1px solid #9795a659;
+        padding-top: 1rem;
+      }
+      @media (prefers-color-scheme: dark) {
+        nav img {
+          filter: invert();
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <strong><img src="../../public/mark.svg" alt="" />Chromafold</strong
+      ><a href="../index.html">Classic gradients &amp; mesh</a>
+    </nav>
+    <header>
+      <h1>Atmospheric fields</h1>
+      <p>
+        Seven exports from Studio at 1080 × 1080. Download a design and choose
+        <strong>Import JSON</strong> in the editor to change its colours, seed or composition.
+      </p>
+    </header>
+    <main>
+      <article>
+        <img
+          width="1080"
+          height="1080"
+          style="height: auto"
+          src="Flow.png"
+          alt="Electric tide gradient in the Flow style"
+        />
+        <h2>Flow · Electric tide</h2>
+        <p>Seed 2319 · Frame at 1.350 s</p>
+        <a href="Flow.png" aria-label="View Flow PNG">View PNG</a>
+        <a href="Flow.json" download aria-label="Download Flow JSON">Download JSON</a>
+      </article>
+      <article>
+        <img
+          width="1080"
+          height="1080"
+          style="height: auto"
+          src="Sky.png"
+          alt="Drift gradient in the Sky style"
+        />
+        <h2>Sky · Drift</h2>
+        <p>Seed 432 · Frame at 1.350 s</p>
+        <a href="Sky.png" aria-label="View Sky PNG">View PNG</a>
+        <a href="Sky.json" download aria-label="Download Sky JSON">Download JSON</a>
+      </article>
+      <article>
+        <img
+          width="1080"
+          height="1080"
+          style="height: auto"
+          src="Sunrise.png"
+          alt="First light gradient in the Sunrise style"
+        />
+        <h2>Sunrise · First light</h2>
+        <p>Seed 719 · Frame at 1.350 s</p>
+        <a href="Sunrise.png" aria-label="View Sunrise PNG">View PNG</a>
+        <a href="Sunrise.json" download aria-label="Download Sunrise JSON">Download JSON</a>
+      </article>
+      <article>
+        <img
+          width="1080"
+          height="1080"
+          style="height: auto"
+          src="Aurora.png"
+          alt="North star gradient in the Aurora style"
+        />
+        <h2>Aurora · North star</h2>
+        <p>Seed 651 · Frame at 1.350 s</p>
+        <a href="Aurora.png" aria-label="View Aurora PNG">View PNG</a>
+        <a href="Aurora.json" download aria-label="Download Aurora JSON">Download JSON</a>
+      </article>
+      <article>
+        <img
+          width="1080"
+          height="1080"
+          style="height: auto"
+          src="Still.png"
+          alt="Porcelain gradient in the Still style"
+        />
+        <h2>Still · Porcelain</h2>
+        <p>Seed 293 · Static composition</p>
+        <a href="Still.png" aria-label="View Still PNG">View PNG</a>
+        <a href="Still.json" download aria-label="Download Still JSON">Download JSON</a>
+      </article>
+      <article>
+        <img
+          width="1080"
+          height="1080"
+          style="height: auto"
+          src="Retro.png"
+          alt="Cassette gradient in the Retro style"
+        />
+        <h2>Retro · Cassette</h2>
+        <p>Seed 860 · Frame at 1.350 s</p>
+        <a href="Retro.png" aria-label="View Retro PNG">View PNG</a>
+        <a href="Retro.json" download aria-label="Download Retro JSON">Download JSON</a>
+      </article>
+      <article>
+        <img
+          width="1080"
+          height="1080"
+          style="height: auto"
+          src="iOS.png"
+          alt="Lagoon glass gradient in the iOS style"
+        />
+        <h2>iOS · Lagoon glass</h2>
+        <p>Seed 526 · Frame at 1.350 s</p>
+        <a href="iOS.png" aria-label="View iOS PNG">View PNG</a>
+        <a href="iOS.json" download aria-label="Download iOS JSON">Download JSON</a>
+      </article>
+      <article>
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          aria-label="Two-second silent Flow animation"
+          src="../../docs/review/phase-06/flow-probe.mp4"
+        ></video>
+        <h2>Flow · Motion sample</h2>
+        <p>2 seconds · 24 fps · 384 × 216</p>
+        <a href="../../docs/review/phase-06/flow-probe.mp4" download>Download MP4</a>
+      </article>
+    </main>
+    <footer>
+      <span>Chromafold 0.6.0</span
+      ><span>All seven stills and the silent motion test are stored locally.</span>
+    </footer>
+  </body>
+</html>

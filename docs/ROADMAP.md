@@ -1,6 +1,6 @@
 # Developer roadmap
 
-**Phases 1–4 are approved. [Phase 5](PHASE-05.md) is ready for review.** Four of the 33 planned gradient types are editable. Phases 6–15 have not started.
+**Phases 1–5 are approved. [Phase 6](PHASE-06.md) is ready for review.** Eleven of the 33 planned gradient types are editable. Phases 7–15 have not started.
 
 | Phase | Deliverable                               | Review outcome                                                              |
 | ----- | ----------------------------------------- | --------------------------------------------------------------------------- |
@@ -8,8 +8,8 @@
 | 02    | [Studio layout](PHASE-02.md) · Approved   | Review responsive navigation, themes and accessible controls                |
 | 03    | [Core editor](PHASE-03.md) · Approved     | Create and export linear, radial and conic gradients                        |
 | 04    | [Colour and mesh](PHASE-04.md) · Approved | Position anchors, edit stops and frame artwork                              |
-| 05    | [Local projects](PHASE-05.md) · Review    | Save, restore, back up and reopen a shareable design                        |
-| 06    | Animated fields                           | Verify seven new effects at fixed times and assess encoding support         |
+| 05    | [Local projects](PHASE-05.md) · Approved  | Save, restore, back up and reopen a shareable design                        |
+| 06    | [Animated fields](PHASE-06.md) · Review   | Verify seven new effects at fixed times and assess encoding support         |
 | 07    | Geometry                                  | Test nine geometry and pattern renderers at several aspect ratios           |
 | 08    | Materials                                 | Review six new effects including fabric, paint and refraction               |
 | 09    | Collection                                | Complete 33 distinct rendering targets including seven new designs          |

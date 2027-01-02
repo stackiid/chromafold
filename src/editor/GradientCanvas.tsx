@@ -30,7 +30,7 @@ export function GradientCanvas({
               design: doc,
               width: Math.max(1, Math.round(box.width * scale)),
               height: Math.max(1, Math.round(box.height * scale)),
-              time: 0,
+              time: doc.field?.frameMs ?? 0,
             })
         scene.draw(target)
         target.style.visibility = 'visible'

@@ -1,0 +1,72 @@
+[
+  {
+    "kind": "Flow",
+    "seed": 2319,
+    "ms": 1350,
+    "width": 1080,
+    "height": 1080,
+    "studioDifferences": 0,
+    "exportDifferences": 0,
+    "css": true
+  },
+  {
+    "kind": "Sky",
+    "seed": 432,
+    "ms": 1350,
+    "width": 1080,
+    "height": 1080,
+    "studioDifferences": 0,
+    "exportDifferences": 0,
+    "css": true
+  },
+  {
+    "kind": "Sunrise",
+    "seed": 719,
+    "ms": 1350,
+    "width": 1080,
+    "height": 1080,
+    "studioDifferences": 0,
+    "exportDifferences": 0,
+    "css": true
+  },
+  {
+    "kind": "Aurora",
+    "seed": 651,
+    "ms": 1350,
+    "width": 1080,
+    "height": 1080,
+    "studioDifferences": 0,
+    "exportDifferences": 0,
+    "css": true
+  },
+  {
+    "kind": "Still",
+    "seed": 293,
+    "ms": 0,
+    "width": 1080,
+    "height": 1080,
+    "studioDifferences": 0,
+    "exportDifferences": 0,
+    "css": true
+  },
+  {
+    "kind": "Retro",
+    "seed": 860,
+    "ms": 1350,
+    "width": 1080,
+    "height": 1080,
+    "studioDifferences": 0,
+    "exportDifferences": 0,
+    "css": true
+  },
+  {
+    "kind": "iOS",
+    "seed": 526,
+    "ms": 1350,
+    "width": 1080,
+    "height": 1080,
+    "studioDifferences": 0,
+    "exportDifferences": 0,
+    "css": true
+  }
+]

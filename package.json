@@ -1,8 +1,8 @@
 {
   "name": "chromafold",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
-  "description": "A frontend-only gradient and mesh editor with a colour library, frames and developer exports.",
+  "description": "Frontend-only gradient editor with editable colours, WebGL2 motion, local projects and developer exports.",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -11,6 +11,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "probe:motion": "node scripts/encode-probe.mjs",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview",
     "lint": "eslint . --max-warnings=0",
@@ -21,7 +22,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "check": "npm run format:check && npm run lint && npm test && npm run build",
-    "verify": "npm run check && npm run test:e2e"
+    "verify": "npm run check && npm run test:e2e",
+    "measure:fields": "node scripts/measure-fields.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.2.0",

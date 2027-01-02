@@ -1,3 +1,5 @@
+import { fields, recipes, isField } from '../fields/settings'
+import { fieldPreset, setField } from './design'
 import { GradientCanvas } from './GradientCanvas'
 import { Picker } from './Picker'
 import { Reorder } from './Reorder'
@@ -23,6 +25,12 @@ import {
 import { outputScene } from './renderer'
 import type { Editor } from './useEditor'
 
+const thumbs = import.meta.glob<string>('../assets/fields/*.webp', {
+  query: '?url',
+  import: 'default',
+  eager: true,
+})
+const axes = ['scale', 'bend', 'detail', 'direction'] as const
 type NumberProps = {
   label: string
   value: number
@@ -172,6 +180,65 @@ function ColourField({ editor, stop, index }: { editor: Editor; stop: Stop; inde
   )
 }
 
+function FieldControls({ editor }: { editor: Editor }) {
+  const { doc, edit } = editor
+  const kind = doc.gradient.kind
+  if (!doc.field || !isField(kind)) return null
+  const f = doc.field
+  const preset = recipes[kind]
+  return (
+    <>
+      <div className="field-recipe">
+        <span>Preset</span>
+        <button
+          type="button"
+          className="inline-tool"
+          title={'Load ' + preset.title + ' colours and settings'}
+          aria-label={'Apply ' + preset.title}
+          onClick={() => editor.chooseField(fieldPreset(doc, kind))}
+        >
+          <span className="recipe-colours">
+            {preset.palette.map((c) => (
+              <span key={c} style={{ backgroundColor: c }} />
+            ))}
+          </span>
+          {preset.title}
+        </button>
+      </div>
+      {axes.map((k, i) => (
+        <Slider
+          key={kind + k}
+          label={preset.labels[i]!}
+          value={f[k]}
+          unit={k === 'direction' ? '°' : '%'}
+          editor={editor}
+          min={0}
+          max={k === 'direction' ? 360 : 100}
+          set={(value) => edit(setField(doc, { [k]: value }))}
+        />
+      ))}
+      <div className="field-seed">
+        <span>Seed</span>
+        <NumberField
+          label="Field seed"
+          min={0}
+          max={4294967295}
+          value={doc.seed}
+          unit=""
+          set={(seed) => edit({ ...doc, seed })}
+        />
+        <button
+          type="button"
+          title="New seed"
+          aria-label="New seed"
+          onClick={() => edit({ ...doc, seed: crypto.getRandomValues(new Uint32Array(1))[0]! })}
+        >
+          <Shuffle size={15} />
+        </button>
+      </div>
+    </>
+  )
+}
 export function Controls({ editor, samples }: { editor: Editor; samples: () => void }) {
   const { doc, edit, selected, select } = editor
   const { kind, origin, angle, stops, mesh, softness, grain } = doc.gradient
@@ -223,8 +290,35 @@ export function Controls({ editor, samples }: { editor: Editor; samples: () => v
               {type}
             </button>
           ))}
+          {fields.map((type) => (
+            <button
+              type="button"
+              key={type}
+              aria-pressed={type === kind}
+              title={type + ' · ' + (type === 'Still' ? 'Static field' : 'Animated field')}
+              className="sample field-button"
+              onClick={() => {
+                if (type !== kind) editor.chooseField(withGradient(doc, { kind: type }))
+              }}
+            >
+              <span
+                className="sample-frame"
+                style={{
+                  backgroundImage: 'url(' + thumbs['../assets/fields/' + type + '.webp'] + ')',
+                }}
+              >
+                {type === kind && (
+                  <span className="sample-check">
+                    <Check size={12} />
+                  </span>
+                )}
+              </span>
+              {type}
+            </button>
+          ))}
         </div>
         <div className="geometry">
+          {doc.field && <FieldControls editor={editor} />}
           {kind === 'Mesh' && (
             <>
               <div className="mesh-setup">
@@ -283,7 +377,7 @@ export function Controls({ editor, samples }: { editor: Editor; samples: () => v
             </>
           )}
 
-          {kind !== 'Mesh' && kind !== 'Radial' && (
+          {!doc.field && kind !== 'Mesh' && kind !== 'Radial' && (
             <Slider
               editor={editor}
               label="Angle"
@@ -294,7 +388,8 @@ export function Controls({ editor, samples }: { editor: Editor; samples: () => v
               set={(n) => edit(withGradient(doc, { angle: n }))}
             />
           )}
-          {kind !== 'Mesh' &&
+          {!doc.field &&
+            kind !== 'Mesh' &&
             kind !== 'Linear' &&
             (['x', 'y'] as const).map((axis) => (
               <Slider

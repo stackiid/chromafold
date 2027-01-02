@@ -1,11 +1,37 @@
-import { useEffect, useReducer, useState } from 'react'
+import { useLayoutEffect, useEffect, useReducer, useState } from 'react'
 import { historyOf, reduceHistory } from './history'
-import type { Design } from './design'
+import { setField, type Design } from './design'
+import { Clock } from '../fields/clock'
 
-export function useEditor(active: boolean, initial: Design, draftStatus: string) {
+export function useEditor(active: boolean, initial: Design, draftStatus: string, motion = active) {
   const [history, dispatch] = useReducer(reduceHistory, initial, historyOf)
   const [selection, select] = useState('')
   const doc = history.present
+  const [clock] = useState(() => new Clock())
+  useLayoutEffect(() => clock.sync(doc), [clock, doc])
+  useLayoutEffect(() => {
+    const notify = () => clock.visible(motion && !document.hidden)
+    notify()
+    document.addEventListener('visibilitychange', notify)
+    return () => {
+      clock.visible(false)
+      document.removeEventListener('visibilitychange', notify)
+    }
+  }, [clock, motion])
+  function freeze() {
+    if (!doc.field) return doc
+    const frameMs = clock.pause()
+    if (frameMs === doc.field.frameMs) return doc
+    const next = setField(doc, { frameMs })
+    dispatch({ type: 'edit', next })
+    return next
+  }
+  function chooseField(next: Design) {
+    dispatch({ type: 'edit', next })
+    clock.sync(next)
+    clock.seek(next.field!.frameMs)
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) clock.play()
+  }
   const selected =
     doc.gradient.stops.find((s) => s.id === selection)?.id ?? doc.gradient.stops[1]!.id
   useEffect(() => {
@@ -29,6 +55,9 @@ export function useEditor(active: boolean, initial: Design, draftStatus: string)
   return {
     doc,
     draftStatus,
+    clock,
+    freeze,
+    chooseField,
     selected,
     select,
     edit: (next: Design) => dispatch({ type: 'edit', next }),

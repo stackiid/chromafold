@@ -134,7 +134,7 @@ function thumbnail(design: Design) {
   const scale = 400 / Math.max(design.frame.width, design.frame.height)
   renderScene({
     design,
-    time: 0,
+    time: design.field?.frameMs ?? 0,
     width: Math.round(design.frame.width * scale),
     height: Math.round(design.frame.height * scale),
   }).draw(canvas)

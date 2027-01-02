@@ -101,6 +101,18 @@ export function Sections({ section, choice, open, notes, editor, apply, samplesO
         {section === 'What’s new' && (
           <div className="news">
             <article className="glass">
+              <span className="eyebrow">Phase 06 · Atmospheric fields</span>
+              <h2>Find a frame</h2>
+              <p>
+                Explore six loops and a still composition. Choose a field and apply its named
+                preset. Pause or scrub to pick a frame before saving, sharing or exporting.
+              </p>
+              <button className="btn" type="button" onClick={() => open({})}>
+                Open Studio
+                <ArrowRight size={16} />
+              </button>
+            </article>
+            <article className="glass">
               <span className="eyebrow">Phase 05 · Local projects</span>
               <h2>Pick up where you left off</h2>
               <p>
@@ -166,8 +178,13 @@ export function ProjectNotes({ close }: { close: () => void }) {
   return (
     <Dialog title="Project notes" close={close}>
       <div className="dialog-copy">
-        <span className="eyebrow">Phase 05 of 15</span>
+        <span className="eyebrow">Phase 06 of 15</span>
         <h3>Gradient editor</h3>
+        <p>
+          Field styles keep your colours. Apply the named preset to load its palette, seed and
+          settings. The timeline spans eight seconds. Auto scales the live preview. Pause for full
+          detail. WebGL2 is required for fields.
+        </p>
         <p>
           For Mesh, drag rings to place colours and dividers to set weights. For all types, use the
           grip to reorder colours. Focus a control and use arrow keys. Hold Shift for 10% steps.

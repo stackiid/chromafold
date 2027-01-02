@@ -35,3 +35,22 @@ test('the comparison page works directly from the extracted folder without a ser
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.screenshot({ path: info.outputPath('examples.png'), fullPage: true })
 })
+
+test('all seven field downloads open in the offline review sheet', async ({ page }, info) => {
+  const network: string[] = []
+  page.on('request', (r) => {
+    if (!r.url().startsWith('file:')) network.push(r.url())
+  })
+  await page.goto(pathToFileURL(resolve('examples/fields/index.html')).href)
+  await expect(page.getByRole('heading', { name: 'Atmospheric fields' })).toBeVisible()
+  await expect(page.locator('article img')).toHaveCount(7)
+  await expect(page.locator('article a[href$=".json"]')).toHaveCount(7)
+  for (const art of await page.locator('article img').all()) {
+    await expect(art).toHaveJSProperty('naturalWidth', 1080)
+    await expect(art).toHaveJSProperty('naturalHeight', 1080)
+  }
+  await expect(page.locator('video')).toHaveAttribute('src', /flow-probe\.mp4$/)
+  expect(network).toEqual([])
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await page.screenshot({ path: info.outputPath('fields.png'), fullPage: true })
+})

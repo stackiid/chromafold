@@ -1,3 +1,4 @@
+import { Live } from '../fields/Live'
 import { Scan, ChevronDown } from 'lucide-react'
 import { type ReactNode } from 'react'
 import { frames, frameFor, moveNode, divide, type FrameMode } from './geometry'
@@ -33,10 +34,12 @@ export function Frame({
   editor,
   children,
   guides = false,
+  obscured = false,
 }: {
   editor: Editor
   children: ReactNode
   guides?: boolean
+  obscured?: boolean
 }) {
   const { doc } = editor
   const { width, height, mode } = doc.frame
@@ -52,9 +55,14 @@ export function Frame({
             }
       }
     >
-      <GradientCanvas doc={doc} dragging={editor.pending} />
+      {doc.field ? (
+        <Live editor={editor} hidden={obscured} />
+      ) : (
+        <GradientCanvas doc={doc} dragging={editor.pending} />
+      )}
       {children}
       {guides &&
+        !doc.field &&
         (doc.gradient.kind === 'Mesh' ? (
           <Anchors editor={editor} />
         ) : doc.gradient.kind !== 'Linear' ? (

@@ -1,0 +1,73 @@
+{
+  "playback": {
+    "duration": 2.000016,
+    "ended": true,
+    "frames": 48
+  },
+  "results": [
+    {
+      "kind": "Still",
+      "time": 0,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "a7448ed474e0793211ad868fb81bb261a23d12a803d680405563cddbb9c62fc7"
+    },
+    {
+      "kind": "Flow",
+      "time": 1350,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "8dbdd3117ae93216d5757acf42e647fcb58fc17fb6f6b1863ab4ce04b5ff7163"
+    },
+    {
+      "kind": "Sky",
+      "time": 1350,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "7785a8478d9c34a875ba32a04e305af13b99f31e0abe8d9fef63a6e9c1565e1f"
+    },
+    {
+      "kind": "Sunrise",
+      "time": 1350,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "621bb24a316ab43a731ef2236bb59ff44acafb73961254f3f8e9b79992527ecb"
+    },
+    {
+      "kind": "Aurora",
+      "time": 1350,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "ca9472e38392a7e82a07c9ba041e28842a4a51cf7c991962385683f97f5f4889"
+    },
+    {
+      "kind": "Retro",
+      "time": 1350,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "caefe7fe071cf94292f72d7552e37d13a5c7e8c0069b68c825e1b05f647fb50e"
+    },
+    {
+      "kind": "iOS",
+      "time": 1350,
+      "width": 1080,
+      "height": 1080,
+      "identicalPNG": true,
+      "sha256": "f95e5ed3e139a0d711248ad1312c491b780e6bee804cacd6b298d5fd99c6f08e"
+    }
+  ],
+  "simulatedVisibility": {
+    "before": 1683,
+    "during": 1683,
+    "first": 1683,
+    "next": 1699
+  },
+  "pauseAndResumeMs": 1833,
+  "errors": []
+}

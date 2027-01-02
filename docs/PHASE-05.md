@@ -1,6 +1,6 @@
 # Phase 5 review · Local projects, recovery and sharing
 
-**Chromafold 0.5.0 is ready for review.** Phase 4 was approved on 14 December 2026. The editor still has four of the [33 planned gradient types](style-matrix.csv). Phase 6 has not started. Nothing was published.
+**Chromafold 0.5.0 was approved on 14 December 2026.** This version included four of the [33 planned gradient types](style-matrix.csv). See [the Phase 6 handoff](PHASE-06.md). Nothing was published.
 
 ## Try it
 
@@ -68,5 +68,5 @@ Follow [the verification instructions](../README.md#verify-changes) to repeat th
 - [x] Save and reopen two projects, recover an edit on refresh and remove one saved copy independently.
 - [x] Open a link in a separate profile, compare the document and reject malformed or oversized payloads.
 - [x] Download and reopen a backup with browser storage blocked. Simulate quota rollback and recovery.
-- [ ] Maintainer approves Phase 5.
-- [ ] Maintainer authorizes Phase 6.
+- [x] Maintainer approves Phase 5.
+- [x] Maintainer authorizes Phase 6.

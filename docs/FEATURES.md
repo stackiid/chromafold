@@ -2,7 +2,7 @@
 
 The target is a free, browser-only tool for developers. A visitor should eventually be able to start with a preset, edit it locally and use the result in a project without signing in. The reference observations below come from the 13 December 2026 desktop review of [FeralUI Gradient Builder](https://feralui.dev/gradients). The implementation uses original assets and algorithms.
 
-**Current state** — The [Phase 5 editor](PHASE-05.md) restores a local draft and manages named snapshots with previews and attachments. It shares compressed, validated design links and supports portable backups. Four styles, a custom picker, 126 swatches, texture controls and five frame settings are available. Exports include PNG, CSS, gradient JSON and project files. See the [matrix](style-matrix.csv) for renderer status. The remaining tables describe the longer-term goals.
+**Current state** — The [Phase 6 editor](PHASE-06.md) offers 11 styles, including six animated fields and one static field. It supports a custom picker, 126 swatches, texture controls, five frame settings, local drafts, named projects, sharing and backups. Exports include PNG, CSS, gradient JSON and project files. The video sample tests encoding. See the [matrix](style-matrix.csv) for renderer status. The remaining tables describe the longer-term goals.
 
 ## Five sections
 

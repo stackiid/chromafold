@@ -22,8 +22,9 @@ export function Actions({
   }, [copied])
   async function copy() {
     try {
-      await navigator.clipboard.writeText(exportCSS(doc))
-      setCopied(doc)
+      const still = editor.freeze()
+      await navigator.clipboard.writeText(exportCSS(still))
+      setCopied(still)
     } catch {
       transfer('manual')
     }

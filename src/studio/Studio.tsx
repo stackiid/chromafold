@@ -1,3 +1,5 @@
+import { Timeline } from '../fields/Timeline'
+import { Capability } from '../fields/Live'
 import { Frame, FrameChoice, Balance } from '../editor/Frame'
 import { Actions, type Transfer } from '../editor/Actions'
 import { Rail, StopTags } from '../editor/Guides'
@@ -22,6 +24,7 @@ import { Dialog } from '../ui/Dialog'
 
 type Props = {
   editor: Editor | null
+  obscured: boolean
   toggleSamples: () => void
   transfer: (mode: Transfer) => void
   value: Appearance
@@ -45,6 +48,7 @@ function Title({ value, editor }: Pick<Props, 'value' | 'editor'>) {
 
 export function Studio({
   editor,
+  obscured,
   toggleSamples,
   transfer,
   value,
@@ -105,7 +109,7 @@ export function Studio({
         >
           {editor ? (
             <div className="stage">
-              <Frame editor={editor} guides={tags}>
+              <Frame editor={editor} guides={tags} obscured={obscured}>
                 <Title value={value} editor={editor} />
               </Frame>
             </div>
@@ -189,6 +193,10 @@ export function Studio({
               <Balance editor={editor} />
             ) : (
               <Rail editor={editor} />
+            )}
+            {editor.doc.field && <Capability editor={editor} />}
+            {editor.doc.field && editor.doc.gradient.kind !== 'Still' && (
+              <Timeline editor={editor} />
             )}
             <Actions {...{ editor, transfer }} />
           </>
@@ -297,6 +305,12 @@ export function Viewer({
           {editor?.doc.name ?? value.study.name} · {editor?.doc.gradient.kind ?? value.style.name}
         </span>
       </div>
+      {editor?.doc.field && (
+        <div className="full-timeline glass">
+          <Capability editor={editor} />
+          {editor.doc.gradient.kind !== 'Still' && <Timeline editor={editor} />}
+        </div>
+      )}
       <button
         type="button"
         className="glass-btn title-toggle"

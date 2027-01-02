@@ -2,11 +2,20 @@
 
 A free, open-source gradient editor for developers, built for static hosting.
 
-**Phase 5 of 15 · Local projects, recovery and sharing are ready for review.** Phases 1–4 are approved. Edit linear, radial, conic and mesh gradients locally. Keep named copies in the browser, download backups or share editable designs without an account.
+**Phase 6 of 15 · Atmospheric fields are ready for review.** Phases 1–5 are approved. Work with 11 gradient styles, keep named projects locally, share editable links and export stills.
 
-![Six projects in the Saved view](docs/review/phase-05/desktop-saved.png)
+![A paused Aurora field in the Chromafold editor](docs/review/phase-06/desktop-studio.png)
 
-[Phone preview](docs/review/phase-05/phone-saved.png) · [Phase 5 review](docs/PHASE-05.md) · [Feature comparison](docs/FEATURES.md) · [Implementation roadmap](docs/ROADMAP.md)
+[Phone preview](docs/review/phase-06/phone-studio.png) · [Phase 6 review](docs/PHASE-06.md) · [Feature comparison](docs/FEATURES.md) · [Implementation roadmap](docs/ROADMAP.md)
+
+## Find a frame
+
+1. Choose **Aurora** in Studio to keep your current colours. Click **North star** to try its original palette and lighting. Flow, Sky, Sunrise, Retro and iOS also loop. **Still** has a fixed composition.
+2. Press Play if reduced motion is enabled. Move the timeline to pause or change the speed from 0.1× to 3×. Change the seed to vary the pattern. **Auto** adjusts resolution while playing. For a quieter preview, try 50%.
+3. Select **1:1** or another locked frame. Pause to see the full export resolution. Save, share, copy CSS or export to capture the current frame. A reopened design starts paused. Field CSS embeds the still image.
+4. Without WebGL2, choose **Use Linear** to continue with the same colours. Linear, Radial, Conic and Mesh run without WebGL2.
+
+Open [the field samples](examples/fields/index.html) directly after extraction to try all seven PNG and JSON pairs and a [two-second motion test](docs/review/phase-06/flow-probe.mp4). The browser encoding experiment is for development. The editor's video export is scheduled for Phase 13.
 
 ## Save and share
 
@@ -23,7 +32,7 @@ A free, open-source gradient editor for developers, built for static hosting.
 3. Drag a row by its grip or focus the grip and use the arrow keys. On a ring, origin or divider, use arrows for small adjustments and hold Shift for steps of 10 percentage points. Undo with Ctrl+Z or ⌘Z and add Shift to redo.
 4. Expand **Texture** to adjust softening or grain. Use the **Fit** menu to choose a locked frame for an exact preview. Fit fills the workspace and exports a square. Choose **9:16** for 1080 × 1920.
 5. Open **Export** to check the final framing and download the files. Use **Import JSON** for a gradient-only document from this or an earlier release. Project backups also include the attached reference files.
-6. **Copy CSS** gives a native gradient for plain linear, radial and conic designs. Mesh and textured artwork use a PNG embedded in CSS to preserve the result. These declarations can be several megabytes. For smaller stylesheets, save the PNG as a separate asset and reference its URL.
+6. **Copy CSS** gives a native gradient for plain linear, radial and conic designs. Mesh, fields and textured artwork use a PNG embedded in CSS to preserve the result. These declarations can be several megabytes. For smaller stylesheets, save the PNG as a separate asset and reference its URL.
 7. **Samples** opens the six earlier studies. Choose **Back to editor** to resume your active design.
 
 For an offline comparison, open [examples/index.html](examples/index.html) directly after extraction. Compare the CSS and PNG for each of the four styles. Import [the Afterglow portrait](examples/mesh-portrait.json) in Studio to edit it.
@@ -46,7 +55,7 @@ npm run build
 npm run preview
 ```
 
-Open the URL printed by the preview server. Use HTTP to serve the compiled files because the browser loads JavaScript modules. The Phase 5 ZIP includes a ready-built `dist/` for the root path. Running the build regenerates it.
+Open the URL printed by the preview server. Use HTTP to serve the compiled files because the browser loads JavaScript modules. The Phase 6 ZIP includes a ready-built `dist/` for the root path. Running the build regenerates it.
 
 ### Check a GitHub Pages project path
 
@@ -68,19 +77,21 @@ npx playwright install chromium --only-shell
 npm run verify
 ```
 
-On a Linux machine missing browser libraries, install them with `npx playwright install --with-deps chromium --only-shell`. To use a local Chromium binary instead, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to its absolute executable path. The browser is needed only for browser tests.
+On a Linux machine missing browser libraries, install them with `npx playwright install --with-deps chromium --only-shell`. To use a local Chromium binary instead, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to its absolute executable path. The browser runs the end-to-end tests and optional motion experiments.
 
-| Command                | Result                                                                           |
-| ---------------------- | -------------------------------------------------------------------------------- |
-| `npm run format`       | Apply Prettier to source, configuration and Markdown                             |
-| `npm run format:check` | Check formatting without writing files                                           |
-| `npm run lint`         | Check typed ESLint rules, React hooks and Fast Refresh                           |
-| `npm run typecheck`    | Check strict TypeScript without emitting files                                   |
-| `npm test`             | Run Vitest once                                                                  |
-| `npm run test:watch`   | Rerun unit tests as files change                                                 |
-| `npm run check`        | Run formatting checks, lint, unit tests, type checks and a production build      |
-| `npm run test:e2e`     | Build a separate copy under a repository subpath and run Playwright on port 4177 |
-| `npm run verify`       | Run all checks including browser tests                                           |
+| Command                  | Result                                                                           |
+| ------------------------ | -------------------------------------------------------------------------------- |
+| `npm run format`         | Apply Prettier to source, configuration and Markdown                             |
+| `npm run format:check`   | Check formatting without writing files                                           |
+| `npm run lint`           | Check typed ESLint rules, React hooks and Fast Refresh                           |
+| `npm run typecheck`      | Check strict TypeScript without emitting files                                   |
+| `npm test`               | Run Vitest once                                                                  |
+| `npm run measure:fields` | Measure local frame timings and check every loop boundary                        |
+| `npm run probe:motion`   | Encode and decode a two-second Flow sample using WebCodecs                       |
+| `npm run test:watch`     | Rerun unit tests as files change                                                 |
+| `npm run check`          | Run formatting checks, lint, unit tests, type checks and a production build      |
+| `npm run test:e2e`       | Build a separate copy under a repository subpath and run Playwright on port 4177 |
+| `npm run verify`         | Run all checks including browser tests                                           |
 
 The smoke tests use `/chromafold/` by default. Set `SMOKE_BASE_PATH` to test a different path. They use `.smoke-dist/` and leave `dist/` intact. The GitHub Actions workflow runs these checks with read-only permissions. No deployment workflow is enabled.
 
@@ -92,6 +103,8 @@ The smoke tests use `/chromafold/` by default. Set `SMOKE_BASE_PATH` to test a d
 | `src/App.tsx`, `src/Sections.tsx` | Navigation, section views and project information                                  |
 | `src/editor/`                     | Versioned document, renderer, editor controls, history, file transfer and tests    |
 | `examples/`                       | Offline comparison, original gradient exports, project backups and a link fragment |
+| `src/fields/`                     | WebGL2 shaders, presets, playhead, rendering controls and capability messages      |
+| `scripts/`                        | Optional measurement and codec experiments                                         |
 | `src/projects/`                   | IndexedDB storage, project controls, backup format and sharing                     |
 | `src/studio/`                     | Canvas, inspector, sample artwork, fixed presets and tests                         |
 | `src/ui/`                         | Header, accessible dialog and theme preference                                     |

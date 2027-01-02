@@ -1,0 +1,246 @@
+.editor-kind .style-grid {
+  row-gap: 12px;
+}
+.editor-kind .field-button .sample-frame {
+  background-position: center;
+  background-size: cover;
+}
+.editor-kind .sample-frame {
+  aspect-ratio: 1.52;
+}
+.field-seed,
+.field-recipe {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+  min-height: 38px;
+  font-size: 13px;
+  font-weight: 490;
+}
+.field-seed > span,
+.field-recipe > span {
+  margin-right: auto;
+}
+.field-recipe {
+  padding: 5px 0 10px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 3px;
+}
+.recipe-colours {
+  display: flex;
+  padding-left: 4px;
+  align-items: center;
+}
+.recipe-colours span {
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--card);
+  border-radius: 50%;
+  margin-left: -4px;
+}
+.field-seed .numeric {
+  width: 117px;
+}
+.field-seed .numeric input {
+  width: 100%;
+  text-align: center;
+}
+.field-seed .numeric span {
+  display: none;
+}
+.field-seed button,
+.timeline button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+.field-seed button {
+  background: var(--wash);
+}
+.field-seed button:hover,
+.timeline .rewind-motion:hover {
+  background: var(--line);
+}
+.timeline {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 10px;
+  padding: 5px 8px 5px 6px;
+  border-radius: 32px;
+  border: 1px solid var(--rim);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 550;
+  min-width: 0;
+}
+.timeline button.play-motion {
+  background: var(--ink);
+  color: var(--paper);
+}
+.clock-time {
+  white-space: nowrap;
+  font-size: 12px;
+}
+.clock-time span {
+  color: var(--muted);
+}
+.timeline input {
+  flex: 1;
+  min-width: 20px;
+  appearance: none;
+  cursor: pointer;
+  height: 5px;
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat var(--line);
+  border-radius: 8px;
+  border-block: 13px solid transparent;
+  background-clip: padding-box;
+  box-sizing: content-box;
+  touch-action: none;
+}
+.timeline input::-webkit-slider-thumb {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--solid);
+}
+.timeline input::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--solid);
+  border-radius: 50%;
+  background: var(--ink);
+}
+.timeline label {
+  position: relative;
+  border-radius: 20px;
+  min-height: 32px;
+  background: var(--wash);
+  font-size: 12px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.timeline label select {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.timeline label:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.full-timeline {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  translate: -50% 0;
+  width: min(680px, 94vw);
+  container-type: inline-size;
+  border-radius: 30px;
+}
+.gl-problem {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+  background: var(--solid);
+  border-radius: 15px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 490;
+}
+.gl-problem span {
+  flex: 1;
+}
+.gl-problem button {
+  padding: 7px 12px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 12px;
+}
+@container (max-width:540px) {
+  .timeline {
+    gap: 7px;
+    padding: 4px 6px 4px 4px;
+  }
+  .timeline label {
+    min-height: 29px;
+    font-size: 11px;
+    padding-inline: 9px;
+  }
+  .timeline button {
+    width: 30px;
+    height: 30px;
+  }
+  .timeline .clock-time span,
+  .timeline label svg {
+    display: none;
+  }
+}
+@container (max-width:360px) {
+  .timeline {
+    gap: 6px;
+  }
+  .timeline .rewind-motion {
+    display: none;
+  }
+  .gl-problem {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+}
+@media (max-width: 959px) {
+  .editor-kind .sample-frame {
+    aspect-ratio: 1.65;
+  }
+  .editor-kind .style-grid {
+    row-gap: 10px;
+  }
+}
+@media (max-height: 700px) and (orientation: portrait) {
+  .shell .studio:has(.timeline):not(.closed) {
+    grid-template-rows: minmax(0, 1fr) 31dvh;
+  }
+  .workspace:has(.timeline) {
+    gap: 4px;
+  }
+  .editor-kind .sample-frame {
+    aspect-ratio: 1.8;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .workspace:has(.timeline) {
+    gap: 4px;
+  }
+  .timeline {
+    padding-block: 1px;
+  }
+  .timeline button {
+    width: 29px;
+    height: 29px;
+  }
+  .gl-problem {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+}
+
+.full-timeline:empty {
+  display: none;
+}

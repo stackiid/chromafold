@@ -6,6 +6,7 @@ import './styles/responsive.css'
 import './styles/editor.css'
 import './styles/mesh.css'
 import './styles/projects.css'
+import './styles/fields.css'
 import { Workspace } from './projects/workspace'
 
 const root = document.getElementById('root')

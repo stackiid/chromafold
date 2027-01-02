@@ -1,13 +1,22 @@
+import {
+  isField,
+  defaults,
+  loopMs,
+  recipes,
+  type Field,
+  type FieldSettings,
+} from '../fields/settings'
 import { frameFor, frames, nodesFor, type Node, type FrameMode } from './geometry'
 import { colourways, type Study } from '../studio/samples'
 
 export const kinds = ['Linear', 'Radial', 'Conic', 'Mesh'] as const
-export type Kind = (typeof kinds)[number]
+export type Kind = (typeof kinds)[number] | Field
 export type Stop = { id: string; colour: string; position: number }
 export type Point = { x: number; y: number }
 type LayerRef = { type: 'gradient'; ref: string }
 export type Design = {
-  version: 2
+  version: 2 | 3
+  field?: FieldSettings
   id: string
   name: string
   seed: number
@@ -67,7 +76,28 @@ export function withGradient(doc: Design, patch: Partial<Omit<Design['gradient']
   const gradient = { ...doc.gradient, ...patch }
   if (gradient.mesh.length !== gradient.stops.length)
     gradient.mesh = nodesFor(gradient.stops.length)
-  return { ...doc, gradient }
+  if (isField(gradient.kind)) {
+    const field =
+      doc.field && doc.gradient.kind === gradient.kind ? doc.field : defaults(gradient.kind)
+    return { ...doc, gradient, version: 3, field }
+  }
+  const result: Design = { ...doc, gradient, version: 2 }
+  delete result.field
+  return result
+}
+
+export function fieldPreset(doc: Design, kind: Field): Design {
+  const recipe = recipes[kind]
+  const base = createDesign(doc.id, recipe.seed)
+  const stops = base.gradient.stops.map((s, i) => ({ ...s, colour: recipe.palette[i]! }))
+  return withGradient(
+    { ...base, name: recipe.title, frame: doc.frame },
+    { kind, stops, grain: recipe.grain },
+  )
+}
+export function setField(doc: Design, patch: Partial<FieldSettings>): Design {
+  if (!doc.field) throw new Error('No active field.')
+  return { ...doc, field: { ...doc.field, ...patch } }
 }
 
 export function applyPalette(doc: Design, study: Study): Design {
@@ -205,9 +235,11 @@ export function parseDesign(text: string): Design {
   } catch {
     throw new Error('Invalid JSON. Choose a Chromafold design file.')
   }
-  record(data, 'version id name seed frame layers gradient')
-  if (data.version !== 1 && data.version !== 2)
-    throw new Error('Choose a Chromafold version 1 or 2 design.')
+  const animated =
+    typeof data === 'object' && data !== null && 'version' in data && data.version === 3
+  record(data, 'version id name seed frame layers gradient' + (animated ? ' field' : ''))
+  if (data.version !== 1 && data.version !== 2 && data.version !== 3)
+    throw new Error('Choose a Chromafold version 1, 2 or 3 design.')
   if (
     !isId(data.id) ||
     typeof data.name !== 'string' ||
@@ -242,7 +274,9 @@ export function parseDesign(text: string): Design {
     throw new Error('Invalid gradient reference.')
   record(g.origin, 'x y')
   if (
-    !kinds.some((k) => k === g.kind) ||
+    (animated
+      ? typeof g.kind !== 'string' || !isField(g.kind)
+      : !kinds.some((k) => k === g.kind)) ||
     typeof g.angle !== 'number' ||
     !Number.isInteger(g.angle) ||
     g.angle < 0 ||
@@ -296,6 +330,22 @@ export function parseDesign(text: string): Design {
     total += node.weight
   }
   if (total !== 100) throw new Error('Mesh weights must total 100%.')
+  if (animated) {
+    const f = data.field
+    record(f, 'frameMs speed scale bend detail direction')
+    const bounded = (v: unknown, min: number, max: number) =>
+      typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max
+    if (
+      !level(f.scale) ||
+      !level(f.bend) ||
+      !level(f.detail) ||
+      !bounded(f.direction, 0, 360) ||
+      !bounded(f.speed, 10, 300) ||
+      !bounded(f.frameMs, 0, loopMs - 1) ||
+      (g.kind === 'Still' && (f.frameMs !== 0 || f.speed !== 100))
+    )
+      throw new Error('Invalid field controls or timeline.')
+  }
   return data as Design
 }
 
@@ -308,12 +358,22 @@ export function designJSON(doc: Design) {
 export function artworkKey(doc: Design) {
   const { kind, origin, angle, stops, mesh, grain, softness } = doc.gradient
   return JSON.stringify([
-    'chromafold-v2',
+    doc.field ? 'chromafold-v3' : 'chromafold-v2',
+    doc.field
+      ? [
+          doc.field.scale,
+          doc.field.bend,
+          doc.field.detail,
+          doc.field.direction,
+          doc.field.frameMs,
+          doc.field.speed,
+        ]
+      : null,
     doc.frame.mode,
     kind,
     softness,
     grain,
-    grain ? doc.seed : null,
+    grain || doc.field ? doc.seed : null,
     kind === 'Radial' || kind === 'Conic' ? [origin.x, origin.y] : null,
     kind === 'Linear' || kind === 'Conic' ? angle % 360 : null,
     stops.map((s, i) => {

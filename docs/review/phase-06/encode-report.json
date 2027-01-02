@@ -1,0 +1,23 @@
+{
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+  "style": "Flow",
+  "seed": 2319,
+  "config": {
+    "codec": "avc1.42E01E",
+    "width": 384,
+    "height": 216,
+    "framerate": 24,
+    "bitrate": 800000,
+    "avc": {
+      "format": "annexb"
+    },
+    "latencyMode": "realtime"
+  },
+  "encoded": 48,
+  "decoded": 48,
+  "bytes": 200208,
+  "firstUs": 0,
+  "lastUs": 1958333,
+  "keyframes": 2,
+  "errors": []
+}

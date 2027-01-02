@@ -65,6 +65,7 @@ export function ExportDialog({
           </div>
           <div>
             <h3>{doc.gradient.kind} gradient</h3>
+            {doc.field && <p>Still frame · {(doc.field.frameMs / 1000).toFixed(3)} s</p>}
             <p>
               {width} × {height} px · PNG
             </p>
@@ -74,7 +75,12 @@ export function ExportDialog({
             </p>
           </div>
         </div>
-        <button className="btn btn-dark" type="button" onClick={() => void png()} disabled={busy}>
+        <button
+          className="btn btn-dark"
+          type="button"
+          onClick={() => void png()}
+          disabled={busy || (!!doc.field && !css)}
+        >
           <Download size={17} />
           {busy ? 'Preparing PNG…' : 'Download PNG'}
         </button>
@@ -111,7 +117,11 @@ export function ExportDialog({
             )}
           </>
         ) : (
-          <p role="alert">Could not generate CSS. Try downloading the PNG.</p>
+          <p role="alert">
+            {doc.field
+              ? 'WebGL2 is unavailable. Keep this design as JSON or a project backup.'
+              : 'Could not generate CSS. Try downloading the PNG.'}
+          </p>
         )}
         <button
           type="button"

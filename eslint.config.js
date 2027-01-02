@@ -9,6 +9,10 @@ export default defineConfig(
   globalIgnores(['dist/', '.smoke-dist/', 'coverage/', 'test-results/', 'playwright-report/']),
   js.configs.recommended,
   {
+    files: ['scripts/*.mjs'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
+  },
+  {
     files: ['**/*.{ts,tsx}'],
     extends: [tseslint.configs.recommendedTypeChecked],
     languageOptions: {
