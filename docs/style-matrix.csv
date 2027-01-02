@@ -3,8 +3,8 @@ Fields,Flow,"Colour positions, scale, distortion, swirl and speed",Warp weighted
 Fields,Sky,"Cloud scale, warp, wind, speed and direction",Move several noise layers at different speeds. Test the loop boundary with a fixed wind angle.,6,Implemented - approved
 Fields,Sunrise,"Paint blending, angle, curvature, brush texture and grain","Bend gradient bands, then apply seeded irregularities and grain. Keep edge detail stable on resize.",6,Implemented - approved
 Fields,Aurora,"Light scale, folds, drift, speed and direction",Blend luminous ribbons in a fragment shader. Check for clipping in highlights.,6,Implemented - approved
-Fields,Silk,"Static or moving folds, depth, gathering, lighting and weave",Generate a height field and use its normals for lighting. Test the still frame against paused motion.,8,Implemented - review pending
-Fields,Watercolors,"Wetness, pigments, dry edges, paper texture, layers and seed",Combine noise masks and edge darkening. Reopening a saved seed should reproduce the wash.,8,Implemented - review pending
+Fields,Silk,"Static or moving folds, depth, gathering, lighting and weave",Generate a height field and use its normals for lighting. Test the still frame against paused motion.,8,Implemented - approved
+Fields,Watercolors,"Wetness, pigments, dry edges, paper texture, layers and seed",Combine noise masks and edge darkening. Reopening a saved seed should reproduce the wash.,8,Implemented - approved
 Fields,Mesh,"Editable anchors, colour balance, shuffle and reset",Start with smooth weighted interpolation. Test that dragging an anchor moves its colour at all frame sizes.,4,Implemented - approved
 Fields,Still,"Composition, mixing, rotation, grain and wave displacement",Use a deterministic coordinate transform. A saved still must remain stable after reload.,6,Implemented - approved
 Fields,Retro,Preset colours and motion speed,Animate soft colour masks with a fixed grain texture. Check the pause state.,6,Implemented - approved
@@ -13,11 +13,11 @@ Strips,Linear,Editable stops and colour balance,Generate the same sorted stops f
 Strips,Stripes,"Angle, softness, waves and speed",Use repeating bands in rotated coordinates. Check that motion wraps without jumps.,7,Implemented - approved
 Strips,Bars,"Count, spacing, envelope and animation",Create reusable SVG shapes and evaluate the envelope for each bar. Check gaps and overlap.,7,Implemented - approved
 Strips,Columns,"Column count, envelope, spacing and speed",Reuse the bar layout with a vertical axis. Verify that the frame edges stay filled.,7,Implemented - approved
-Strips,Prism,"Shapes, direction, motion, dimensions, strips and blending","Start from reusable geometry, then add blending. Inspect seams in both preview and SVG.",8,Implemented - review pending
+Strips,Prism,"Shapes, direction, motion, dimensions, strips and blending","Start from reusable geometry, then add blending. Inspect seams in both preview and SVG.",8,Implemented - approved
 Strips,Waves,Wave presets and colour editing,Layer Bézier paths with gradient fills. Check for gaps at wide aspect ratios.,7,Implemented - approved
-Strips,Lines,"Layer order, curls, thickness, taper, shading and tube text",Sample paths into tapered strips with shading. Test occlusion after reordering.,8,Implemented - review pending
-Objects,Glow,"Stacked shapes, lighting, size, position and rotation",Composite independent shape masks with blurred edges. Confirm that restacking changes overlap.,8,Implemented - review pending
-Objects,Glassy,"Tile shape and count, frost, refraction, lens and speed",Sample a distorted background per tile. Check edges with high refraction.,8,Implemented - review pending
+Strips,Lines,"Layer order, curls, thickness, taper, shading and tube text",Sample paths into tapered strips with shading. Test occlusion after reordering.,8,Implemented - approved
+Objects,Glow,"Stacked shapes, lighting, size, position and rotation",Composite independent shape masks with blurred edges. Confirm that restacking changes overlap.,8,Implemented - approved
+Objects,Glassy,"Tile shape and count, frost, refraction, lens and speed",Sample a distorted background per tile. Check edges with high refraction.,8,Implemented - approved
 Objects,Rings,"Ripple count, melt, glow, sweep and origin",Start with concentric SVG paths. Test that a moved origin survives export.,7,Implemented - approved
 Objects,Pixel,"Style, blocks, steps, weave and speed",Quantize coordinates to a grid. Make cell count independent of render resolution.,7,Implemented - approved
 Objects,Blocks,"Stack dimensions, steps, zoom, position, direction and focus",Render nested shapes around a focal point. Check near-zero and maximum zoom.,7,Implemented - approved
@@ -25,10 +25,10 @@ Objects,Beehive,Honeycomb style and cell size,Tile staggered hexagons. Check tha
 Objects,Balls,Ball style and number across,Use radial shading in a grid of circles. Preserve circular proportions in portrait.,7,Implemented - approved
 Objects,Radial,Radial palettes and colour controls,Use native Canvas and CSS radial gradients. Test the centre and edge on a non-square frame.,3,Implemented - approved
 Objects,Conic,Angular palettes and colour controls,Use a conic gradient and handle the wrap at 360 degrees. Check the seam.,3,Implemented - approved
-Scenes,Forms,"Silhouettes, colourways, background, transforms, distortions and object blur",Create original SVG masks. Apply effects to foreground and backdrop independently.,9,Planned
-Scenes,Glint,Sparkle density and presets,Distribute seeded particles over a gradient. Verify that export preserves their positions.,9,Planned
-Scenes,Mist,"Mountain ranges, sky, peaks, fog, sun and drift",Layer procedural ridgelines and fog. Keep depth order consistent in motion.,9,Planned
-Scenes,Skyline,Skyline presets and colour editing,Generate original horizon silhouettes and gradients. Check portrait and landscape crops.,9,Planned
-Pro,Rang,"Form, scale, tip, softness, lighting, background and grain","If needed, design an independent light-and-mask effect. Use your own form geometry and presets.",9,Planned
-Pro,Melt,"Band geometry, seams, colour controls and motion direction",Create an original moving band renderer. Rendering can run locally. Payment verification needs a service.,9,Planned
-Pro,Kasane,"Blended paint layers, tilt, grain, glow and vividness",Use new paint textures and an original layering model. Check grain at both preview and export sizes.,9,Planned
+Scenes,Forms,"Silhouettes, colourways, background, transforms, distortions and object blur",Use original distance masks and independent object blur and backdrop settings.,9,Implemented - review pending
+Scenes,Glint,Sparkle density and presets,Distribute seeded particles over a gradient. Verify that export preserves their positions.,9,Implemented - review pending
+Scenes,Mist,"Mountain ranges, sky, peaks, fog, sun and drift",Layer procedural ridgelines and fog. Keep depth order consistent in motion.,9,Implemented - review pending
+Scenes,Skyline,Skyline presets and colour editing,Generate original horizon silhouettes and gradients. Check portrait and landscape crops.,9,Implemented - review pending
+Pro,Rang,"Form, scale, tip, softness, lighting, background and grain","Beacon uses four original apertures with tapered reflected light.",9,Implemented - review pending
+Pro,Melt,"Band geometry, seams, colour controls and motion direction",Slipstream creates free directional bands from an animated stream function.,9,Implemented - review pending
+Pro,Kasane,"Blended paint layers, tilt, grain, glow and vividness",Impasto layers free procedural paint strokes with canvas grain and bristle texture.,9,Implemented - review pending

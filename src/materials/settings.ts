@@ -3,8 +3,16 @@ import { loopMs } from '../fields/settings'
 
 export const materials = ['Silk', 'Watercolors', 'Prism', 'Lines', 'Glow', 'Glassy'] as const
 export type Material = (typeof materials)[number]
-export function isMaterial(k: string): k is Material {
-  return materials.some((s) => s === k)
+export const scenes = ['Forms', 'Glint', 'Mist', 'Skyline'] as const
+export const originals = ['Beacon', 'Slipstream', 'Impasto'] as const
+export const landscapes = [...scenes, ...originals] as const
+export type SceneKind = (typeof landscapes)[number]
+export type SurfaceKind = Material | SceneKind
+export function isScene(k: string): k is SceneKind {
+  return landscapes.some((s) => s === k)
+}
+export function isSurface(k: string): k is SurfaceKind {
+  return isScene(k) || materials.some((s) => s === k)
 }
 export function usesGPU(doc: Design) {
   return !!doc.field || (!!doc.material && doc.gradient.kind !== 'Prism')
@@ -51,7 +59,118 @@ const choice = (key: string, label: string, n: number, options: string[]): Contr
   ...knob(key, label, n, 0, options.length - 1, ''),
   options,
 })
-export const recipes: Record<Material, Recipe> = {
+export const recipes: Record<SurfaceKind, Recipe> = {
+  Forms: {
+    title: 'Petal press',
+    seed: 5147,
+    moving: false,
+    palette: ['#231047', '#8B34D9', '#FD604D', '#FFE2A0'],
+    controls: [
+      choice('form', 'Silhouette', 0, ['Petals', 'Star', 'Clover', 'Orbit']),
+      knob('scale', 'Scale', 62),
+      angle('rotation', 'Rotation', 22),
+      knob('twist', 'Distortion', 53),
+      knob('blur', 'Object blur', 8),
+      knob('paper', 'Backdrop', 83),
+      knob('offset', 'Offset', 50),
+      knob('copies', 'Layers', 5, 1, 8, ''),
+    ],
+  },
+  Glint: {
+    title: 'Wish dust',
+    seed: 817,
+    moving: true,
+    palette: ['#060922', '#2934AE', '#C371FF', '#FFE7B6'],
+    controls: [
+      knob('density', 'Density', 48),
+      knob('size', 'Star size', 52),
+      knob('bloom', 'Bloom', 58),
+      knob('pulse', 'Twinkle', 74),
+      angle('tilt', 'Ray angle', 15),
+      knob('veil', 'Nebula', 63),
+      choice('rays', 'Star shape', 0, ['Cross', 'Diamond', 'Flare']),
+    ],
+  },
+  Mist: {
+    title: 'Peach valley',
+    seed: 2941,
+    moving: true,
+    palette: ['#141A43', '#57599E', '#F48279', '#FFE2A1'],
+    controls: [
+      knob('peaks', 'Peak height', 56),
+      knob('fog', 'Fog', 60),
+      knob('sun', 'Sun size', 58),
+      knob('sunX', 'Sun position', 64, 8, 92),
+      knob('layers', 'Ranges', 6, 2, 8, ''),
+      knob('sky', 'Sky light', 69),
+      knob('drift', 'Drift', 48),
+      knob('rugged', 'Roughness', 62),
+    ],
+  },
+  Skyline: {
+    title: 'Blue hour city',
+    seed: 3549,
+    moving: false,
+    palette: ['#090E31', '#4F46AD', '#FC6194', '#FFCB74'],
+    controls: [
+      knob('height', 'Tower height', 56),
+      knob('count', 'Buildings', 17, 6, 34, ''),
+      knob('lights', 'Windows', 56),
+      knob('horizon', 'Horizon', 70, 55, 85),
+      knob('sun', 'Sun size', 49),
+      knob('water', 'Reflection', 78),
+      choice('roofs', 'Roofs', 0, ['Mixed', 'Flat', 'Spire']),
+      knob('haze', 'Haze', 51),
+    ],
+  },
+  Beacon: {
+    title: 'Threshold',
+    seed: 5103,
+    moving: true,
+    palette: ['#0E071C', '#5514BE', '#FD5369', '#FFF3B6'],
+    controls: [
+      choice('mask', 'Aperture', 0, ['Arch', 'Diamond', 'Circle', 'Door']),
+      knob('size', 'Scale', 57),
+      knob('tip', 'Taper', 67),
+      knob('soft', 'Feather', 34),
+      knob('power', 'Radiance', 71),
+      knob('background', 'Backdrop', 42),
+      knob('grain', 'Dust', 37),
+      angle('angle', 'Rotation', 0),
+    ],
+  },
+  Slipstream: {
+    title: 'Tidal silk',
+    seed: 1188,
+    moving: true,
+    palette: ['#0B1653', '#116DE9', '#00D5BA', '#FFF0B0'],
+    controls: [
+      knob('count', 'Bands', 9, 3, 24, ''),
+      knob('curl', 'Bend', 61),
+      knob('seam', 'Seam', 44),
+      knob('flow', 'Flow', 53),
+      angle('tilt', 'Angle', 329),
+      choice('direction', 'Direction', 0, ['Forward', 'Reverse']),
+      knob('contrast', 'Contrast', 62),
+    ],
+  },
+  Impasto: {
+    title: 'Citrus grove',
+    seed: 681,
+    moving: false,
+    palette: ['#042B37', '#058472', '#FF593E', '#FFCD53'],
+    controls: [
+      knob('layers', 'Strokes', 11, 3, 18, ''),
+      angle('tilt', 'Tilt', 318),
+      knob('rough', 'Bristles', 68),
+      knob('glow', 'Glow', 48),
+      knob('vivid', 'Vividness', 79),
+      knob('tooth', 'Canvas grain', 55),
+      knob('spread', 'Width', 56),
+      knob('opacity', 'Pigment', 79),
+    ],
+  },
+
   Silk: {
     title: 'Mulberry',
     seed: 907,
@@ -174,7 +293,7 @@ export function extraLayer(k: string, layers: Layer[]) {
   const source = k === 'Lines' ? paths : shapes
   return source.find((item) => layers.every((row) => row.id !== item.id))
 }
-export function surfaceDefaults(k: Material): Surface {
+export function surfaceDefaults(k: SurfaceKind): Surface {
   return {
     frameMs: 0,
     speed: 100,
@@ -212,7 +331,7 @@ function exact(value: unknown, keys: string[]): value is Record<string, unknown>
 function whole(n: unknown, min = 0, max = 100): n is number {
   return typeof n === 'number' && Number.isInteger(n) && n >= min && n <= max
 }
-function validLayer(kind: Material, row: unknown): row is Layer {
+function validLayer(kind: SurfaceKind, row: unknown): row is Layer {
   const stroke = kind === 'Lines'
   if (
     !exact(row, [
@@ -245,7 +364,7 @@ function validLayer(kind: Material, row: unknown): row is Layer {
   )
 }
 export function validSurface(kind: string, data: unknown): data is Surface {
-  if (!isMaterial(kind) || !exact(data, ['frameMs', 'speed', 'values', 'layers'])) return false
+  if (!isSurface(kind) || !exact(data, ['frameMs', 'speed', 'values', 'layers'])) return false
   const { values, frameMs, speed, layers } = data
   const { controls, moving } = recipes[kind]
   if (
@@ -274,7 +393,7 @@ export function validSurface(kind: string, data: unknown): data is Surface {
 export function materialKey(doc: Design) {
   const k = doc.gradient.kind,
     m = doc.material
-  if (!m || !isMaterial(k)) return null
+  if (!m || !isSurface(k)) return null
   return [
     m.frameMs,
     m.speed,

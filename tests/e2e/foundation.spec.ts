@@ -23,7 +23,7 @@ test('loads all production assets under the configured path and survives refresh
     await expect(page.getByRole('img', { name: /Afterglow Linear/ })).toBeVisible()
     await expect(
       page.getByRole('group', { name: 'Gradient types' }).getByRole('button'),
-    ).toHaveCount(26)
+    ).toHaveCount(33)
     await expect(page).toHaveURL(baseURL)
     const state = await page.evaluate(async () => {
       await document.fonts.ready

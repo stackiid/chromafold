@@ -1,0 +1,72 @@
+{
+  "version": 2,
+  "id": "cf-1y7oggg-gsf5sk",
+  "name": "Conic study",
+  "seed": 3544769323,
+  "frame": {
+    "mode": "1:1",
+    "width": 1080,
+    "height": 1080
+  },
+  "layers": [
+    {
+      "type": "gradient",
+      "ref": "paint"
+    }
+  ],
+  "gradient": {
+    "id": "paint",
+    "kind": "Conic",
+    "angle": 266,
+    "mesh": [
+      {
+        "x": 0.2,
+        "y": 0.22,
+        "weight": 25
+      },
+      {
+        "x": 0.8,
+        "y": 0.24,
+        "weight": 25
+      },
+      {
+        "x": 0.33,
+        "y": 0.63,
+        "weight": 25
+      },
+      {
+        "x": 0.72,
+        "y": 0.81,
+        "weight": 25
+      }
+    ],
+    "softness": 0,
+    "grain": 0,
+    "origin": {
+      "x": 0.48,
+      "y": 0.46
+    },
+    "stops": [
+      {
+        "id": "stop-1",
+        "colour": "#FFC766",
+        "position": 0
+      },
+      {
+        "id": "stop-2",
+        "colour": "#FF4288",
+        "position": 0.34
+      },
+      {
+        "id": "stop-3",
+        "colour": "#4F3DC5",
+        "position": 0.68
+      },
+      {
+        "id": "stop-4",
+        "colour": "#61E5F6",
+        "position": 1
+      }
+    ]
+  }
+}

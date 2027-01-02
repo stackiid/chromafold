@@ -1,0 +1,82 @@
+{
+  "version": 4,
+  "id": "cf-m450mr-mcuv7",
+  "name": "Beehive study",
+  "seed": 4103187570,
+  "frame": {
+    "mode": "1:1",
+    "width": 1080,
+    "height": 1080
+  },
+  "layers": [
+    {
+      "type": "gradient",
+      "ref": "paint"
+    }
+  ],
+  "gradient": {
+    "id": "paint",
+    "kind": "Beehive",
+    "angle": 137,
+    "mesh": [
+      {
+        "x": 0.2,
+        "y": 0.22,
+        "weight": 25
+      },
+      {
+        "x": 0.8,
+        "y": 0.24,
+        "weight": 25
+      },
+      {
+        "x": 0.33,
+        "y": 0.63,
+        "weight": 25
+      },
+      {
+        "x": 0.72,
+        "y": 0.81,
+        "weight": 25
+      }
+    ],
+    "softness": 0,
+    "grain": 0,
+    "origin": {
+      "x": 0.48,
+      "y": 0.46
+    },
+    "stops": [
+      {
+        "id": "stop-1",
+        "colour": "#271838",
+        "position": 0
+      },
+      {
+        "id": "stop-2",
+        "colour": "#993151",
+        "position": 0.34
+      },
+      {
+        "id": "stop-3",
+        "colour": "#F27736",
+        "position": 0.68
+      },
+      {
+        "id": "stop-4",
+        "colour": "#FFE99C",
+        "position": 1
+      }
+    ]
+  },
+  "pattern": {
+    "frameMs": 0,
+    "speed": 100,
+    "values": {
+      "size": 31,
+      "spacing": 6,
+      "mode": 0,
+      "contrast": 58
+    }
+  }
+}

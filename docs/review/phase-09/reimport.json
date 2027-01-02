@@ -1,0 +1,145 @@
+{
+  "reports": [
+    {
+      "kind": "Linear",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Radial",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Conic",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Mesh",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Flow",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Sky",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Sunrise",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Aurora",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Still",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Retro",
+      "identicalPNG": true
+    },
+    {
+      "kind": "iOS",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Stripes",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Bars",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Columns",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Waves",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Rings",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Pixel",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Blocks",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Beehive",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Balls",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Silk",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Watercolors",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Prism",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Lines",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Glow",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Glassy",
+      "identicalPNG": true
+    },
+    {
+      "kind": "Forms",
+      "identicalPNG": true,
+      "shareMatches": true
+    },
+    {
+      "kind": "Glint",
+      "identicalPNG": true,
+      "shareMatches": true
+    },
+    {
+      "kind": "Mist",
+      "identicalPNG": true,
+      "shareMatches": true
+    },
+    {
+      "kind": "Skyline",
+      "identicalPNG": true,
+      "shareMatches": true
+    },
+    {
+      "kind": "Beacon",
+      "identicalPNG": true,
+      "shareMatches": true
+    },
+    {
+      "kind": "Slipstream",
+      "identicalPNG": true,
+      "shareMatches": true
+    },
+    {
+      "kind": "Impasto",
+      "identicalPNG": true,
+      "shareMatches": true
+    }
+  ],
+  "externalOrigins": [],
+  "errors": []
+}

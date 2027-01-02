@@ -2,7 +2,7 @@
 
 The target is a free, browser-only tool for developers. A visitor should eventually be able to start with a preset, edit it locally and use the result in a project without signing in. The reference observations below come from the 13 December 2026 desktop review of [FeralUI Gradient Builder](https://feralui.dev/gradients). The implementation uses original assets and algorithms.
 
-**Current state** — The [Phase 8 editor](PHASE-08.md) offers 26 styles. Six materials add controls for folds, pigment, facets, curves, glow and glass. Nine patterns and Prism support editable SVG downloads. Six patterns, six fields and three materials support live motion. The editor also provides 126 swatches, a colour picker, texture controls, five frames, local drafts, projects, sharing, backups and PNG, CSS and JSON export. Video remains a development experiment. See the [matrix](style-matrix.csv) for individual styles. The remaining tables describe longer-term goals.
+**Current state** — The [Phase 9 editor](PHASE-09.md) offers 33 free styles across Basic, Fields, Patterns, Materials, Scenes and Originals. Popular selects nine of the same styles. The [coverage table](catalogue-coverage.csv) lists every preset, available output, tested change and fidelity note. Nineteen styles animate. Ten offer editable SVG stills. All offer PNG, CSS and editable JSON. Studio includes 126 swatches, a picker, five frames, local projects, backups and share links. The remaining sections describe the longer-term comparison targets.
 
 ## Five sections
 
@@ -31,7 +31,7 @@ The target is a free, browser-only tool for developers. A visitor should eventua
 
 ## Style inventory
 
-The [comparison matrix](style-matrix.csv) records all 33 unique targets from the reference picker with their controls, proposed implementation approach, phase and status. Popular is a shortcut collection. Working reference labels do not determine final names. Each target should eventually support at least one original preset, a meaningful control, restoration and a verified still export.
+The [comparison matrix](style-matrix.csv) records all 33 unique targets from the reference picker with their controls, proposed implementation approach, phase and status. Popular is a shortcut collection. Working reference labels do not determine final names. Each target now has an original preset, a tested control change and a verified still export after saving and reopening. The three free alternatives are Beacon, Slipstream and Impasto.
 
 | Reference family           | Distinct targets | Planned work |
 | -------------------------- | ---------------: | ------------ |

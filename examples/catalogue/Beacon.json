@@ -1,0 +1,87 @@
+{
+  "version": 5,
+  "id": "cf-qdxozo-1gvwc75",
+  "name": "Beacon study",
+  "seed": 5103,
+  "frame": {
+    "mode": "1:1",
+    "width": 1080,
+    "height": 1080
+  },
+  "layers": [
+    {
+      "type": "gradient",
+      "ref": "paint"
+    }
+  ],
+  "gradient": {
+    "id": "paint",
+    "kind": "Beacon",
+    "angle": 137,
+    "mesh": [
+      {
+        "x": 0.2,
+        "y": 0.22,
+        "weight": 25
+      },
+      {
+        "x": 0.8,
+        "y": 0.24,
+        "weight": 25
+      },
+      {
+        "x": 0.33,
+        "y": 0.63,
+        "weight": 25
+      },
+      {
+        "x": 0.72,
+        "y": 0.81,
+        "weight": 25
+      }
+    ],
+    "softness": 0,
+    "grain": 0,
+    "origin": {
+      "x": 0.48,
+      "y": 0.46
+    },
+    "stops": [
+      {
+        "id": "stop-1",
+        "colour": "#0E071C",
+        "position": 0
+      },
+      {
+        "id": "stop-2",
+        "colour": "#5514BE",
+        "position": 0.34
+      },
+      {
+        "id": "stop-3",
+        "colour": "#FD5369",
+        "position": 0.68
+      },
+      {
+        "id": "stop-4",
+        "colour": "#FFF3B6",
+        "position": 1
+      }
+    ]
+  },
+  "material": {
+    "frameMs": 0,
+    "speed": 100,
+    "values": {
+      "mask": 0,
+      "size": 31,
+      "tip": 67,
+      "soft": 34,
+      "power": 71,
+      "background": 42,
+      "grain": 37,
+      "angle": 0
+    },
+    "layers": []
+  }
+}

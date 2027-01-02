@@ -2,11 +2,20 @@
 
 A free, open-source gradient editor for developers, built for static hosting.
 
-**Phase 8 of 15 · Materials are ready for review.** Phases 1–7 are approved. Edit 26 gradient styles, save local projects, share editable links and download your work.
+**Phase 9 of 15 · All 33 styles are ready for review.** Phases 1–8 are approved. Edit gradients, save local projects, share links and export designs without an account or payment.
 
-![Chromafold Studio showing the Mulberry silk preset](docs/review/phase-08/desktop-studio.png)
+![Chromafold Studio showing Peach valley in Mist](docs/review/phase-09/desktop-studio.png)
 
-[Phone preview](docs/review/phase-08/phone-studio.png) · [Phase 8 review](docs/PHASE-08.md) · [Feature comparison](docs/FEATURES.md) · [Implementation roadmap](docs/ROADMAP.md)
+[Phone preview](docs/review/phase-09/phone-studio.png) · [Phase 9 review](docs/PHASE-09.md) · [Feature comparison](docs/FEATURES.md) · [Implementation roadmap](docs/ROADMAP.md)
+
+## Try the catalogue
+
+[Browse all 33 styles offline](examples/catalogue/index.html) after extraction. Switch between square and wide presets, inspect each control change and download the edited PNG or JSON. [View the complete verification matrix](docs/catalogue-coverage.csv).
+
+1. [Start Studio](#start-locally) and choose **Scenes → Mist → Peach valley**. Try Peak height and Fog. Edit Scene seed and press Enter to vary the mountains. Use **Glint** for a sparkle field, **Forms** for cutouts or **Skyline** for a waterfront.
+2. Open **Originals** for **Beacon**, **Slipstream** and **Impasto**. Choose a style to keep your colours. Apply the named preset to reset its settings and load its palette. A locked frame preserves its ratio across styles.
+3. Select **All** to see the 33 renderers in a scrollable grid. **Popular** links to nine of them. **Surprise** picks a different preset and respects WebGL2 availability. Undo restores the previous artwork.
+4. All styles support PNG, CSS and editable JSON. A plain linear, radial or conic design produces native CSS. Other styles and textured gradients embed a still PNG. Ten styles also offer SVG. Fields, Scenes, Originals and five Materials require WebGL2. The 14 remaining styles use Canvas 2D.
 
 ## Explore the six materials
 
@@ -73,7 +82,7 @@ npm run build
 npm run preview
 ```
 
-Open the URL printed by the preview server. Use HTTP to serve the compiled files because the browser loads JavaScript modules. The Phase 8 ZIP includes a ready-built `dist/` for the root path. Running the build regenerates it.
+Open the URL printed by the preview server. Use HTTP to serve the compiled files because the browser loads JavaScript modules. The Phase 9 ZIP includes a ready-built `dist/` for the root path. Running the build regenerates it.
 
 ### Check a GitHub Pages project path
 
@@ -97,19 +106,20 @@ npm run verify
 
 On a Linux machine missing browser libraries, install them with `npx playwright install --with-deps chromium --only-shell`. To use a local Chromium binary instead, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to its absolute executable path. The browser runs the end-to-end tests and optional motion experiments.
 
-| Command                  | Result                                                                           |
-| ------------------------ | -------------------------------------------------------------------------------- |
-| `npm run format`         | Apply Prettier to source, configuration and Markdown                             |
-| `npm run format:check`   | Check formatting without writing files                                           |
-| `npm run lint`           | Check typed ESLint rules, React hooks and Fast Refresh                           |
-| `npm run typecheck`      | Check strict TypeScript without emitting files                                   |
-| `npm test`               | Run Vitest once                                                                  |
-| `npm run measure:fields` | Measure local frame timings and check every loop boundary                        |
-| `npm run probe:motion`   | Encode and decode a two-second Flow sample using WebCodecs                       |
-| `npm run test:watch`     | Rerun unit tests as files change                                                 |
-| `npm run check`          | Run formatting checks, lint, unit tests, type checks and a production build      |
-| `npm run test:e2e`       | Build a separate copy under a repository subpath and run Playwright on port 4177 |
-| `npm run verify`         | Run all checks including browser tests                                           |
+| Command                    | Result                                                                                                      |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `npm run format`           | Apply Prettier to source, configuration and Markdown                                                        |
+| `npm run format:check`     | Check formatting without writing files                                                                      |
+| `npm run lint`             | Check typed ESLint rules, React hooks and Fast Refresh                                                      |
+| `npm run typecheck`        | Check strict TypeScript without emitting files                                                              |
+| `npm test`                 | Run Vitest once                                                                                             |
+| `npm run measure:fields`   | Measure local frame timings and check every loop boundary                                                   |
+| `npm run probe:motion`     | Encode and decode a two-second Flow sample using WebCodecs                                                  |
+| `npm run test:watch`       | Rerun unit tests as files change                                                                            |
+| `npm run check`            | Run formatting checks, lint, unit tests, type checks and a production build                                 |
+| `npm run test:e2e`         | Build a separate copy under a repository subpath and run Playwright on port 4177                            |
+| `npm run review:catalogue` | After building, save, reopen and export all 33 styles in Chromium. Results go to `test-results/catalogue/`. |
+| `npm run verify`           | Run all checks including browser tests                                                                      |
 
 The smoke tests use `/chromafold/` by default. Set `SMOKE_BASE_PATH` to test a different path. They use `.smoke-dist/` and leave `dist/` intact. The GitHub Actions workflow runs these checks with read-only permissions. No deployment workflow is enabled.
 
@@ -122,6 +132,8 @@ The smoke tests use `/chromafold/` by default. Set `SMOKE_BASE_PATH` to test a d
 | `src/editor/`                     | Versioned document, renderer, editor controls, history, file transfer and tests    |
 | `examples/`                       | Offline comparison, original gradient exports, project backups and a link fragment |
 | `src/materials/`                  | Material settings, shaders, path and shape editing, tube lettering and tests       |
+| `src/catalogue/`                  | Category membership, preset dispatch, capabilities, Popular and Surprise           |
+| `src/scenes/`                     | Four scenic renderers and three original effects                                   |
 | `src/patterns/`                   | Pattern registry, shared geometry, Canvas rendering and SVG serialization          |
 | `src/fields/`                     | WebGL2 shaders, presets, playhead, rendering controls and capability messages      |
 | `scripts/`                        | Optional measurement and codec experiments                                         |

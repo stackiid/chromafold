@@ -1,6 +1,6 @@
 # Phase 8 review · Materials, lighting and layered shapes
 
-**Chromafold 0.8.0 is ready for review.** Phase 7 was approved on 14 December 2026. Studio now supports 26 of the [33 planned styles](style-matrix.csv). Phase 9 awaits approval. Nothing was deployed.
+**Chromafold 0.8.0 was approved on 14 December 2026.** Phase 8 brought Studio to 26 of the [33 planned styles](style-matrix.csv). See [the Phase 9 handoff](PHASE-09.md). Nothing was deployed.
 
 [Open the offline comparison sheet](../examples/materials/index.html) after extraction. It includes six presets, 12 control changes and real downloads. Each row shows the same frame at zero seconds. Each change starts from the original settings.
 
@@ -69,5 +69,5 @@ See [verification commands](../README.md#verify-changes) for local reproduction.
 - [x] Compare two controls per style and verify Undo.
 - [x] Save and reopen a seeded wash and reordered layers, then compare exports.
 - [x] Check rapid switching, errors and graphics resource counts.
-- [ ] Maintainer approves Phase 8.
-- [ ] Maintainer authorizes Phase 9.
+- [x] Maintainer approves Phase 8.
+- [x] Maintainer authorizes Phase 9.

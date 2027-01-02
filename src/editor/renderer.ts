@@ -1,4 +1,4 @@
-import { usesGPU, isMaterial } from '../materials/settings'
+import { usesGPU, isSurface } from '../materials/settings'
 import { isPattern, timing } from '../patterns/settings'
 import { layout } from '../patterns/geometry'
 import { drawPattern } from '../patterns/render'
@@ -72,7 +72,7 @@ export function renderScene(scene: Scene) {
     height,
   } = scene
   const paint =
-    kind === 'Mesh' || isField(kind) || isPattern(kind) || isMaterial(kind)
+    kind === 'Mesh' || isField(kind) || isPattern(kind) || isSurface(kind)
       ? null
       : renderers[kind](scene)
   const list = stops.map((s) => s.colour + ' ' + percent(s.position) + '%')

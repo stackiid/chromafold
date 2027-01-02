@@ -1,6 +1,6 @@
 {
   "name": "chromafold",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "description": "Frontend-only gradient editor with editable SVG patterns, WebGL2 motion, local projects and developer exports.",
   "license": "MIT",
@@ -23,6 +23,7 @@
     "test:e2e": "playwright test",
     "check": "npm run format:check && npm run lint && npm test && npm run build",
     "verify": "npm run check && npm run test:e2e",
+    "review:catalogue": "node scripts/review-catalogue.mjs",
     "measure:fields": "node scripts/measure-fields.mjs"
   },
   "dependencies": {

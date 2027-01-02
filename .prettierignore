@@ -14,3 +14,5 @@ examples/patterns/*.svg
 
 examples/materials/*.json
 examples/materials/*.svg
+
+examples/catalogue/*.json

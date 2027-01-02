@@ -1,0 +1,171 @@
+{
+  "reports": [
+    {
+      "title": "Linear · Afterglow",
+      "widths": [320, 1080],
+      "links": ["Linear.png", "Linear.json"]
+    },
+    {
+      "title": "Radial · Poolside",
+      "widths": [320, 1080],
+      "links": ["Radial.png", "Radial.json"]
+    },
+    {
+      "title": "Conic · Pinwheel",
+      "widths": [320, 1080],
+      "links": ["Conic.png", "Conic.json"]
+    },
+    {
+      "title": "Mesh · Wild plum",
+      "widths": [320, 1080],
+      "links": ["Mesh.png", "Mesh.json"]
+    },
+    {
+      "title": "Flow · Electric tide",
+      "widths": [320, 1080],
+      "links": ["Flow.png", "Flow.json"]
+    },
+    {
+      "title": "Sky · Drift",
+      "widths": [320, 1080],
+      "links": ["Sky.png", "Sky.json"]
+    },
+    {
+      "title": "Sunrise · First light",
+      "widths": [320, 1080],
+      "links": ["Sunrise.png", "Sunrise.json"]
+    },
+    {
+      "title": "Aurora · North star",
+      "widths": [320, 1080],
+      "links": ["Aurora.png", "Aurora.json"]
+    },
+    {
+      "title": "Still · Porcelain",
+      "widths": [320, 1080],
+      "links": ["Still.png", "Still.json"]
+    },
+    {
+      "title": "Retro · Cassette",
+      "widths": [320, 1080],
+      "links": ["Retro.png", "Retro.json"]
+    },
+    {
+      "title": "iOS · Lagoon glass",
+      "widths": [320, 1080],
+      "links": ["iOS.png", "iOS.json"]
+    },
+    {
+      "title": "Stripes · Candy twist",
+      "widths": [320, 1080],
+      "links": ["Stripes.png", "Stripes.json"]
+    },
+    {
+      "title": "Bars · Signal",
+      "widths": [320, 1080],
+      "links": ["Bars.png", "Bars.json"]
+    },
+    {
+      "title": "Columns · Prism",
+      "widths": [320, 1080],
+      "links": ["Columns.png", "Columns.json"]
+    },
+    {
+      "title": "Waves · Blue hour",
+      "widths": [320, 1080],
+      "links": ["Waves.png", "Waves.json"]
+    },
+    {
+      "title": "Rings · Solar echo",
+      "widths": [320, 1080],
+      "links": ["Rings.png", "Rings.json"]
+    },
+    {
+      "title": "Pixel · Daybreak",
+      "widths": [320, 1080],
+      "links": ["Pixel.png", "Pixel.json"]
+    },
+    {
+      "title": "Blocks · Paper stack",
+      "widths": [320, 1080],
+      "links": ["Blocks.png", "Blocks.json"]
+    },
+    {
+      "title": "Beehive · Amber",
+      "widths": [320, 1080],
+      "links": ["Beehive.png", "Beehive.json"]
+    },
+    {
+      "title": "Balls · Bubblegum",
+      "widths": [320, 1080],
+      "links": ["Balls.png", "Balls.json"]
+    },
+    {
+      "title": "Silk · Mulberry",
+      "widths": [320, 1080],
+      "links": ["Silk.png", "Silk.json"]
+    },
+    {
+      "title": "Watercolors · Salt garden",
+      "widths": [320, 1080],
+      "links": ["Watercolors.png", "Watercolors.json"]
+    },
+    {
+      "title": "Prism · Spectrum",
+      "widths": [320, 1080],
+      "links": ["Prism.png", "Prism.json"]
+    },
+    {
+      "title": "Lines · Loop studio",
+      "widths": [320, 1080],
+      "links": ["Lines.png", "Lines.json"]
+    },
+    {
+      "title": "Glow · After hours",
+      "widths": [320, 1080],
+      "links": ["Glow.png", "Glow.json"]
+    },
+    {
+      "title": "Glassy · Polar lens",
+      "widths": [320, 1080],
+      "links": ["Glassy.png", "Glassy.json"]
+    },
+    {
+      "title": "Forms · Petal press",
+      "widths": [320, 1080],
+      "links": ["Forms.png", "Forms.json"]
+    },
+    {
+      "title": "Glint · Wish dust",
+      "widths": [320, 1080],
+      "links": ["Glint.png", "Glint.json"]
+    },
+    {
+      "title": "Mist · Peach valley",
+      "widths": [320, 1080],
+      "links": ["Mist.png", "Mist.json"]
+    },
+    {
+      "title": "Skyline · Blue hour city",
+      "widths": [320, 1080],
+      "links": ["Skyline.png", "Skyline.json"]
+    },
+    {
+      "title": "Beacon · Threshold",
+      "widths": [320, 1080],
+      "links": ["Beacon.png", "Beacon.json"]
+    },
+    {
+      "title": "Slipstream · Tidal silk",
+      "widths": [320, 1080],
+      "links": ["Slipstream.png", "Slipstream.json"]
+    },
+    {
+      "title": "Impasto · Citrus grove",
+      "widths": [320, 1080],
+      "links": ["Impasto.png", "Impasto.json"]
+    }
+  ],
+  "requests": [],
+  "errors": []
+}

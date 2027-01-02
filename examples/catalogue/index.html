@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chromafold · Style catalogue</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #202029;
+        background: #f5f5f8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 1600px;
+        margin: auto;
+        padding: 35px 4vw 40px;
+      }
+      header,
+      .banner,
+      .tools,
+      nav,
+      .caption,
+      .row,
+      .downloads,
+      footer {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header,
+      .banner,
+      .tools,
+      .caption,
+      footer,
+      .row {
+        justify-content: space-between;
+      }
+      header {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.7px;
+        border-bottom: 1px solid #d7d7de;
+        padding-bottom: 18px;
+      }
+      header div {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      header img {
+        width: 29px;
+        height: 29px;
+      }
+      sup {
+        font-size: 11px;
+        color: #606173;
+      }
+      small,
+      footer,
+      .count {
+        font:
+          550 12px/1.5 ui-monospace,
+          monospace;
+        color: #555569;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .banner {
+        align-items: end;
+        margin: 27px 0 24px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font:
+          normal clamp(43px, 4.5vw, 72px)/1 Georgia,
+          serif;
+        letter-spacing: -0.055em;
+      }
+      h1 em {
+        color: #6352ac;
+      }
+      h2 {
+        font-size: 20px;
+        letter-spacing: -0.04em;
+      }
+      .banner p {
+        max-width: 470px;
+        line-height: 1.55;
+        color: #595a6a;
+        font-size: 15px;
+      }
+      nav {
+        flex-wrap: wrap;
+        gap: 3px;
+      }
+      button,
+      a {
+        appearance: none;
+        font: inherit;
+        color: inherit;
+        border: 0;
+        background: none;
+        padding: 0;
+        cursor: pointer;
+      }
+      nav button,
+      .downloads a {
+        padding: 9px 14px;
+        font-size: 14px;
+        font-weight: 560;
+        border-radius: 30px;
+        text-decoration: none;
+      }
+      nav button[aria-pressed='true'],
+      .downloads a {
+        color: white;
+        background: #1f2026;
+      }
+      nav button[aria-pressed='false']:hover {
+        background: #dfdfe7;
+      }
+      .ratios {
+        border-radius: 34px;
+        padding: 4px;
+        background: #e6e6ee;
+      }
+      .ratios button[aria-pressed='true'] {
+        background: white;
+        color: #232430;
+        box-shadow: 0 1px 5px #17162f14;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #7653ba;
+        outline-offset: 4px;
+      }
+      .tools {
+        margin-bottom: 22px;
+        flex-wrap: wrap;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 24px 19px;
+      }
+      .tile {
+        text-align: left;
+        display: block;
+        min-width: 0;
+      }
+      .tile img {
+        aspect-ratio: 1;
+        width: 100%;
+        display: block;
+        border-radius: 17px;
+        object-fit: cover;
+        box-shadow: 0 0 0 1px #2221;
+      }
+      .wide .tile img {
+        aspect-ratio: 16/9;
+      }
+      .tile:hover img {
+        box-shadow:
+          0 0 0 3px #f5f5f8,
+          0 0 0 5px #73689b;
+      }
+      .tile:hover strong {
+        color: #5844a4;
+      }
+      .caption {
+        gap: 5px;
+        margin: 9px 1px 0;
+        font-size: 15px;
+        letter-spacing: -0.02em;
+      }
+      .caption strong {
+        font-weight: 650;
+      }
+      .caption span {
+        font-size: 13px;
+        letter-spacing: 0;
+        color: #626278;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
+      .summary {
+        background: #e6e4f3;
+        border-radius: 18px;
+        grid-column: span 2;
+        display: grid;
+        align-content: center;
+        padding: 20px 8%;
+        gap: 8px;
+      }
+      .summary p {
+        font:
+          normal clamp(27px, 2.65vw, 44px)/1.17 Georgia,
+          serif;
+        letter-spacing: -0.04em;
+      }
+      .summary div {
+        color: #574f70;
+        line-height: 1.45;
+        font-size: 14px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      footer {
+        border-top: 1px solid #d7d7de;
+        margin-top: 32px;
+        padding-top: 20px;
+        flex-wrap: wrap;
+      }
+      dialog {
+        border: none;
+        border-radius: 24px;
+        color: inherit;
+        background: white;
+        width: min(810px, 94vw);
+        padding: 25px;
+        max-height: 90vh;
+      }
+      dialog::backdrop {
+        background: #141126a8;
+        backdrop-filter: blur(6px);
+      }
+      .row button {
+        padding: 7px 11px;
+        border-radius: 19px;
+        background: #efeff5;
+        font-size: 14px;
+      }
+      .duo {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: 22px 0;
+      }
+      .duo img {
+        display: block;
+        width: 100%;
+        border-radius: 14px;
+        margin: 0 0 7px;
+      }
+      .duo p {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      dialog > p {
+        line-height: 1.6;
+        font-size: 15px;
+        color: #545267;
+        margin-bottom: 15px;
+      }
+      .downloads {
+        flex-wrap: wrap;
+      }
+      .downloads a + a {
+        background: #e8e5f7;
+        color: #332858;
+      }
+      @media (max-width: 1150px) {
+        .grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .banner p {
+          max-width: 390px;
+        }
+        .summary {
+          grid-column: span 3;
+        }
+        .caption span {
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 950px) {
+        .grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .banner {
+          display: block;
+        }
+        .banner p {
+          margin-top: 14px;
+          max-width: 620px;
+        }
+        nav button {
+          font-size: 13px;
+          padding: 8px 10px;
+        }
+      }
+      @media (max-width: 690px) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 20px 14px;
+        }
+        .summary {
+          grid-column: span 2;
+        }
+        .caption {
+          align-items: start;
+          flex-direction: column;
+          gap: 2px;
+        }
+        .caption span {
+          white-space: normal;
+        }
+        .banner {
+          margin-top: 22px;
+        }
+        .tile img {
+          border-radius: 13px;
+        }
+        small,
+        footer {
+          font-size: 10px;
+        }
+        main {
+          padding-top: 23px;
+        }
+        header {
+          font-size: 17px;
+        }
+        header img {
+          width: 23px;
+          height: 23px;
+        }
+        dialog {
+          padding: 16px;
+        }
+        .duo {
+          gap: 9px;
+        }
+        .duo p {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div><img src="../../public/mark.svg" alt="" />Chromafold</div>
+        <small>Studio &nbsp; / &nbsp; 09 &nbsp; · &nbsp; 15</small>
+      </header>
+      <div class="banner">
+        <h1>33 styles <em>in colour</em></h1>
+        <p>
+          Choose a preset to compare its original frame with a saved edit. Download the PNG or open
+          its JSON in Studio to keep editing.
+        </p>
+      </div>
+      <div class="tools">
+        <nav id="families" aria-label="Style categories"></nav>
+        <nav aria-label="Frame ratio" class="ratios">
+          <button aria-pressed="true" data-mode="square">1:1</button
+          ><button data-mode="wide" aria-pressed="false">16:9</button>
+        </nav>
+      </div>
+      <section aria-label="Style collection" class="grid" id="grid"></section>
+      <footer>
+        <span id="count" aria-live="polite"></span
+        ><a href="../../docs/catalogue-coverage.csv" download>Download the 33-row matrix ↗</a>
+      </footer>
+    </main>
+    <dialog aria-labelledby="title">
+      <div class="row">
+        <h2 id="title"></h2>
+        <button id="close" autofocus>Close ×</button>
+      </div>
+      <div class="duo">
+        <div>
+          <img id="start" alt="" />
+          <p id="original"></p>
+        </div>
+        <div>
+          <img id="after" alt="" />
+          <p id="revision"></p>
+        </div>
+      </div>
+      <p id="about"></p>
+      <p id="more"></p>
+      <div class="downloads">
+        <a id="png" download>Download PNG</a><a id="json" download>Download JSON</a>
+      </div>
+    </dialog>
+    <script>
+      const styles = [
+        {
+          kind: 'Linear',
+          title: 'Afterglow',
+          category: 'Basic',
+          engine: 'Canvas 2D',
+          controls: ['Angle'],
+          formats: ['PNG', 'Native CSS without texture', 'JSON'],
+          popular: false,
+          motion: false,
+          edit: { label: 'Angle', from: 137, to: 266 },
+        },
+        {
+          kind: 'Radial',
+          title: 'Poolside',
+          category: 'Basic',
+          engine: 'Canvas 2D',
+          controls: ['Origin X', 'Origin Y'],
+          formats: ['PNG', 'Native CSS without texture', 'JSON'],
+          popular: false,
+          motion: false,
+          edit: { label: 'Origin X', from: 48, to: 74 },
+        },
+        {
+          kind: 'Conic',
+          title: 'Pinwheel',
+          category: 'Basic',
+          engine: 'Canvas 2D',
+          controls: ['Angle', 'Origin X', 'Origin Y'],
+          formats: ['PNG', 'Native CSS without texture', 'JSON'],
+          popular: false,
+          motion: false,
+          edit: { label: 'Angle', from: 137, to: 266 },
+        },
+        {
+          kind: 'Mesh',
+          title: 'Wild plum',
+          category: 'Basic',
+          engine: 'Canvas 2D',
+          controls: ['Anchor X', 'Anchor Y', 'Anchor weight', 'Layout'],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON'],
+          popular: true,
+          motion: false,
+          edit: { label: 'Anchor X', from: 80, to: 31 },
+        },
+        {
+          kind: 'Flow',
+          title: 'Electric tide',
+          category: 'Fields',
+          engine: 'WebGL2',
+          controls: ['Scale', 'Distortion', 'Swirl', 'Angle', 'Seed'],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON'],
+          popular: false,
+          motion: true,
+          edit: { label: 'Scale', from: 43, to: 74 },
+        },
+        {
+          kind: 'Sky',
+          title: 'Drift',
+          category: 'Fields',
+          engine: 'WebGL2',
+          controls: ['Cloud size', 'Warp', 'Wind', 'Direction', 'Seed'],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON'],
+          popular: false,
+          motion: true,
+          edit: { label: 'Cloud size', from: 55, to: 31 },
+        },
+        {
+          kind: 'Sunrise',
+          title: 'First light',
+          category: 'Fields',
+          engine: 'WebGL2',
+          controls: ['Sun size', 'Curvature', 'Brush', 'Angle', 'Seed'],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON'],
+          popular: false,
+          motion: true,
+          edit: { label: 'Sun size', from: 53, to: 31 },
+        },
+        {
+          kind: 'Aurora',
+          title: 'North star',
+          category: 'Fields',
+          engine: 'WebGL2',
+          controls: ['Light scale', 'Folds', 'Drift', 'Direction', 'Seed'],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON'],
+          popular: true,
+          motion: true,
+          edit: { label: 'Light scale', from: 51, to: 31 },
+        },
+        {
+          kind: 'Still',
+          title: 'Porcelain',
+          category: 'Fields',
+          engine: 'WebGL2',
+          controls: ['Composition', 'Mixing', 'Waves', 'Rotation', 'Seed'],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON'],
+          popular: false,
+          motion: false,
+          edit: { label: 'Composition', from: 41, to: 74 },
+        },
+        {
+          kind: 'Retro',
+          title: 'Cassette',
+          category: 'Fields',
+          engine: 'WebGL2',
+          controls: ['Bands', 'Bend', 'Feather', 'Angle', 'Seed'],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON'],
+          popular: false,
+          motion: true,
+          edit: { label: 'Bands', from: 44, to: 74 },
+        },
+        {
+          kind: 'iOS',
+          title: 'Lagoon glass',
+          category: 'Fields',
+          engine: 'WebGL2',
+          controls: ['Radius', 'Overlap', 'Light', 'Rotation', 'Seed'],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON'],
+          popular: false,
+          motion: true,
+          edit: { label: 'Radius', from: 52, to: 31 },
+        },
+        {
+          kind: 'Stripes',
+          title: 'Candy twist',
+          category: 'Patterns',
+          engine: 'Canvas 2D',
+          controls: ['Stripes', 'Angle', 'Spacing', 'Waves', 'Softness'],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON', 'SVG'],
+          popular: false,
+          motion: true,
+          edit: { label: 'Stripes', from: 16, to: 32 },
+        },
+        {
+          kind: 'Bars',
+          title: 'Signal',
+          category: 'Patterns',
+          engine: 'Canvas 2D',
+          controls: ['Bar count', 'Spacing', 'Envelope', 'Roundness', 'Alignment'],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON', 'SVG'],
+          popular: false,
+          motion: true,
+          edit: { label: 'Bar count', from: 28, to: 48 },
+        },
+        {
+          kind: 'Columns',
+          title: 'Prism',
+          category: 'Patterns',
+          engine: 'Canvas 2D',
+          controls: ['Columns', 'Spacing', 'Envelope', 'Refraction', 'Direction'],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON', 'SVG'],
+          popular: false,
+          motion: true,
+          edit: { label: 'Columns', from: 14, to: 42 },
+        },
+        {
+          kind: 'Waves',
+          title: 'Blue hour',
+          category: 'Patterns',
+          engine: 'Canvas 2D',
+          controls: ['Layers', 'Height', 'Frequency', 'Angle', 'shape'],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON', 'SVG'],
+          popular: true,
+          motion: true,
+          edit: { label: 'Layers', from: 9, to: 20 },
+        },
+        {
+          kind: 'Rings',
+          title: 'Solar echo',
+          category: 'Patterns',
+          engine: 'Canvas 2D',
+          controls: ['Ripples', 'Melt', 'Glow', 'Sweep', 'Origin X', 'Origin Y'],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON', 'SVG'],
+          popular: false,
+          motion: true,
+          edit: { label: 'Ripples', from: 12, to: 30 },
+        },
+        {
+          kind: 'Pixel',
+          title: 'Daybreak',
+          category: 'Patterns',
+          engine: 'Canvas 2D',
+          controls: ['Blocks across', 'Steps', 'Weave', 'style'],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON', 'SVG'],
+          popular: false,
+          motion: true,
+          edit: { label: 'Blocks across', from: 26, to: 17 },
+        },
+        {
+          kind: 'Blocks',
+          title: 'Paper stack',
+          category: 'Patterns',
+          engine: 'Canvas 2D',
+          controls: ['Steps', 'Width', 'Height', 'Zoom', 'Angle', 'Focus', 'Origin X', 'Origin Y'],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON', 'SVG'],
+          popular: false,
+          motion: false,
+          edit: { label: 'Steps', from: 17, to: 36 },
+        },
+        {
+          kind: 'Beehive',
+          title: 'Amber',
+          category: 'Patterns',
+          engine: 'Canvas 2D',
+          controls: ['Cell size', 'Spacing', 'style', 'Contrast'],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON', 'SVG'],
+          popular: false,
+          motion: false,
+          edit: { label: 'Cell size', from: 12, to: 31 },
+        },
+        {
+          kind: 'Balls',
+          title: 'Bubblegum',
+          category: 'Patterns',
+          engine: 'Canvas 2D',
+          controls: ['Balls across', 'Spacing', 'style', 'Angle'],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON', 'SVG'],
+          popular: false,
+          motion: false,
+          edit: { label: 'Balls across', from: 7, to: 21 },
+        },
+        {
+          kind: 'Silk',
+          title: 'Mulberry',
+          category: 'Materials',
+          engine: 'WebGL2',
+          controls: ['Folds', 'Depth', 'Gather', 'Light angle', 'Direction', 'Weave'],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON'],
+          popular: true,
+          motion: true,
+          edit: { label: 'Folds', from: 6, to: 14 },
+        },
+        {
+          kind: 'Watercolors',
+          title: 'Salt garden',
+          category: 'Materials',
+          engine: 'WebGL2',
+          controls: ['Wetness', 'Pigment', 'Dry edges', 'Paper', 'Washes', 'Spread', 'Seed'],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON'],
+          popular: false,
+          motion: false,
+          edit: { label: 'Wetness', from: 54, to: 31 },
+        },
+        {
+          kind: 'Prism',
+          title: 'Spectrum',
+          category: 'Materials',
+          engine: 'Canvas 2D',
+          controls: ['Strips', 'Angle', 'Height', 'Facet width', 'Blend', 'Facet'],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON', 'SVG'],
+          popular: false,
+          motion: true,
+          edit: { label: 'Strips', from: 12, to: 29 },
+        },
+        {
+          kind: 'Lines',
+          title: 'Loop studio',
+          category: 'Materials',
+          engine: 'WebGL2',
+          controls: [
+            'Thickness',
+            'Taper',
+            'Curl',
+            'Shading',
+            'Light angle',
+            'Path knots',
+            'Tube text',
+            'Stack order',
+            'Layer size',
+            'Colour mix',
+          ],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON'],
+          popular: false,
+          motion: false,
+          edit: { label: 'Thickness', from: 57, to: 34 },
+        },
+        {
+          kind: 'Glow',
+          title: 'After hours',
+          category: 'Materials',
+          engine: 'WebGL2',
+          controls: [
+            'Edge glow',
+            'Halo',
+            'Fill',
+            'Light angle',
+            'Diffusion',
+            'Shape type',
+            'Centre',
+            'Rotation',
+            'Stack order',
+            'Layer size',
+            'Colour mix',
+          ],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON'],
+          popular: true,
+          motion: false,
+          edit: { label: 'Edge glow', from: 84, to: 31 },
+        },
+        {
+          kind: 'Glassy',
+          title: 'Polar lens',
+          category: 'Materials',
+          engine: 'WebGL2',
+          controls: [
+            'Tiles across',
+            'Frost',
+            'Refraction',
+            'Lens',
+            'Edge light',
+            'Tile shape',
+            'Direction',
+          ],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON'],
+          popular: true,
+          motion: true,
+          edit: { label: 'Tiles across', from: 7, to: 18 },
+        },
+        {
+          kind: 'Forms',
+          title: 'Petal press',
+          category: 'Scenes',
+          engine: 'WebGL2',
+          controls: [
+            'Silhouette',
+            'Scale',
+            'Rotation',
+            'Distortion',
+            'Object blur',
+            'Backdrop',
+            'Offset',
+            'Layers',
+            'Seed',
+          ],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON'],
+          popular: false,
+          motion: false,
+          edit: { label: 'Scale', from: 62, to: 31 },
+        },
+        {
+          kind: 'Glint',
+          title: 'Wish dust',
+          category: 'Scenes',
+          engine: 'WebGL2',
+          controls: [
+            'Density',
+            'Star size',
+            'Bloom',
+            'Twinkle',
+            'Ray angle',
+            'Nebula',
+            'Star shape',
+            'Seed',
+          ],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON'],
+          popular: false,
+          motion: true,
+          edit: { label: 'Density', from: 48, to: 74 },
+        },
+        {
+          kind: 'Mist',
+          title: 'Peach valley',
+          category: 'Scenes',
+          engine: 'WebGL2',
+          controls: [
+            'Peak height',
+            'Fog',
+            'Sun size',
+            'Sun position',
+            'Ranges',
+            'Sky light',
+            'Drift',
+            'Roughness',
+            'Seed',
+          ],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON'],
+          popular: true,
+          motion: true,
+          edit: { label: 'Peak height', from: 56, to: 31 },
+        },
+        {
+          kind: 'Skyline',
+          title: 'Blue hour city',
+          category: 'Scenes',
+          engine: 'WebGL2',
+          controls: [
+            'Tower height',
+            'Buildings',
+            'Windows',
+            'Horizon',
+            'Sun size',
+            'Reflection',
+            'Roofs',
+            'Haze',
+            'Seed',
+          ],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON'],
+          popular: true,
+          motion: false,
+          edit: { label: 'Tower height', from: 56, to: 31 },
+        },
+        {
+          kind: 'Beacon',
+          title: 'Threshold',
+          category: 'Originals',
+          engine: 'WebGL2',
+          controls: [
+            'Aperture',
+            'Scale',
+            'Taper',
+            'Feather',
+            'Radiance',
+            'Backdrop',
+            'Dust',
+            'Rotation',
+            'Seed',
+          ],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON'],
+          popular: false,
+          motion: true,
+          edit: { label: 'Scale', from: 57, to: 31 },
+        },
+        {
+          kind: 'Slipstream',
+          title: 'Tidal silk',
+          category: 'Originals',
+          engine: 'WebGL2',
+          controls: ['Bands', 'Bend', 'Seam', 'Flow', 'Angle', 'Direction', 'Contrast', 'Seed'],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON'],
+          popular: true,
+          motion: true,
+          edit: { label: 'Bands', from: 9, to: 19 },
+        },
+        {
+          kind: 'Impasto',
+          title: 'Citrus grove',
+          category: 'Originals',
+          engine: 'WebGL2',
+          controls: [
+            'Strokes',
+            'Tilt',
+            'Bristles',
+            'Glow',
+            'Vividness',
+            'Canvas grain',
+            'Width',
+            'Pigment',
+            'Seed',
+          ],
+          formats: ['PNG', 'Embedded PNG in CSS', 'JSON'],
+          popular: false,
+          motion: false,
+          edit: { label: 'Strokes', from: 11, to: 8 },
+        },
+      ]
+      const $ = (id) => document.getElementById(id)
+      const modal = document.querySelector('dialog')
+      let mode = 'square',
+        group = 'All'
+      const choices = ['All', 'Popular', ...new Set(styles.map((x) => x.category))]
+      function compare(meta) {
+        const { kind, title, edit } = meta
+        $('title').textContent = kind + ' · ' + title
+        $('start').src = kind + '-square.png'
+        $('after').src = kind + '.png'
+        $('start').alt = kind + ' preset'
+        $('after').alt = kind + ' exported edit'
+        $('original').textContent = 'Preset · ' + edit.label + ' ' + edit.from
+        $('revision').textContent = 'Saved edit · ' + edit.label + ' ' + edit.to
+        $('about').textContent = [
+          meta.category,
+          meta.engine,
+          meta.motion ? '8 s loop' : 'Still',
+          ...meta.formats,
+        ].join(' · ')
+        $('more').textContent =
+          'Adjust ' +
+          meta.controls.join(', ') +
+          '. Both previews use a 1:1 frame. The downloaded files contain the edited design.'
+        $('png').href = kind + '.png'
+        $('json').href = kind + '.json'
+        modal.showModal()
+      }
+      function draw() {
+        const filtered = styles.filter(
+          (m) => group === 'All' || m.category === group || (group === 'Popular' && m.popular),
+        )
+        $('grid').replaceChildren()
+        $('grid').classList.toggle('wide', mode === 'wide')
+        for (const meta of filtered) {
+          const card = document.createElement('button')
+          card.className = 'tile'
+          const img = document.createElement('img')
+          img.src = meta.kind + '-' + mode + '.png'
+          img.alt = ''
+          const text = document.createElement('div')
+          text.className = 'caption'
+          const name = document.createElement('strong')
+          name.textContent = meta.kind
+          const preset = document.createElement('span')
+          preset.textContent = meta.title
+          text.append(name, preset)
+          card.append(img, text)
+          card.addEventListener('click', () => compare(meta))
+          $('grid').append(card)
+        }
+        if (group === 'All') {
+          const s = document.createElement('div')
+          s.className = 'summary'
+          s.innerHTML =
+            '<small>33 of 33 verified</small><p>Every style is free.</p><div>19 animated styles · 10 SVG exports<br/>Editable JSON and PNG for all 33 styles</div>'
+          $('grid').append(s)
+        }
+        $('count').textContent =
+          filtered.length +
+          ' styles · ' +
+          (mode === 'square' ? '1:1' : '16:9') +
+          ' · Original presets'
+        for (const b of $('families').children)
+          b.setAttribute('aria-pressed', b.textContent === group)
+        for (const b of document.querySelectorAll('[data-mode]'))
+          b.setAttribute('aria-pressed', b.dataset.mode === mode)
+      }
+      for (const name of choices) {
+        const b = document.createElement('button')
+        b.textContent = name
+        b.addEventListener('click', () => {
+          group = name
+          draw()
+        })
+        $('families').append(b)
+      }
+      for (const b of document.querySelectorAll('[data-mode]'))
+        b.addEventListener('click', () => {
+          mode = b.dataset.mode
+          draw()
+        })
+      $('close').addEventListener('click', () => modal.close())
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.close()
+      })
+      draw()
+    </script>
+  </body>
+</html>

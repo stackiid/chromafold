@@ -1,11 +1,11 @@
 import {
-  isMaterial,
+  isSurface,
   recipes as materialRecipes,
   materialKey,
   surfaceDefaults,
   validSurface,
   type Surface,
-  type Material,
+  type SurfaceKind,
 } from '../materials/settings'
 import {
   hasOrigin,
@@ -28,7 +28,7 @@ import { frameFor, frames, nodesFor, type Node, type FrameMode } from './geometr
 import { colourways, type Study } from '../studio/samples'
 
 export const kinds = ['Linear', 'Radial', 'Conic', 'Mesh'] as const
-export type Kind = (typeof kinds)[number] | Field | Pattern | Material
+export type Kind = (typeof kinds)[number] | Field | Pattern | SurfaceKind
 export type Stop = { id: string; colour: string; position: number }
 export type Point = { x: number; y: number }
 type LayerRef = { type: 'gradient'; ref: string }
@@ -100,7 +100,7 @@ export function withGradient(doc: Design, patch: Partial<Omit<Design['gradient']
   delete result.material
   delete result.field
   delete result.pattern
-  if (isMaterial(gradient.kind)) {
+  if (isSurface(gradient.kind)) {
     const material =
       doc.material && doc.gradient.kind === gradient.kind
         ? doc.material
@@ -126,7 +126,7 @@ export function withGradient(doc: Design, patch: Partial<Omit<Design['gradient']
   return result
 }
 
-export function materialPreset(doc: Design, kind: Material): Design {
+export function materialPreset(doc: Design, kind: SurfaceKind): Design {
   const spec = materialRecipes[kind]
   const base = createDesign(doc.id, spec.seed)
   const stops = base.gradient.stops.map((s, i) => ({ ...s, colour: spec.palette[i]! }))
@@ -341,7 +341,7 @@ export function parseDesign(text: string): Design {
   record(g.origin, 'x y')
   if (
     (surface
-      ? typeof g.kind !== 'string' || !isMaterial(g.kind)
+      ? typeof g.kind !== 'string' || !isSurface(g.kind)
       : patterned
         ? typeof g.kind !== 'string' || !isPattern(g.kind)
         : animated

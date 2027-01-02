@@ -1,0 +1,86 @@
+{
+  "version": 5,
+  "id": "cf-1eavo73-594v6v",
+  "name": "Glint study",
+  "seed": 817,
+  "frame": {
+    "mode": "1:1",
+    "width": 1080,
+    "height": 1080
+  },
+  "layers": [
+    {
+      "type": "gradient",
+      "ref": "paint"
+    }
+  ],
+  "gradient": {
+    "id": "paint",
+    "kind": "Glint",
+    "angle": 137,
+    "mesh": [
+      {
+        "x": 0.2,
+        "y": 0.22,
+        "weight": 25
+      },
+      {
+        "x": 0.8,
+        "y": 0.24,
+        "weight": 25
+      },
+      {
+        "x": 0.33,
+        "y": 0.63,
+        "weight": 25
+      },
+      {
+        "x": 0.72,
+        "y": 0.81,
+        "weight": 25
+      }
+    ],
+    "softness": 0,
+    "grain": 0,
+    "origin": {
+      "x": 0.48,
+      "y": 0.46
+    },
+    "stops": [
+      {
+        "id": "stop-1",
+        "colour": "#060922",
+        "position": 0
+      },
+      {
+        "id": "stop-2",
+        "colour": "#2934AE",
+        "position": 0.34
+      },
+      {
+        "id": "stop-3",
+        "colour": "#C371FF",
+        "position": 0.68
+      },
+      {
+        "id": "stop-4",
+        "colour": "#FFE7B6",
+        "position": 1
+      }
+    ]
+  },
+  "material": {
+    "frameMs": 0,
+    "speed": 100,
+    "values": {
+      "density": 74,
+      "size": 52,
+      "bloom": 58,
+      "pulse": 74,
+      "tilt": 15,
+      "veil": 63,
+      "rays": 0
+    },
+    "layers": []
+  }
+}

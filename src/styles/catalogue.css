@@ -1,0 +1,114 @@
+.style-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.style-heading .inline-tool {
+  font-size: 11px;
+  gap: 4px;
+  padding: 0 8px;
+}
+.style-heading .random-style {
+  color: var(--solid);
+  background: var(--ink);
+}
+.style-heading .random-style:hover {
+  opacity: 0.82;
+}
+.editor-kind .catalogue-filters {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 4px;
+  gap: 3px;
+  border-radius: 16px;
+}
+.editor-kind .catalogue-filters button:nth-child(n) {
+  grid-column: auto;
+  min-height: 28px;
+  font-size: clamp(10px, 3.8cqi, 12px);
+  letter-spacing: -0.015em;
+}
+.editor-kind .catalogue-grid {
+  position: relative;
+  align-content: start;
+  row-gap: 12px;
+}
+.editor-kind .catalogue-grid:is([data-category='Popular'], [data-category='Originals']) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.editor-kind .catalogue-grid[data-category='Scenes'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.editor-kind .catalogue-grid[data-category='Scenes'] .sample-frame {
+  aspect-ratio: 2.16;
+}
+.editor-kind .catalogue-grid[data-category='Originals'] .sample-frame {
+  aspect-ratio: 1.12;
+}
+.editor-kind .catalogue-grid[data-category='All'] {
+  max-height: 260px;
+  overflow: auto;
+  padding: 4px 6px 4px 4px;
+  margin: -4px -4px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  scroll-padding: 5px;
+}
+.editor-kind .catalogue-grid[data-category='All'] .sample {
+  font-size: clamp(9px, 3.27cqi, 12px);
+}
+.catalogue-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  color: var(--muted);
+}
+.catalogue-summary strong {
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  font-weight: 590;
+  color: var(--ink);
+}
+.catalogue-summary + .field-recipe {
+  margin-top: 6px;
+}
+.catalogue-summary + .field-recipe + .geometry {
+  margin-top: 6px;
+}
+@container (max-width:285px) {
+  .style-heading .inline-tool:not(.random-style) span {
+    display: none;
+  }
+}
+@container (max-width:235px) {
+  .style-heading .inline-tool span {
+    display: none;
+  }
+  .editor-kind .catalogue-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .editor-kind
+    .catalogue-grid:is(
+      [data-category='Popular'],
+      [data-category='Originals'],
+      [data-category='Patterns'],
+      [data-category='Materials']
+    ) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .editor-kind .catalogue-grid[data-category='All'] .sample {
+    font-size: 10.5px;
+  }
+}
+/* Keep longer style names readable in a narrow landscape inspector. */
+@container (width > 234px) and (width <= 295px) {
+  .editor-kind .catalogue-grid[data-category='All'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .editor-kind .catalogue-grid[data-category='All'] .sample {
+    font-size: 11px;
+  }
+}

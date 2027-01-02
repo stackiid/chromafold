@@ -1,6 +1,6 @@
 # Developer roadmap
 
-**Phases 1–7 are approved. [Phase 8](PHASE-08.md) is ready for review.** Studio supports 26 of the 33 planned gradient types. Phases 9–15 have not started.
+**Phases 1–8 are approved. [Phase 9](PHASE-09.md) is ready for review.** All 33 planned styles are editable. Phases 10–15 have not started.
 
 | Phase | Deliverable                               | Review outcome                                                              |
 | ----- | ----------------------------------------- | --------------------------------------------------------------------------- |
@@ -11,8 +11,8 @@
 | 05    | [Local projects](PHASE-05.md) · Approved  | Save, restore, back up and reopen a shareable design                        |
 | 06    | [Animated fields](PHASE-06.md) · Approved | Verify seven new effects at fixed times and assess encoding support         |
 | 07    | [Geometry](PHASE-07.md) · Approved        | Test nine geometry and pattern renderers at several aspect ratios           |
-| 08    | [Materials](PHASE-08.md) · Review         | Review six new effects including fabric, paint and refraction               |
-| 09    | Collection                                | Complete 33 distinct rendering targets including seven new designs          |
+| 08    | [Materials](PHASE-08.md) · Approved       | Review six new effects including fabric, paint and refraction               |
+| 09    | [Collection](PHASE-09.md) · Review        | Complete 33 distinct rendering targets including seven new designs          |
 | 10    | Composition                               | Combine editable typography and local images with readability checks        |
 | 11    | Gallery                                   | Open original templates and seven preview contexts                          |
 | 12    | Exports                                   | Verify PNG, JPG, SVG, HTML, CSS, JSON and React outputs                     |

@@ -1,4 +1,4 @@
-import { isMaterial, recipes as materialRecipes } from '../materials/settings'
+import { isSurface, recipes as materialRecipes } from '../materials/settings'
 import type { Design } from '../editor/design'
 import { loopMs } from '../fields/settings'
 
@@ -170,7 +170,7 @@ export function hasOrigin(kind: string) {
 }
 export function canPlay(doc: Design) {
   const k = doc.gradient.kind
-  return isMaterial(k)
+  return isSurface(k)
     ? materialRecipes[k].moving
     : isPattern(k)
       ? patternsByName[k].moving

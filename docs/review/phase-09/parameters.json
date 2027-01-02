@@ -1,0 +1,600 @@
+[
+  {
+    "kind": "Forms",
+    "before": {
+      "hash": 235505125,
+      "range": 211
+    },
+    "controls": [
+      {
+        "label": "Silhouette",
+        "ms": 0,
+        "low": 0,
+        "high": 3,
+        "lowHash": 235505125,
+        "highHash": 634524979,
+        "changed": true
+      },
+      {
+        "label": "Scale",
+        "ms": 0,
+        "low": 0,
+        "high": 100,
+        "lowHash": 1954246170,
+        "highHash": 2090783380,
+        "changed": true
+      },
+      {
+        "label": "Rotation",
+        "ms": 0,
+        "low": 0,
+        "high": 67,
+        "lowHash": 1563324546,
+        "highHash": 1036174119,
+        "changed": true
+      },
+      {
+        "label": "Distortion",
+        "ms": 0,
+        "low": 0,
+        "high": 100,
+        "lowHash": 3351493739,
+        "highHash": 2828022510,
+        "changed": true
+      },
+      {
+        "label": "Object blur",
+        "ms": 0,
+        "low": 0,
+        "high": 100,
+        "lowHash": 2352252425,
+        "highHash": 1278533462,
+        "changed": true
+      },
+      {
+        "label": "Backdrop",
+        "ms": 0,
+        "low": 0,
+        "high": 100,
+        "lowHash": 2440773070,
+        "highHash": 783363830,
+        "changed": true
+      },
+      {
+        "label": "Offset",
+        "ms": 0,
+        "low": 0,
+        "high": 100,
+        "lowHash": 3436967825,
+        "highHash": 678433399,
+        "changed": true
+      },
+      {
+        "label": "Layers",
+        "ms": 0,
+        "low": 1,
+        "high": 8,
+        "lowHash": 410260892,
+        "highHash": 619451850,
+        "changed": true
+      }
+    ],
+    "seedChanged": true,
+    "portrait": {
+      "hash": 680235138,
+      "range": 211
+    },
+    "loopMatches": true,
+    "motionCorrect": true
+  },
+  {
+    "kind": "Glint",
+    "before": {
+      "hash": 1902321725,
+      "range": 232
+    },
+    "controls": [
+      {
+        "label": "Density",
+        "ms": 1360,
+        "low": 0,
+        "high": 100,
+        "lowHash": 1337886061,
+        "highHash": 3608811425,
+        "changed": true
+      },
+      {
+        "label": "Star size",
+        "ms": 1360,
+        "low": 0,
+        "high": 100,
+        "lowHash": 322127111,
+        "highHash": 1728689657,
+        "changed": true
+      },
+      {
+        "label": "Bloom",
+        "ms": 1360,
+        "low": 0,
+        "high": 100,
+        "lowHash": 3804911126,
+        "highHash": 2536250597,
+        "changed": true
+      },
+      {
+        "label": "Twinkle",
+        "ms": 1360,
+        "low": 0,
+        "high": 100,
+        "lowHash": 2941542510,
+        "highHash": 3825296271,
+        "changed": true
+      },
+      {
+        "label": "Ray angle",
+        "ms": 1360,
+        "low": 0,
+        "high": 67,
+        "lowHash": 2749946108,
+        "highHash": 2431037441,
+        "changed": true
+      },
+      {
+        "label": "Nebula",
+        "ms": 1360,
+        "low": 0,
+        "high": 100,
+        "lowHash": 3254528383,
+        "highHash": 1177749509,
+        "changed": true
+      },
+      {
+        "label": "Star shape",
+        "ms": 1360,
+        "low": 0,
+        "high": 2,
+        "lowHash": 740710808,
+        "highHash": 3345976301,
+        "changed": true
+      }
+    ],
+    "seedChanged": true,
+    "portrait": {
+      "hash": 3685501358,
+      "range": 234
+    },
+    "loopMatches": true,
+    "motionCorrect": true
+  },
+  {
+    "kind": "Mist",
+    "before": {
+      "hash": 3515134253,
+      "range": 217
+    },
+    "controls": [
+      {
+        "label": "Peak height",
+        "ms": 1360,
+        "low": 0,
+        "high": 100,
+        "lowHash": 1856587167,
+        "highHash": 1048347445,
+        "changed": true
+      },
+      {
+        "label": "Fog",
+        "ms": 1360,
+        "low": 0,
+        "high": 100,
+        "lowHash": 2615553845,
+        "highHash": 3286931151,
+        "changed": true
+      },
+      {
+        "label": "Sun size",
+        "ms": 1360,
+        "low": 0,
+        "high": 100,
+        "lowHash": 726690918,
+        "highHash": 2782733098,
+        "changed": true
+      },
+      {
+        "label": "Sun position",
+        "ms": 1360,
+        "low": 8,
+        "high": 92,
+        "lowHash": 1831610902,
+        "highHash": 2046948518,
+        "changed": true
+      },
+      {
+        "label": "Ranges",
+        "ms": 1360,
+        "low": 2,
+        "high": 8,
+        "lowHash": 1209530236,
+        "highHash": 1217024955,
+        "changed": true
+      },
+      {
+        "label": "Sky light",
+        "ms": 1360,
+        "low": 0,
+        "high": 100,
+        "lowHash": 1971518834,
+        "highHash": 1872074135,
+        "changed": true
+      },
+      {
+        "label": "Drift",
+        "ms": 1360,
+        "low": 0,
+        "high": 100,
+        "lowHash": 617589223,
+        "highHash": 1016885441,
+        "changed": true
+      },
+      {
+        "label": "Roughness",
+        "ms": 1360,
+        "low": 0,
+        "high": 100,
+        "lowHash": 1693614852,
+        "highHash": 382191702,
+        "changed": true
+      }
+    ],
+    "seedChanged": true,
+    "portrait": {
+      "hash": 1038149543,
+      "range": 216
+    },
+    "loopMatches": true,
+    "motionCorrect": true
+  },
+  {
+    "kind": "Skyline",
+    "before": {
+      "hash": 3891438880,
+      "range": 224
+    },
+    "controls": [
+      {
+        "label": "Tower height",
+        "ms": 0,
+        "low": 0,
+        "high": 100,
+        "lowHash": 224040246,
+        "highHash": 3087777522,
+        "changed": true
+      },
+      {
+        "label": "Buildings",
+        "ms": 0,
+        "low": 6,
+        "high": 34,
+        "lowHash": 2927741313,
+        "highHash": 57958513,
+        "changed": true
+      },
+      {
+        "label": "Windows",
+        "ms": 0,
+        "low": 0,
+        "high": 100,
+        "lowHash": 321560866,
+        "highHash": 317547758,
+        "changed": true
+      },
+      {
+        "label": "Horizon",
+        "ms": 0,
+        "low": 55,
+        "high": 85,
+        "lowHash": 3727139162,
+        "highHash": 747970437,
+        "changed": true
+      },
+      {
+        "label": "Sun size",
+        "ms": 0,
+        "low": 0,
+        "high": 100,
+        "lowHash": 1700761854,
+        "highHash": 141886464,
+        "changed": true
+      },
+      {
+        "label": "Reflection",
+        "ms": 0,
+        "low": 0,
+        "high": 100,
+        "lowHash": 4035405185,
+        "highHash": 720787256,
+        "changed": true
+      },
+      {
+        "label": "Roofs",
+        "ms": 0,
+        "low": 0,
+        "high": 2,
+        "lowHash": 3891438880,
+        "highHash": 275348415,
+        "changed": true
+      },
+      {
+        "label": "Haze",
+        "ms": 0,
+        "low": 0,
+        "high": 100,
+        "lowHash": 1111489255,
+        "highHash": 2125458214,
+        "changed": true
+      }
+    ],
+    "seedChanged": true,
+    "portrait": {
+      "hash": 747040024,
+      "range": 229
+    },
+    "loopMatches": true,
+    "motionCorrect": true
+  },
+  {
+    "kind": "Beacon",
+    "before": {
+      "hash": 193184111,
+      "range": 229
+    },
+    "controls": [
+      {
+        "label": "Aperture",
+        "ms": 1360,
+        "low": 0,
+        "high": 3,
+        "lowHash": 1065875347,
+        "highHash": 794891694,
+        "changed": true
+      },
+      {
+        "label": "Scale",
+        "ms": 1360,
+        "low": 0,
+        "high": 100,
+        "lowHash": 1633600423,
+        "highHash": 3892426760,
+        "changed": true
+      },
+      {
+        "label": "Taper",
+        "ms": 1360,
+        "low": 0,
+        "high": 100,
+        "lowHash": 964965179,
+        "highHash": 2857898361,
+        "changed": true
+      },
+      {
+        "label": "Feather",
+        "ms": 1360,
+        "low": 0,
+        "high": 100,
+        "lowHash": 4109333033,
+        "highHash": 278211998,
+        "changed": true
+      },
+      {
+        "label": "Radiance",
+        "ms": 1360,
+        "low": 0,
+        "high": 100,
+        "lowHash": 578693904,
+        "highHash": 229052826,
+        "changed": true
+      },
+      {
+        "label": "Backdrop",
+        "ms": 1360,
+        "low": 0,
+        "high": 100,
+        "lowHash": 1119651555,
+        "highHash": 314694880,
+        "changed": true
+      },
+      {
+        "label": "Dust",
+        "ms": 1360,
+        "low": 0,
+        "high": 100,
+        "lowHash": 1314496499,
+        "highHash": 52759560,
+        "changed": true
+      },
+      {
+        "label": "Rotation",
+        "ms": 1360,
+        "low": 0,
+        "high": 67,
+        "lowHash": 1065875347,
+        "highHash": 1779293942,
+        "changed": true
+      }
+    ],
+    "seedChanged": true,
+    "portrait": {
+      "hash": 580789407,
+      "range": 236
+    },
+    "loopMatches": true,
+    "motionCorrect": true
+  },
+  {
+    "kind": "Slipstream",
+    "before": {
+      "hash": 158385091,
+      "range": 225
+    },
+    "controls": [
+      {
+        "label": "Bands",
+        "ms": 1360,
+        "low": 3,
+        "high": 24,
+        "lowHash": 3579481605,
+        "highHash": 1740167751,
+        "changed": true
+      },
+      {
+        "label": "Bend",
+        "ms": 1360,
+        "low": 0,
+        "high": 100,
+        "lowHash": 137452778,
+        "highHash": 1996299961,
+        "changed": true
+      },
+      {
+        "label": "Seam",
+        "ms": 1360,
+        "low": 0,
+        "high": 100,
+        "lowHash": 2310882160,
+        "highHash": 1639532196,
+        "changed": true
+      },
+      {
+        "label": "Flow",
+        "ms": 1360,
+        "low": 0,
+        "high": 100,
+        "lowHash": 1802503814,
+        "highHash": 1604676894,
+        "changed": true
+      },
+      {
+        "label": "Angle",
+        "ms": 1360,
+        "low": 0,
+        "high": 67,
+        "lowHash": 3210848004,
+        "highHash": 3838727175,
+        "changed": true
+      },
+      {
+        "label": "Direction",
+        "ms": 1360,
+        "low": 0,
+        "high": 1,
+        "lowHash": 535778748,
+        "highHash": 1856265213,
+        "changed": true
+      },
+      {
+        "label": "Contrast",
+        "ms": 1360,
+        "low": 0,
+        "high": 100,
+        "lowHash": 2603488439,
+        "highHash": 3549112015,
+        "changed": true
+      }
+    ],
+    "seedChanged": true,
+    "portrait": {
+      "hash": 519250827,
+      "range": 225
+    },
+    "loopMatches": true,
+    "motionCorrect": true
+  },
+  {
+    "kind": "Impasto",
+    "before": {
+      "hash": 746465136,
+      "range": 186
+    },
+    "controls": [
+      {
+        "label": "Strokes",
+        "ms": 0,
+        "low": 3,
+        "high": 18,
+        "lowHash": 950810974,
+        "highHash": 1989783373,
+        "changed": true
+      },
+      {
+        "label": "Tilt",
+        "ms": 0,
+        "low": 0,
+        "high": 67,
+        "lowHash": 897685034,
+        "highHash": 1314580895,
+        "changed": true
+      },
+      {
+        "label": "Bristles",
+        "ms": 0,
+        "low": 0,
+        "high": 100,
+        "lowHash": 1572646291,
+        "highHash": 2773862812,
+        "changed": true
+      },
+      {
+        "label": "Glow",
+        "ms": 0,
+        "low": 0,
+        "high": 100,
+        "lowHash": 3231241025,
+        "highHash": 218298834,
+        "changed": true
+      },
+      {
+        "label": "Vividness",
+        "ms": 0,
+        "low": 0,
+        "high": 100,
+        "lowHash": 1692651081,
+        "highHash": 1946673589,
+        "changed": true
+      },
+      {
+        "label": "Canvas grain",
+        "ms": 0,
+        "low": 0,
+        "high": 100,
+        "lowHash": 3231277048,
+        "highHash": 4095631941,
+        "changed": true
+      },
+      {
+        "label": "Width",
+        "ms": 0,
+        "low": 0,
+        "high": 100,
+        "lowHash": 2317130115,
+        "highHash": 223582451,
+        "changed": true
+      },
+      {
+        "label": "Pigment",
+        "ms": 0,
+        "low": 0,
+        "high": 100,
+        "lowHash": 1730312416,
+        "highHash": 1815323925,
+        "changed": true
+      }
+    ],
+    "seedChanged": true,
+    "portrait": {
+      "hash": 2603619850,
+      "range": 186
+    },
+    "loopMatches": true,
+    "motionCorrect": true
+  }
+]

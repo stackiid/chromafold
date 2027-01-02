@@ -1,0 +1,85 @@
+{
+  "version": 5,
+  "id": "cf-drw0i0-amadeo",
+  "name": "Prism study",
+  "seed": 464,
+  "frame": {
+    "mode": "1:1",
+    "width": 1080,
+    "height": 1080
+  },
+  "layers": [
+    {
+      "type": "gradient",
+      "ref": "paint"
+    }
+  ],
+  "gradient": {
+    "id": "paint",
+    "kind": "Prism",
+    "angle": 137,
+    "mesh": [
+      {
+        "x": 0.2,
+        "y": 0.22,
+        "weight": 25
+      },
+      {
+        "x": 0.8,
+        "y": 0.24,
+        "weight": 25
+      },
+      {
+        "x": 0.33,
+        "y": 0.63,
+        "weight": 25
+      },
+      {
+        "x": 0.72,
+        "y": 0.81,
+        "weight": 25
+      }
+    ],
+    "softness": 0,
+    "grain": 0,
+    "origin": {
+      "x": 0.48,
+      "y": 0.46
+    },
+    "stops": [
+      {
+        "id": "stop-1",
+        "colour": "#190D52",
+        "position": 0
+      },
+      {
+        "id": "stop-2",
+        "colour": "#504BE0",
+        "position": 0.34
+      },
+      {
+        "id": "stop-3",
+        "colour": "#FC548B",
+        "position": 0.68
+      },
+      {
+        "id": "stop-4",
+        "colour": "#FFE794",
+        "position": 1
+      }
+    ]
+  },
+  "material": {
+    "frameMs": 0,
+    "speed": 100,
+    "values": {
+      "count": 29,
+      "angle": 336,
+      "height": 61,
+      "width": 72,
+      "blend": 64,
+      "shape": 0
+    },
+    "layers": []
+  }
+}

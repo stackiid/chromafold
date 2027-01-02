@@ -101,6 +101,18 @@ export function Sections({ section, choice, open, notes, editor, apply, samplesO
         {section === 'What’s new' && (
           <div className="news">
             <article className="glass">
+              <span className="eyebrow">Phase 09 · Scenes and originals</span>
+              <h2>Explore 33 styles</h2>
+              <p>
+                Build a mountain sunrise or a city at dusk in Scenes. Try Beacon, Slipstream and
+                Impasto in Originals. Popular offers nine shortcuts. Surprise loads a new preset in
+                one step.
+              </p>
+              <button className="btn" type="button" onClick={() => open({})}>
+                Open Studio <ArrowRight size={16} />
+              </button>
+            </article>
+            <article className="glass">
               <span className="eyebrow">Phase 08 · Materials and light</span>
               <h2>Paint with light</h2>
               <p>
@@ -200,8 +212,13 @@ export function ProjectNotes({ close }: { close: () => void }) {
   return (
     <Dialog title="Project notes" close={close}>
       <div className="dialog-copy">
-        <span className="eyebrow">Phase 08 of 15</span>
+        <span className="eyebrow">Phase 09 of 15</span>
         <h3>Gradient editor</h3>
+        <p>
+          Browse 33 free styles in All. Popular links to nine favourites. Surprise loads a different
+          style and preset while keeping the frame. Undo returns to the previous design. Scenes and
+          Originals use WebGL2. Enter a seed to repeat a scene.
+        </p>
         <p>
           Choose Materials and apply a preset. Drag the points in Lines or the centre in Glow.
           Select layers from back to front and use the arrows to reorder. Prism supports SVG. Other

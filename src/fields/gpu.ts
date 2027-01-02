@@ -1,6 +1,6 @@
 import { lettering } from '../materials/lettering'
 import { segments } from '../materials/curves'
-import { isMaterial, recipes, type Material } from '../materials/settings'
+import { isScene, isSurface, recipes, type SurfaceKind } from '../materials/settings'
 import { canPlay } from '../patterns/settings'
 import common from './common.glsl?raw'
 import { fields, loopMs, type Field } from './settings'
@@ -11,12 +11,12 @@ const sources = import.meta.glob<string>('./[A-Za-z]*.glsl', {
   import: 'default',
   eager: true,
 })
-const materials = import.meta.glob<string>('../materials/*.glsl', {
+const materials = import.meta.glob<string>(['../materials/*.glsl', '../scenes/*.glsl'], {
   query: '?raw',
   import: 'default',
   eager: true,
 })
-type Effect = Field | Material
+type Effect = Field | SurfaceKind
 const vertex = `#version 300 es
 void main(){
   vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
@@ -47,9 +47,9 @@ function compile(gl: GL, type: number, code: string) {
   return shader
 }
 function link(gl: GL, kind: Effect): Program {
-  const material = isMaterial(kind)
+  const material = isSurface(kind)
   const body = material
-    ? materials['../materials/' + kind + '.glsl']
+    ? materials[(isScene(kind) ? '../scenes/' : '../materials/') + kind + '.glsl']
     : sources['./' + kind + '.glsl']
   if (!body) throw new Error('Missing renderer for ' + kind)
   const program = gl.createProgram()
@@ -146,7 +146,7 @@ export function paintField(
   gl.uniform2f(loc.size!, width, height)
   gl.uniform1ui(loc.seed!, design.seed)
   gl.uniform1f(loc.phase!, !canPlay(design) ? 0 : Math.PI * 2 * ((time % loopMs) / loopMs))
-  if (design.material && isMaterial(kind)) {
+  if (design.material && isSurface(kind)) {
     const m = design.material
     const u = new Float32Array(8)
     recipes[kind].controls.forEach((axis, i) => {
